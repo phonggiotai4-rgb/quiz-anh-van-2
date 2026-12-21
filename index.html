@@ -420,6 +420,52 @@
   .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
   .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
 
+  /* ================= BACKUP / RESTORE ================= */
+  .backup-card { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .backup-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .backup-title { margin: 0 0 2px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .backup-sub { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 58ch; }
+  .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-danger {
+    color: var(--danger);
+    border-color: rgba(201, 59, 59, 0.3);
+    background: var(--danger-soft);
+  }
+  .btn-danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .backup-status {
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .backup-status.ok { background: var(--success-soft); color: var(--success); border-color: rgba(31, 138, 91, 0.3); }
+  .backup-status.err { background: var(--danger-soft); color: var(--danger); border-color: rgba(201, 59, 59, 0.3); }
+  .backup-reset { display: flex; flex-direction: column; gap: 6px; }
+  .backup-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    background: var(--surface);
+  }
+  .backup-row .name { font-weight: 700; flex: 1; min-width: 150px; }
+  .backup-row .meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .backup-row .btn { padding: 4px 10px; font-size: 11.5px; border-radius: 8px; }
+
   /* ================= UNIT CARDS ================= */
   .unit-grid {
     display: grid;
@@ -939,6 +985,28 @@
       <span class="badge badge-primary tabular" id="progress-badge">0 / 215 câu đã làm</span>
     </div>
     <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="card backup-card" aria-labelledby="backup-title">
+      <div class="backup-head">
+        <div>
+          <h3 class="backup-title" id="backup-title">Sao lưu &amp; khôi phục</h3>
+          <p class="backup-sub">Tiến độ chỉ lưu trên trình duyệt này. Xuất file sao lưu để giữ an toàn, chuyển sang máy khác hoặc khôi phục khi cần.</p>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-primary" id="backup-export" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            Xuất tiến độ
+          </button>
+          <button class="btn" id="backup-import" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 19h16"/></svg>
+            Nhập tiến độ
+          </button>
+          <input id="backup-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+      <div id="backup-status" class="backup-status" role="status" hidden></div>
+      <div class="backup-reset" id="backup-reset"></div>
+    </div>
   </section>
 
   <!-- ================= UNITS ================= -->
@@ -1343,6 +1411,7 @@ function renderAll(opts) {
   ].join('');
 
   document.getElementById('unit-grid').innerHTML = units.map((u, i) => unitCardHTML(u, i, animate)).join('');
+  renderBackupRows();
 }
 
 renderAll({ animate: true });
@@ -1388,6 +1457,132 @@ if (installBtn) {
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
   if (installBtn) installBtn.hidden = true;
+});
+
+/* ================= BACKUP / RESTORE ================= */
+const BACKUP_APP = 'anhvan2-backup';
+const BACKUP_VERSION = 1;
+const backupStatusEl = document.getElementById('backup-status');
+function setBackupStatus(msg, kind) {
+  if (!backupStatusEl) return;
+  backupStatusEl.hidden = !msg;
+  backupStatusEl.textContent = msg || '';
+  backupStatusEl.className = 'backup-status' + (kind ? ' ' + kind : '');
+}
+function unitStoreKeys() { return UNITS.filter(u => u.storeKey).map(u => u.storeKey); }
+function collectBackup() {
+  const data = {};
+  unitStoreKeys().forEach(k => {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw != null) data[k] = JSON.parse(raw);
+    } catch (e) {}
+  });
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    if (t) data[THEME_KEY] = t;
+  } catch (e) {}
+  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
+}
+
+document.getElementById('backup-export').addEventListener('click', () => {
+  const backup = collectBackup();
+  const unitCount = Object.keys(backup.data).filter(k => k !== THEME_KEY).length;
+  if (!unitCount) {
+    setBackupStatus('Chưa có tiến độ nào trên trình duyệt này để sao lưu.', 'err');
+    return;
+  }
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'anh-van-2-tien-do-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  setBackupStatus('Đã xuất tiến độ của ' + unitCount + ' unit. Hãy giữ file .json này ở nơi an toàn.', 'ok');
+});
+
+const backupFileInput = document.getElementById('backup-file');
+document.getElementById('backup-import').addEventListener('click', () => backupFileInput.click());
+backupFileInput.addEventListener('change', async () => {
+  const file = backupFileInput.files && backupFileInput.files[0];
+  backupFileInput.value = '';
+  if (!file) return;
+  try {
+    const obj = JSON.parse(await file.text());
+    if (!obj || obj.app !== BACKUP_APP || !obj.data || typeof obj.data !== 'object') throw new Error('invalid backup');
+    const allowed = new Set(unitStoreKeys().concat([THEME_KEY]));
+    let restored = 0;
+    Object.keys(obj.data).forEach(k => {
+      if (!allowed.has(k)) return;
+      const v = obj.data[k];
+      localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+      restored++;
+    });
+    theme = readTheme();
+    applyTheme();
+    renderAll({ animate: false });
+    setBackupStatus('Đã khôi phục tiến độ của ' + restored + ' mục. Mở lại unit nếu nó đang mở ở tab khác để thấy dữ liệu mới.', 'ok');
+  } catch (e) {
+    setBackupStatus('File không hợp lệ. Hãy chọn file sao lưu .json được xuất từ trang này.', 'err');
+  }
+});
+
+var pendingReset = null;
+var pendingResetTimer = null;
+function renderBackupRows() {
+  const box = document.getElementById('backup-reset');
+  if (!box) return;
+  pendingReset = null;
+  if (pendingResetTimer) clearTimeout(pendingResetTimer);
+  const rows = UNITS.filter(u => u.storeKey).map(u => {
+    const st = getUnitStats(u);
+    let has = false;
+    try { has = localStorage.getItem(u.storeKey) != null; } catch (e) {}
+    const meta = has
+      ? st.done + (u.total ? '/' + u.total : '') + ' câu đã làm' + (u.vocabTotal ? ' · ' + st.vocab + '/' + u.vocabTotal + ' từ vựng' : '')
+      : 'Chưa có dữ liệu';
+    return '<div class="backup-row">' +
+      '<span class="name">Unit ' + u.num + ' · ' + esc(u.title) + '</span>' +
+      '<span class="meta">' + meta + '</span>' +
+      '<button class="btn btn-danger" type="button" data-reset="' + u.num + '"' + (has ? '' : ' disabled') + '>Xoá tiến độ</button>' +
+      '</div>';
+  }).join('');
+  box.innerHTML = rows +
+    '<div style="display:flex;justify-content:flex-end;margin-top:2px">' +
+    '<button class="btn btn-danger" type="button" data-reset="all">Xoá tất cả tiến độ</button></div>';
+}
+document.getElementById('backup-reset').addEventListener('click', e => {
+  const btn = e.target.closest('[data-reset]');
+  if (!btn || btn.disabled) return;
+  const key = btn.dataset.reset;
+  const label = key === 'all' ? 'Xoá tất cả tiến độ' : 'Xoá tiến độ';
+  if (pendingReset !== key) {
+    document.querySelectorAll('[data-reset][data-confirm]').forEach(b => {
+      b.removeAttribute('data-confirm');
+      b.textContent = b.dataset.reset === 'all' ? 'Xoá tất cả tiến độ' : 'Xoá tiến độ';
+    });
+    pendingReset = key;
+    btn.dataset.confirm = '1';
+    btn.textContent = 'Bấm lần nữa để xoá';
+    if (pendingResetTimer) clearTimeout(pendingResetTimer);
+    pendingResetTimer = setTimeout(() => { pendingReset = null; btn.removeAttribute('data-confirm'); btn.textContent = label; }, 4000);
+    return;
+  }
+  if (pendingResetTimer) clearTimeout(pendingResetTimer);
+  pendingReset = null;
+  if (key === 'all') {
+    UNITS.forEach(u => { if (u.storeKey) { try { localStorage.removeItem(u.storeKey); } catch (e) {} } });
+    setBackupStatus('Đã xoá tiến độ của tất cả unit trên trình duyệt này.', 'ok');
+  } else {
+    const u = UNITS.find(x => x.num === Number(key));
+    if (u && u.storeKey) { try { localStorage.removeItem(u.storeKey); } catch (e) {} }
+    setBackupStatus('Đã xoá tiến độ Unit ' + key + '.', 'ok');
+  }
+  renderAll({ animate: false });
 });
 </script>
 <script>
