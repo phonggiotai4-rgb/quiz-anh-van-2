@@ -648,17 +648,24 @@ load();selfCheck();
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
   };
   let clockTimer = null;
+  let lastLeft = null;
   function tickClock(){
     const left = examLeft();
-    if (left == null) { if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } return; }
+    if (left == null) { lastLeft = null; if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } return; }
     const el = document.getElementById('examClock');
     if (left <= 0) {
       S.submitted = true; save();
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
       render(); scrollTo(0, 0);
+      if (window.SFX) SFX.play('submit');
       const st = secStats('*'); if (pct(st.c, st.n) >= 80) confetti();
       return;
     }
+    if (lastLeft != null) {
+      if (lastLeft > 300000 && left <= 300000) { if (window.SFX) SFX.play('warn'); }
+      else if (lastLeft > 60000 && left <= 60000) { if (window.SFX) SFX.play('warn'); }
+    }
+    lastLeft = left;
     if (el) { el.textContent = 'Còn ' + fmtLeft(left); el.classList.toggle('warn', left <= 5 * 60000); }
   }
   function ensureClock(){
@@ -796,5 +803,112 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   });
 }
 </script>
+<script>
+/* ============ ÂM THANH TƯƠNG TÁC (Web Audio, không cần file) ============ */
+(function(){
+  var MUTE_KEY = 'anhvan2_sound';
+  var muted = false;
+  try { muted = localStorage.getItem(MUTE_KEY) === 'off'; } catch (e) {}
+  var ctx = null;
+  function ac(){
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
+    if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+  function tone(freq, at, dur, type, vol, slide){
+    var c = ctx; if (!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, at);
+    if (slide) { try { o.frequency.exponentialRampToValueAtTime(slide, at + dur); } catch (e) {} }
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.linearRampToValueAtTime(vol || 0.1, at + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(at); o.stop(at + dur + 0.03);
+  }
+  function play(name){
+    if (muted) return;
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + 0.005;
+    switch (name) {
+      case 'click': tone(880, t, 0.05, 'triangle', 0.05); break;
+      case 'pop': tone(520, t, 0.08, 'sine', 0.08, 760); break;
+      case 'tick': tone(660, t, 0.045, 'square', 0.035); break;
+      case 'flip': tone(300, t, 0.09, 'sine', 0.07, 620); break;
+      case 'mark': tone(740, t, 0.07, 'triangle', 0.07); break;
+      case 'correct':
+        tone(523.25, t, 0.14, 'sine', 0.1);
+        tone(659.25, t + 0.09, 0.16, 'sine', 0.1);
+        tone(783.99, t + 0.18, 0.22, 'sine', 0.1);
+        break;
+      case 'wrong': tone(196, t, 0.24, 'sawtooth', 0.06, 130); break;
+      case 'submit':
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, t + i * 0.08, 0.2, 'triangle', 0.08); });
+        break;
+      case 'warn':
+        tone(440, t, 0.12, 'square', 0.05);
+        tone(440, t + 0.18, 0.12, 'square', 0.05);
+        break;
+    }
+  }
+  window.SFX = {
+    play: play,
+    isMuted: function(){ return muted; },
+    toggle: function(){
+      muted = !muted;
+      try { localStorage.setItem(MUTE_KEY, muted ? 'off' : 'on'); } catch (e) {}
+      if (!muted) play('click');
+      return !muted;
+    }
+  };
+
+  var ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+  function addToggle(){
+    var theme = document.getElementById('theme-toggle') || document.getElementById('thm');
+    if (!theme || document.getElementById('sfx-toggle')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'sfx-toggle';
+    b.className = theme.className;
+    b.title = 'Bật / tắt âm thanh';
+    b.setAttribute('aria-label', 'Bật / tắt âm thanh');
+    b.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    b.innerHTML = muted ? OFF : ON;
+    b.addEventListener('click', function(){
+      var on = window.SFX.toggle();
+      b.innerHTML = on ? ON : OFF;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    theme.parentNode.insertBefore(b, theme);
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button, a, .opt, .opt-btn, .fc, .chip, [role="button"]') : null;
+    if (!t || t.id === 'sfx-toggle') return;
+    var opt = e.target.closest('.opt, .opt-btn');
+    if (opt) {
+      var card = opt.closest('[data-card], [id^="qcard"]');
+      var cardId = card ? (card.getAttribute('data-card') || card.id) : null;
+      var c = cardId ? (document.querySelector('[data-card="' + cardId + '"]') || document.getElementById(cardId)) : null;
+      if (c && c.querySelector('.opt.bad, .opt.wrong, .opt-btn.wrong')) SFX.play('wrong');
+      else if (c && c.querySelector('.opt.ok, .opt.correct, .opt-btn.correct')) SFX.play('correct');
+      else SFX.play('tick');
+      return;
+    }
+    if (t.closest('.fc, #fc-card-wrap') || t.matches('.fc, #fc-card-wrap')) { SFX.play('flip'); return; }
+    if (t.matches('[data-act="learn"]')) { SFX.play('correct'); return; }
+    if (t.matches('[data-act="mark"], [data-flag], .mk, .bookmark-btn')) { SFX.play('mark'); return; }
+    if (t.matches('[data-act="submit"], #qz-submit-exam')) { SFX.play('submit'); return; }
+    if (t.matches('[data-act="tab"], .nav-pill, .m-tab')) { SFX.play('pop'); return; }
+    SFX.play('click');
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addToggle);
+  else addToggle();
+})();
+</script>
+
 </body>
 </html>
