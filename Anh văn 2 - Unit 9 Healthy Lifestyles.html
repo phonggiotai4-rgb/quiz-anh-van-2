@@ -119,6 +119,10 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--pr);color:var(--onpr);padding:10px 18px;border-radius:99px;font-weight:700;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:60}#toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
 </style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0F5C52" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-title" content="Anh Văn 2" />
 </head>
 <body>
 <header class="top" id="hd"><div id="sp"></div><div class="wrap">
@@ -586,6 +590,13 @@ const _choose=choose;choose=function(id,i,ev){const before=S.answers[id];_choose
 if(S.answers[id]===QMAP[id].ans){streak++;if(streak===3||streak%5===0)toast('🔥 Đúng liên tiếp '+streak+' câu!')}else streak=0};
 
 load();selfCheck();render();enter();
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

@@ -100,6 +100,10 @@ header.top.sc{box-shadow:0 6px 20px rgba(0,0,0,.12)}#sp{position:absolute;left:0
 .drawer{max-height:46vh;overflow:auto}.mnav button{min-width:0;flex:1;white-space:nowrap}@media(max-width:420px){.mnav button{font-size:9.5px;padding:4px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0F5C52" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-title" content="Anh Văn 2" />
 </head>
 <body>
 <header class="top" id="hd"><div id="sp"></div><div class="wrap">
@@ -578,6 +582,13 @@ PASSAGES.forEach(p=>{for(let i=p.from;i<=p.to;i++)console.assert(QMAP[i]&&QMAP[i
 CLOZES.forEach(p=>{for(let i=p.from;i<=p.to;i++)console.assert(QMAP[i]&&QMAP[i].sec==='H','Thiếu câu cloze',i);for(const m of p.text.matchAll(/\{\{(\d+)\}\}/g))console.assert(QMAP[m[1]],'Blank thiếu câu',m[1])});
 VOCAB_ALL.forEach(v=>console.assert(VI[v.en],'Thiếu hình từ',v.en));SECS.forEach(s=>console.assert(Q_ALL.filter(q=>q.sec===s.id).length===s.n,'Số câu phần',s.id))}
 load();selfCheck();render();enter();
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
