@@ -1,6 +1,6 @@
 /* Service worker – Ôn Tập Anh Văn 2
    Chiến lược: cache-first (học offline), cập nhật ngầm bản mới khi có mạng. */
-const CACHE = 'anhvan2-v4';
+const CACHE = 'anhvan2-v5';
 const ASSETS = [
   'index.html',
   'manifest.json',

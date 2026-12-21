@@ -2620,6 +2620,102 @@ updateHeaderStat();
 switchTab(state.tab);
 </script>
 <script>
+/* bổ sung: hẹn giờ thi thử + trộn đề trắc nghiệm */
+(function(){
+  const START_KEY = 'u7_exam_start';
+  const LIMIT_KEY = 'u7_exam_limit';
+  const ORDER_KEY = 'u7_quiz_order';
+  const submitBtn = document.getElementById('qz-submit-exam');
+  if (!submitBtn) return;
+
+  const clock = document.createElement('span');
+  clock.id = 'u7-exam-clock';
+  clock.className = 'chip';
+  clock.style.cssText = 'display:none;font-variant-numeric:tabular-nums;font-weight:800;margin-right:8px;';
+  const limit = document.createElement('select');
+  limit.id = 'u7-exam-limit';
+  limit.className = 'chip';
+  limit.setAttribute('aria-label', 'Giới hạn thời gian');
+  limit.style.cssText = 'display:none;margin-right:8px;';
+  [30, 45, 60, 90, 120].forEach(n => {
+    const o = document.createElement('option');
+    o.value = n;
+    o.textContent = n + ' phút';
+    limit.appendChild(o);
+  });
+  limit.value = localStorage.getItem(LIMIT_KEY) || '60';
+  const shuf = document.createElement('button');
+  shuf.type = 'button';
+  shuf.id = 'u7-shuffle';
+  shuf.className = 'btn btn-sm';
+  shuf.textContent = localStorage.getItem(ORDER_KEY) ? 'Bỏ trộn đề' : 'Trộn đề';
+  submitBtn.insertAdjacentElement('beforebegin', clock);
+  submitBtn.insertAdjacentElement('beforebegin', limit);
+  submitBtn.insertAdjacentElement('beforebegin', shuf);
+
+  limit.addEventListener('change', () => localStorage.setItem(LIMIT_KEY, limit.value));
+
+  shuf.addEventListener('click', () => {
+    if (localStorage.getItem(ORDER_KEY)) localStorage.removeItem(ORDER_KEY);
+    else {
+      const ids = questions.map(q => q.id);
+      for (let i = ids.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [ids[i], ids[j]] = [ids[j], ids[i]]; }
+      localStorage.setItem(ORDER_KEY, JSON.stringify(ids));
+    }
+    shuf.textContent = localStorage.getItem(ORDER_KEY) ? 'Bỏ trộn đề' : 'Trộn đề';
+    renderQuiz();
+  });
+
+  // sắp xếp lại pool theo thứ tự đã trộn
+  const gqp0 = getQuizPool;
+  getQuizPool = function(){
+    const list = gqp0();
+    try {
+      const o = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null');
+      if (Array.isArray(o)) {
+        const pos = new Map(o.map((id, i) => [id, i]));
+        return list.slice().sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e9) - (pos.has(b.id) ? pos.get(b.id) : 1e9));
+      }
+    } catch (e) {}
+    return list;
+  };
+
+  // đồng hồ đếm ngược khi thi thử
+  const leftMs = () => {
+    const st = Number(localStorage.getItem(START_KEY));
+    if (!st) return null;
+    return Math.max(0, st + (Number(localStorage.getItem(LIMIT_KEY)) || 60) * 60000 - Date.now());
+  };
+  const fmt = ms => {
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000);
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+  };
+  let autoSubmitted = false;
+  setInterval(() => {
+    const active = state.qzMode === 'exam' && !state.examGraded;
+    if (!active) {
+      localStorage.removeItem(START_KEY);
+      autoSubmitted = false;
+      clock.style.display = 'none';
+      limit.style.display = 'none';
+      return;
+    }
+    if (!localStorage.getItem(START_KEY)) localStorage.setItem(START_KEY, String(Date.now()));
+    clock.style.display = 'inline-flex';
+    limit.style.display = 'inline-block';
+    const left = leftMs();
+    if (left <= 0 && !autoSubmitted) {
+      autoSubmitted = true;
+      document.getElementById('qz-submit-exam').click();
+      return;
+    }
+    clock.textContent = 'Còn ' + fmt(left);
+    clock.style.background = left <= 5 * 60000 ? 'var(--danger-soft)' : '';
+    clock.style.color = left <= 5 * 60000 ? 'var(--danger)' : '';
+  }, 500);
+})();
+</script>
+<script>
 /* ghi nhận ngày học để tính streak ở trang chủ */
 try {
   var k = 'anhvan2_study_days';
