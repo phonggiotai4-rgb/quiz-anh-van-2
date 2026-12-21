@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 7: Homelife — Ôn Tập Anh Văn 2</title>
+<style>
+  /* ================= DESIGN SYSTEM TOKENS ================= */
+  :root {
+    --bg: #FAF7F2;
+    --bg-dot: rgba(15, 92, 82, 0.055);
+    --surface: #FFFFFF;
+    --surface-2: #F4EFE7;
+    --surface-3: #EFE9DF;
+    --border: #E8E1D5;
+    --border-strong: #D5CBB9;
+    --ink: #1C2422;
+    --ink-2: #3A4744;
+    --muted: #5E6B68;
+    --primary: #0F5C52;
+    --primary-hover: #0B463E;
+    --primary-2: #1B7E70;
+    --primary-soft: #E5F2F0;
+    --accent: #D96B38;
+    --accent-soft: #FCEEE6;
+    --success: #1F8A5B;
+    --success-soft: #E6F5EE;
+    --danger: #C93B3B;
+    --danger-soft: #FBEAEA;
+    --amber: #C78A1B;
+    --amber-soft: #FDF5E4;
+    --shadow-sm: 0 2px 8px rgba(28, 36, 34, 0.05), 0 1px 2px rgba(28, 36, 34, 0.04);
+    --shadow-md: 0 10px 28px rgba(28, 36, 34, 0.08), 0 2px 6px rgba(28, 36, 34, 0.04);
+    --shadow-lg: 0 20px 44px rgba(15, 92, 82, 0.14);
+    --header-bg: rgba(250, 247, 242, 0.86);
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --r-xl: 24px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111716;
+    --bg-dot: rgba(60, 196, 174, 0.06);
+    --surface: #1B2422;
+    --surface-2: #222E2B;
+    --surface-3: #283633;
+    --border: #2B3835;
+    --border-strong: #394A46;
+    --ink: #EEF3F1;
+    --ink-2: #CFDAD6;
+    --muted: #9AB0AA;
+    --primary: #3CC4AE;
+    --primary-hover: #53D3BE;
+    --primary-2: #269E8B;
+    --primary-soft: rgba(60, 196, 174, 0.14);
+    --accent: #F2995E;
+    --accent-soft: rgba(242, 153, 94, 0.16);
+    --success: #45C98E;
+    --success-soft: rgba(69, 201, 142, 0.14);
+    --danger: #F06D6D;
+    --danger-soft: rgba(240, 109, 109, 0.15);
+    --amber: #F0BA4E;
+    --amber-soft: rgba(240, 186, 78, 0.15);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+    --header-bg: rgba(17, 23, 22, 0.86);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px);
+    background-size: 20px 20px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  button, input, select { font-family: inherit; }
+  button { cursor: pointer; }
+  svg { display: block; flex-shrink: 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ================= HEADER & NAV ================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .brand-logo { color: #0b1917; }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { color: var(--ink); background: var(--surface-3); }
+  .nav-pill.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .mini-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+  .home-btn {
+    text-decoration: none;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: transparent;
+    font-weight: 700;
+  }
+  .home-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  [data-theme="dark"] .home-btn:hover { color: #0c1b18; }
+
+  /* Mobile Bottom Nav */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .m-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .m-tab.active { color: var(--primary); background: var(--primary-soft); }
+
+  /* ================= LAYOUT & CARDS ================= */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.24s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 20px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .muted { color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+  [data-theme="dark"] .btn-primary { color: #0c1b18; }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.06); background: linear-gradient(135deg, var(--primary-hover), var(--primary)); color: #fff; }
+  [data-theme="dark"] .btn-primary:hover:not(:disabled) { color: #0c1b18; }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+  .btn-accent:hover:not(:disabled) { filter: brightness(1.07); }
+  .btn-danger {
+    color: var(--danger);
+    border-color: rgba(201, 59, 59, 0.3);
+    background: var(--danger-soft);
+  }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+  /* Chips / Filter pills */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.16s ease;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(15, 92, 82, 0.22);
+  }
+  [data-theme="dark"] .chip.active { color: #0c1b18; }
+  .chip-count {
+    font-size: 11px;
+    opacity: 0.85;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.14);
+  }
+  .chip.active .chip-count { background: rgba(255, 255, 255, 0.24); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-success { background: var(--success-soft); color: var(--success); }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+
+  /* ================= HERO BANNER ================= */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: linear-gradient(125deg, #0D4F47 0%, #0F5C52 46%, #1B7E70 100%);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .hero-content {
+    padding: 28px 28px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .hero p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 48ch;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 9px; }
+  .hero-btn-main {
+    background: #FFFFFF;
+    color: #0F5C52;
+    border: 0;
+    font-weight: 700;
+  }
+  .hero-btn-main:hover { background: #F4EFE7; color: #0B463E; }
+  .hero-btn-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.24); color: #fff; }
+  .hero-art {
+    position: relative;
+    min-height: 210px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  .hero-art svg { width: 100%; height: 100%; min-height: 210px; }
+
+  /* Keyframe SVG Animations */
+  @keyframes drift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(12px); }
+  }
+  @keyframes driftSlow {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-14px); }
+  }
+  @keyframes fountainArc {
+    0%, 100% { opacity: 0.45; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-2px); }
+  }
+  .cloud-a { animation: drift 9s ease-in-out infinite; }
+  .cloud-b { animation: driftSlow 11s ease-in-out infinite; }
+  .water-arc { animation: fountainArc 1.9s ease-in-out infinite; }
+
+  /* ================= OVERVIEW KPI & RINGS ================= */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .ring-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ring-wrap {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+  }
+  .ring-wrap svg { width: 72px; height: 72px; transform: rotate(-90deg); }
+  .ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .kpi-val { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .step-card { position: relative; padding-left: 18px; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .sec-card {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+  .sec-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+  .sec-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .sec-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sec-title { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+  .prog-bar {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    transition: width 0.35s ease;
+  }
+
+  /* ================= VOCABULARY TAB ================= */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 11px;
+  }
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .seg-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+  .fc-stage { max-width: 680px; margin: 14px auto 0; }
+  .fc-persp { perspective: 1100px; height: 320px; cursor: pointer; user-select: none; }
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .fc-inner.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--r-xl);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, var(--primary-soft), var(--surface));
+    border-color: var(--primary);
+  }
+  .spot-illus {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    border: 1px solid var(--border);
+  }
+  .fc-word { font-size: clamp(22px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+  .fc-meaning { font-size: clamp(21px, 3.6vw, 29px); font-weight: 800; text-align: center; color: var(--primary); }
+  .fc-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+
+  /* Animated Soundwave */
+  .wave { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+  .wave span {
+    width: 2.5px;
+    height: 6px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .is-speaking .wave span:nth-child(1) { animation: bar 0.6s ease-in-out infinite; }
+  .is-speaking .wave span:nth-child(2) { animation: bar 0.6s 0.15s ease-in-out infinite; }
+  .is-speaking .wave span:nth-child(3) { animation: bar 0.6s 0.3s ease-in-out infinite; }
+  @keyframes bar { 0%, 100% { height: 5px; } 50% { height: 14px; } }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .vocab-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .vocab-card .spot-illus { width: 44px; height: 44px; border-radius: 12px; margin: 0; flex-shrink: 0; }
+  .search-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .search-input:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+
+  /* ================= GRAMMAR & PHONE ================= */
+  .g-stack { display: flex; flex-direction: column; gap: 18px; }
+  .g-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .g-table th, .g-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .g-table th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .callout-warn {
+    background: var(--danger-soft);
+    border: 1px solid rgba(201, 59, 59, 0.25);
+    border-left: 4px solid var(--danger);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .callout-info {
+    background: var(--primary-soft);
+    border: 1px solid rgba(15, 92, 82, 0.2);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+  .linkers-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+  .phone-mock {
+    border: 2px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 14px;
+    background: var(--surface-2);
+  }
+  .phone-notch {
+    width: 64px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--border-strong);
+    margin: 0 auto 12px;
+  }
+  .bubble {
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    max-width: 92%;
+    box-shadow: var(--shadow-sm);
+  }
+  .bubble-in { background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .bubble-out { background: var(--primary); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+  [data-theme="dark"] .bubble-out { color: #0c1b18; }
+  .alert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .alert-card {
+    background: var(--amber-soft);
+    border: 1px solid rgba(199, 138, 27, 0.28);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  /* ================= SPLIT SCREEN (READING & CLOZE) ================= */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .passage-sticky {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+  .passage-text { line-height: 1.8; color: var(--ink-2); white-space: pre-line; }
+  .blank-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    margin: 0 2px;
+    border-radius: 8px;
+    border: 1.5px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.92em;
+    transition: all 0.16s ease;
+  }
+  .blank-btn:hover { transform: translateY(-1px); }
+  .blank-btn.active { background: var(--primary); color: #fff; }
+  [data-theme="dark"] .blank-btn.active { color: #0c1b18; }
+  .blank-btn.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .blank-btn.bad { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+  /* ================= QUIZ CARDS & OPTIONS ================= */
+  .q-list { display: flex; flex-direction: column; gap: 14px; }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .q-card.highlight-card { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .q-prompt { font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 13px; white-space: pre-line; line-height: 1.55; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    transition: all 0.16s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.selected .opt-key { background: var(--primary); color: #fff; }
+  [data-theme="dark"] .opt-btn.selected .opt-key { color: #0c1b18; }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--ink); animation: pulseOk 0.3s ease; }
+  .opt-btn.correct .opt-key { background: var(--success); color: #fff; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--ink); animation: shake 0.32s ease; }
+  .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  @keyframes pulseOk {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.012); }
+    100% { transform: scale(1); }
+  }
+  .exp-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+  }
+  .exp-ok { background: var(--success-soft); border-color: rgba(31, 138, 91, 0.3); }
+  .exp-bad { background: var(--danger-soft); border-color: rgba(201, 59, 59, 0.3); }
+  .bookmark-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bookmark-btn.flagged { color: var(--amber); background: var(--amber-soft); border-color: var(--amber); }
+
+  /* Navigator Grid */
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 5px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+  .nav-num {
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .nav-num.ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .nav-num.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .nav-num.flagged { box-shadow: inset 0 0 0 2px var(--amber); }
+  .nav-num.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+  /* Answer Key Grid */
+  .key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 6px;
+  }
+  .key-pill {
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .key-pill.ok { background: var(--success-soft); color: var(--success); border-color: rgba(31, 138, 91, 0.35); }
+  .key-pill.bad { background: var(--danger-soft); color: var(--danger); border-color: rgba(201, 59, 59, 0.35); }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* Inline confirm banner */
+  .confirm-banner {
+    background: var(--danger-soft);
+    border: 1px solid rgba(201, 59, 59, 0.35);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1199px) {
+    .desktop-nav { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .desktop-nav { display: none; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .sections-grid { grid-template-columns: repeat(2, 1fr); }
+    .split-layout { grid-template-columns: 1fr; }
+    .passage-sticky { position: static; max-height: none; }
+  }
+  @media (max-width: 767px) {
+    body { padding-bottom: 78px; }
+    .mobile-nav { display: grid; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 22px 20px 10px; }
+    .hero-art { min-height: 155px; }
+    .steps-grid, .linkers-2col, .phone-grid, .alert-grid { grid-template-columns: 1fr; }
+    .sections-grid { grid-template-columns: 1fr; }
+    .mini-stat { display: none; }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" title="Về trang chủ Ôn Tập Anh Văn 2">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>
+        </svg>
+      </div>
+      <div style="min-width:0">
+        <div class="brand-title">Unit 7: Homelife</div>
+        <div class="brand-sub">Ôn Tập Anh Văn 2 · 215 câu</div>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Điều hướng">
+      <button class="nav-pill" data-tab="overview"></button>
+      <button class="nav-pill" data-tab="vocab"></button>
+      <button class="nav-pill" data-tab="grammar"></button>
+      <button class="nav-pill" data-tab="reading"></button>
+      <button class="nav-pill" data-tab="cloze"></button>
+      <button class="nav-pill" data-tab="quiz"></button>
+      <button class="nav-pill" data-tab="review"></button>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn home-btn" href="index.html" title="Về trang chủ" aria-label="Về trang chủ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>
+        </svg>
+      </a>
+      <div class="mini-stat tabular" id="header-stat">0/215</div>
+      <button class="icon-btn" id="theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" aria-label="Điều hướng di động">
+  <button class="m-tab" data-tab="overview"></button>
+  <button class="m-tab" data-tab="vocab"></button>
+  <button class="m-tab" data-tab="grammar"></button>
+  <button class="m-tab" data-tab="reading"></button>
+  <button class="m-tab" data-tab="cloze"></button>
+  <button class="m-tab" data-tab="quiz"></button>
+  <button class="m-tab" data-tab="review"></button>
+</nav>
+
+<main class="container">
+  <!-- ================= TAB 1: OVERVIEW ================= -->
+  <section id="panel-overview" class="tab-panel">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">Đề cương ôn tập Anh Văn 2</div>
+        <h1>UNIT 7: HOMELIFE<br/><span style="font-weight:600;opacity:0.92;font-size:0.74em;">Đời sống gia đình &amp; Không gian sống</span></h1>
+        <p>Hệ thống ôn tập trọn gói offline: 36 mục từ vựng với flashcard 3D &amp; phát âm, sơ đồ ngữ pháp 7.1–7.3, ngôn ngữ điện thoại 7.4, 3 bài đọc hiểu, 4 bài điền khuyết và đầy đủ 215 câu trắc nghiệm kèm giải thích.</p>
+        <div class="hero-btns">
+          <button class="btn hero-btn-main" id="go-vocab-btn">Học từ vựng</button>
+          <button class="btn hero-btn-ghost" id="go-quiz-btn">Làm bài ngay</button>
+          <button class="btn hero-btn-ghost" id="go-review-btn">Ôn câu sai</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Custom Flat-Editorial Homelife & Smart City Panorama SVG -->
+        <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+          <!-- Sun / Moon glow -->
+          <circle cx="445" cy="64" r="32" fill="#FDE6B8" opacity="0.24"/>
+          <circle cx="445" cy="64" r="19" fill="#FCD68A" opacity="0.9"/>
+          <!-- Drifting clouds -->
+          <g class="cloud-a" opacity="0.22">
+            <rect x="64" y="34" width="76" height="18" rx="9" fill="#fff"/>
+            <circle cx="88" cy="34" r="12" fill="#fff"/>
+            <circle cx="110" cy="31" r="15" fill="#fff"/>
+          </g>
+          <g class="cloud-b" opacity="0.18">
+            <rect x="290" y="28" width="90" height="16" rx="8" fill="#fff"/>
+            <circle cx="318" cy="28" r="12" fill="#fff"/>
+            <circle cx="346" cy="24" r="14" fill="#fff"/>
+          </g>
+          <!-- Soft distant hills & skyline -->
+          <path d="M0 198 Q140 142 290 185 T560 165 L560 280 L0 280 Z" fill="#0B4740" opacity="0.55"/>
+          <rect x="330" y="132" width="32" height="90" rx="4" fill="#136A5F" opacity="0.7"/>
+          <rect x="368" y="110" width="38" height="112" rx="4" fill="#0D554C" opacity="0.78"/>
+          <rect x="412" y="140" width="28" height="82" rx="4" fill="#157266" opacity="0.65"/>
+          <!-- Ground & Smart City Park -->
+          <rect x="0" y="220" width="560" height="60" fill="#165F53"/>
+          <!-- Pedestrian sidewalk -->
+          <rect x="0" y="232" width="560" height="14" fill="#E8E1D5" opacity="0.88"/>
+          <!-- Bike lane -->
+          <rect x="0" y="248" width="560" height="20" fill="#D96B38" opacity="0.88"/>
+          <line x1="0" y1="258" x2="560" y2="258" stroke="#FAF7F2" stroke-width="2" stroke-dasharray="14 12" opacity="0.85"/>
+          <!-- Cozy Home -->
+          <rect x="42" y="128" width="166" height="94" rx="4" fill="#FAF7F2"/>
+          <path d="M26 134 L125 68 L224 134 Z" fill="#D96B38"/>
+          <rect x="168" y="80" width="20" height="36" rx="2" fill="#B85326"/>
+          <!-- Warm lit window + bookshelf silhouette -->
+          <rect x="64" y="148" width="56" height="44" rx="6" fill="#FCD68A"/>
+          <line x1="68" y1="164" x2="116" y2="164" stroke="#D96B38" stroke-width="3" opacity="0.55"/>
+          <line x1="68" y1="178" x2="116" y2="178" stroke="#D96B38" stroke-width="3" opacity="0.55"/>
+          <rect x="64" y="148" width="56" height="44" rx="6" stroke="#0F5C52" stroke-width="3"/>
+          <!-- Door -->
+          <rect x="142" y="156" width="42" height="66" rx="6" fill="#0F5C52"/>
+          <circle cx="175" cy="191" r="3" fill="#FCD68A"/>
+          <!-- Potted Monstera Plant -->
+          <rect x="218" y="198" width="22" height="24" rx="3" fill="#D96B38"/>
+          <path d="M229 198 C218 182 214 166 226 158 C236 164 238 182 229 198 Z" fill="#45C98E"/>
+          <path d="M229 198 C242 184 250 172 242 162 C233 166 229 180 229 198 Z" fill="#2FA372"/>
+          <!-- Park Trees -->
+          <rect x="288" y="182" width="10" height="40" rx="3" fill="#6D4C3D"/>
+          <circle cx="293" cy="166" r="24" fill="#3CC4AE" opacity="0.92"/>
+          <circle cx="277" cy="176" r="15" fill="#2FA372" opacity="0.92"/>
+          <rect x="498" y="176" width="10" height="46" rx="3" fill="#6D4C3D"/>
+          <circle cx="503" cy="158" r="26" fill="#45C98E" opacity="0.9"/>
+          <!-- Fountain -->
+          <rect x="366" y="204" width="66" height="18" rx="6" fill="#E8E1D5"/>
+          <rect x="394" y="188" width="10" height="18" fill="#D5CBB9"/>
+          <g class="water-arc" stroke="#9BE7DC" stroke-width="2.6" stroke-linecap="round" fill="none">
+            <path d="M399 188 Q382 162 374 202"/>
+            <path d="M399 188 Q416 162 424 202"/>
+            <path d="M399 188 L399 166"/>
+          </g>
+          <!-- Park Bench -->
+          <rect x="318" y="206" width="38" height="6" rx="2" fill="#D96B38"/>
+          <rect x="322" y="212" width="4" height="10" fill="#5A3929"/>
+          <rect x="348" y="212" width="4" height="10" fill="#5A3929"/>
+          <!-- Stylized Cyclist on bike lane -->
+          <g transform="translate(232,226)">
+            <circle cx="10" cy="24" r="9" stroke="#FAF7F2" stroke-width="2.6"/>
+            <circle cx="38" cy="24" r="9" stroke="#FAF7F2" stroke-width="2.6"/>
+            <path d="M10 24 L22 14 L38 24 M22 14 L26 24 L10 24 M34 10 L38 24" stroke="#FCD68A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="4" r="4.5" fill="#FAF7F2"/>
+            <path d="M23 9 L29 14" stroke="#FAF7F2" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- KPI Rings -->
+    <div class="kpi-grid" id="overview-kpis"></div>
+
+    <!-- Study Guide Steps -->
+    <h2 class="section-title">Hướng dẫn sử dụng đề cương</h2>
+    <div class="steps-grid">
+      <div class="card step-card">
+        <span class="step-num">BƯỚC 1</span>
+        <div style="font-weight:700;margin-bottom:4px;">Học Phần I</div>
+        <div class="muted" style="font-size:13.5px;">Học bảng tóm tắt từ vựng, ngữ pháp 7.1–7.3 và ngôn ngữ điện thoại 7.4.</div>
+      </div>
+      <div class="card step-card">
+        <span class="step-num">BƯỚC 2</span>
+        <div style="font-weight:700;margin-bottom:4px;">Làm Phần II (215 câu)</div>
+        <div class="muted" style="font-size:13.5px;">Mỗi câu chỉ có một đáp án đúng. Không xem đáp án khi đang làm.</div>
+      </div>
+      <div class="card step-card">
+        <span class="step-num">BƯỚC 3</span>
+        <div style="font-weight:700;margin-bottom:4px;">Đối chiếu Phần III</div>
+        <div class="muted" style="font-size:13.5px;">Đọc phần giải thích cho các câu sai và ghi lại lỗi hay gặp.</div>
+      </div>
+    </div>
+    <div class="callout-info" style="margin-bottom:22px;">
+      <strong>Lưu ý:</strong> theo giáo trình (văn phong Anh-Mỹ), <code>just</code> đi với <strong>Simple Past</strong>; các bài đọc trong đề cương được viết lại / tóm lược từ bài đọc của sách.
+    </div>
+
+    <!-- Section Cards A–I -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <h2 class="section-title" style="margin:0;">Cấu trúc 9 phần bài tập (215 câu)</h2>
+      <span class="badge badge-primary tabular" id="overview-total-badge">0 / 215 hoàn thành</span>
+    </div>
+    <div class="sections-grid" id="overview-sections"></div>
+  </section>
+
+  <!-- ================= TAB 2: VOCABULARY ================= -->
+  <section id="panel-vocab" class="tab-panel">
+    <div class="toolbar">
+      <div class="chips" id="vocab-filters"></div>
+      <div class="segmented">
+        <button class="seg-btn active" id="vmode-flash">Flashcard 3D</button>
+        <button class="seg-btn" id="vmode-table">Bảng từ vựng</button>
+      </div>
+    </div>
+
+    <!-- Flashcard View -->
+    <div id="vocab-flash-view">
+      <div class="card" style="padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px;">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px;">
+            <span>Tiến độ đã thuộc</span>
+            <span class="tabular muted" id="vc-prog-text">0 / 36</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="vc-prog-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div id="fc-empty" class="card" style="display:none;text-align:center;padding:42px 20px;">
+        <p style="font-weight:700;margin:0 0 6px;">Không có thẻ nào trong bộ lọc này.</p>
+        <p class="muted" style="font-size:13.5px;margin:0 0 14px;">Thử chuyển sang mục "Tất cả" để xem lại toàn bộ 36 từ vựng.</p>
+        <button class="btn btn-primary btn-sm" id="fc-reset-filter">Xem tất cả 36 từ</button>
+      </div>
+
+      <div id="fc-stage" class="fc-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:8px;" class="muted">
+          <span class="tabular" id="fc-counter">Thẻ 1 / 36</span>
+          <span>Phím tắt: <code>Space</code> lật · <code>← →</code> chuyển · <code>M</code> đã thuộc</span>
+        </div>
+        <div class="fc-persp" id="fc-card-wrap" role="button" tabindex="0" aria-label="Nhấn để lật thẻ">
+          <div class="fc-inner" id="fc-inner">
+            <div class="fc-face">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-primary" id="fc-cat-f"></span>
+                <span class="badge badge-success" id="fc-known-badge" style="display:none;">Đã thuộc</span>
+              </div>
+              <div style="text-align:center;">
+                <div class="spot-illus" id="fc-illus"></div>
+                <div class="fc-word" id="fc-en"></div>
+                <button type="button" class="btn btn-sm" id="fc-speak" style="margin-top:14px;"></button>
+              </div>
+              <div style="text-align:center;font-size:12px;" class="muted">Nhấn vào thẻ để xem nghĩa tiếng Việt</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-primary" id="fc-cat-b"></span>
+                <span style="font-size:12px;font-weight:700;color:var(--primary);">Nghĩa tiếng Việt</span>
+              </div>
+              <div style="text-align:center;">
+                <div class="fc-meaning" id="fc-vi"></div>
+                <p class="muted" id="fc-note" style="font-size:13.5px;margin:10px auto 0;max-width:44ch;"></p>
+              </div>
+              <div style="text-align:center;font-size:12px;" class="muted">Nhấn lại để về mặt tiếng Anh</div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn" id="fc-prev">← Trước</button>
+          <button class="btn btn-primary" id="fc-mark">Đánh dấu Đã thuộc</button>
+          <button class="btn" id="fc-next">Sau →</button>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+          <button class="btn btn-sm" id="fc-shuffle">Trộn thẻ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table / Grid View -->
+    <div id="vocab-table-view" style="display:none;">
+      <div class="toolbar">
+        <input type="search" id="vocab-search" class="search-input" placeholder="Tìm tiếng Anh hoặc tiếng Việt..." />
+        <span class="muted tabular" style="font-size:12.5px;" id="vocab-grid-count"></span>
+      </div>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: GRAMMAR & PHONE ================= -->
+  <section id="panel-grammar" class="tab-panel">
+    <div class="g-stack">
+      <!-- 2.1 already / yet / just -->
+      <div class="card">
+        <h2 class="section-title">2.1 Present Perfect với <em>already, yet</em> và Simple Past với <em>just</em> (7.1)</h2>
+        <!-- SVG Timeline 7.1 -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 112" width="100%" style="max-width:720px;margin:0 auto;" aria-label="Sơ đồ thời gian already, yet, just">
+            <line x1="40" y1="64" x2="670" y2="64" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="670,57 686,64 670,71" fill="var(--border-strong)"/>
+            <!-- Completed early (already) -->
+            <circle cx="170" cy="64" r="8" fill="var(--success)"/>
+            <rect x="78" y="14" width="184" height="32" rx="10" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5"/>
+            <text x="170" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">already (xong sớm)</text>
+            <text x="170" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">have/has + already + V3</text>
+            <!-- Right before now (just) -->
+            <circle cx="420" cy="64" r="8" fill="var(--accent)"/>
+            <rect x="330" y="14" width="180" height="32" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="420" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">just (vừa mới)</text>
+            <text x="420" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">S + just + V2/ed (Simple Past)</text>
+            <!-- NOW / yet -->
+            <line x1="560" y1="30" x2="560" y2="78" stroke="var(--primary)" stroke-width="3" stroke-dasharray="4 3"/>
+            <circle cx="560" cy="64" r="9" fill="var(--primary)"/>
+            <text x="560" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">NOW (yet? / chưa)</text>
+            <text x="560" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">cuối câu phủ định / hỏi</text>
+          </svg>
+        </div>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead><tr><th>Từ</th><th>Nghĩa &amp; cách dùng</th><th>Vị trí</th><th>Ví dụ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>already</strong></td><td>Rồi – câu khẳng định; hành động đã xong sớm hơn dự kiến</td><td><code>have / has + already + V3</code></td><td><em>I've already loaded the dishwasher.</em></td></tr>
+              <tr><td><strong>yet</strong></td><td>Chưa / đã ... chưa – câu phủ định và câu hỏi</td><td>Cuối câu</td><td><em>I haven't cleaned up the kitchen yet.</em><br/><em>Have you had coffee yet?</em></td></tr>
+              <tr><td><strong>just</strong></td><td>Vừa mới – hành động xảy ra ngay trước lúc nói (giáo trình dùng Simple Past)</td><td><code>S + just + V2/ed</code></td><td><em>I just made some coffee.</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="linkers-2col" style="margin-top:12px;">
+          <div class="callout-info">
+            <strong>Công thức:</strong><br/>
+            • Khẳng định (already): <code>S + have/has + already + V3/ed</code><br/>
+            • Phủ định (yet): <code>S + haven't/hasn't + V3/ed + (O) + yet</code><br/>
+            • Nghi vấn (yet): <code>Have/Has + S + V3/ed + (O) + yet?</code><br/>
+            • Just: <code>S + just + V2/ed + (O)</code>
+          </div>
+          <div class="callout-warn">
+            <strong>Lỗi cần tránh:</strong> không dùng <code>already / just</code> trong câu phủ định (<em>*I haven't already finished</em>); không dùng <code>yet</code> trong câu khẳng định (<em>*I have finished yet</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 for / since -->
+      <div class="card">
+        <h2 class="section-title">2.2 Present Perfect với <em>for</em> và <em>since</em> (7.2)</h2>
+        <!-- SVG Timeline 7.2 -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 148" width="100%" style="max-width:720px;margin:0 auto;" aria-label="Sơ đồ thời gian for, since và from...to...">
+            <!-- Row 1: from...to... -->
+            <line x1="60" y1="30" x2="640" y2="30" stroke="var(--border-strong)" stroke-width="2"/>
+            <rect x="130" y="18" width="190" height="24" rx="12" fill="var(--surface-3)" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="225" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">from 1990 to 1996 (Simple Past)</text>
+            <!-- Row 2: for -->
+            <line x1="60" y1="78" x2="640" y2="78" stroke="var(--border-strong)" stroke-width="2"/>
+            <rect x="290" y="66" width="270" height="24" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="425" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">for 10 years — khoảng thời gian</text>
+            <circle cx="560" cy="78" r="7" fill="var(--primary)"/>
+            <!-- Row 3: since -->
+            <line x1="60" y1="122" x2="640" y2="122" stroke="var(--border-strong)" stroke-width="2"/>
+            <circle cx="340" cy="122" r="7" fill="var(--accent)"/>
+            <line x1="340" y1="122" x2="560" y2="122" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="560" cy="122" r="7" fill="var(--primary)"/>
+            <text x="450" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">since 2016 → NOW (mốc bắt đầu)</text>
+            <text x="560" y="143" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)">NOW</text>
+          </svg>
+        </div>
+        <div class="table-wrap">
+          <table class="g-table">
+            <tbody>
+              <tr><th style="width:120px;">for</th><td>+ khoảng thời gian: <em>for ten years, for a few months, for a long time, for ages</em></td><td><em>Lores has been mayor for over twenty years.</em></td></tr>
+              <tr><th>since</th><td>+ mốc thời gian bắt đầu: <em>since 2016, since last month, since July, since the ban, since I moved here</em> (mệnh đề sau since chia Simple Past)</td><td><em>Central Pontevedra has gained 12,000 residents since 1999.</em></td></tr>
+              <tr><th>How long ...?</th><td><code>How long + have/has + S + V3?</code> – hỏi về độ dài của tình huống còn tiếp diễn</td><td><em>How long has Pontevedra been like this?</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout-info" style="margin-top:12px;">
+          • <strong>Present Perfect</strong> → tình huống bắt đầu trong quá khứ và vẫn còn ở hiện tại: <em>I've lived in Paris for four years.</em> (bây giờ vẫn ở Paris)<br/>
+          • <strong>Simple Past</strong> → tình huống đã chấm dứt: <em>I lived in Paris for four years. / I lived in Pontevedra from 1990 to 1996.</em><br/>
+          • <code>from ... to ...</code> dùng cho một khoảng thời gian có điểm đầu và điểm cuối (<em>from 8:00 a.m. to 7:00 p.m.</em>).<br/>
+          • <strong>Dạng rút gọn:</strong> <code>'s = has</code> (<em>She's had a car for six months</em>); <code>'ve = have</code> (<em>We've worked together for ages</em>).
+        </div>
+      </div>
+
+      <!-- 2.3 Linkers -->
+      <div class="card">
+        <h2 class="section-title">2.3 Linkers – Từ nối (7.3)</h2>
+        <div class="linkers-2col">
+          <div style="background:var(--success-soft);border:1px solid rgba(31,138,91,0.28);border-radius:14px;padding:14px;">
+            <div style="font-weight:800;color:var(--success);margin-bottom:8px;">Nhóm bổ sung thông tin (Addition)</div>
+            <p style="font-size:13.5px;margin:0 0 8px;">• <strong>and</strong>: Nối hai từ, cụm từ hoặc mệnh đề — <em>It's cheap and quick to build.</em></p>
+            <p style="font-size:13.5px;margin:0 0 8px;">• <strong>also</strong>: Trước động từ thường; sau to be / trợ động từ — <em>It also creates shared spaces.</em></p>
+            <p style="font-size:13.5px;margin:0;">• <strong>too / as well</strong>: Cuối mệnh đề khẳng định (thường có dấu phẩy) — <em>It's eco-friendly, too / as well.</em></p>
+          </div>
+          <div style="background:var(--accent-soft);border:1px solid rgba(217,107,56,0.28);border-radius:14px;padding:14px;">
+            <div style="font-weight:800;color:var(--accent);margin-bottom:8px;">Nhóm tương phản (Contrast)</div>
+            <p style="font-size:13.5px;margin:0 0 8px;">• <strong>but</strong>: Nối hai mệnh đề trong một câu, sau dấu phẩy — <em>It's a nice flat, but it has no garden.</em></p>
+            <p style="font-size:13.5px;margin:0 0 8px;">• <strong>however</strong>: Đầu câu mới, theo sau là dấu phẩy — <em>It's nice. However, it's small.</em></p>
+            <p style="font-size:13.5px;margin:0;">• <strong>although</strong>: Đầu mệnh đề nhượng bộ hoặc giữa câu — <em>Although it's small, it's cozy.</em></p>
+          </div>
+        </div>
+        <div class="callout-warn" style="margin-top:12px;">
+          <strong>Lỗi cần tránh:</strong> Không dùng <code>Although</code> và <code>but</code> trong cùng một câu (<em>*Although it rains, but we go out</em>). <strong>But</strong> là liên từ (nối hai mệnh đề trong một câu); <strong>However</strong> cần dấu chấm hoặc chấm phẩy phía trước và dấu phẩy phía sau.
+        </div>
+      </div>
+
+      <!-- 3. Telephone Language -->
+      <div class="card">
+        <h2 class="section-title">3. Functional language – Telephone language (7.4)</h2>
+        <div class="phone-grid">
+          <div class="phone-mock">
+            <div class="phone-notch"></div>
+            <div style="text-align:center;font-weight:800;font-size:13px;color:var(--primary);margin-bottom:10px;">Home (thân mật)</div>
+            <div class="bubble bubble-in"><strong>Answer:</strong> Hello?</div>
+            <div class="bubble bubble-out"><strong>Respond:</strong> Hi. This is / It's ... · I just called to ... · Is ... there?</div>
+            <div class="bubble bubble-in"><strong>Ending:</strong> I should get going. · Talk soon.</div>
+          </div>
+          <div class="phone-mock">
+            <div class="phone-notch"></div>
+            <div style="text-align:center;font-weight:800;font-size:13px;color:var(--accent);margin-bottom:10px;">Office (công việc)</div>
+            <div class="bubble bubble-in"><strong>Answer:</strong> This is ... How can I help you?</div>
+            <div class="bubble bubble-out"><strong>Respond:</strong> My name is ... · I'm calling because ... · Could I speak to ..., please?</div>
+            <div class="bubble bubble-in"><strong>Ending:</strong> Thank you for your help. · Thanks for calling.</div>
+          </div>
+        </div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Dealing with problems (cả hai tình huống):</div>
+        <div class="alert-grid" style="margin-bottom:12px;">
+          <div class="alert-card">I can't hear you very well. Can you speak a little louder?</div>
+          <div class="alert-card">I don't have a very good signal. Could you say that again, please?</div>
+          <div class="alert-card">My battery is running out. I'll call you back.</div>
+          <div class="alert-card">Sorry, I think you have the wrong number.</div>
+        </div>
+        <div class="callout-info">
+          <strong>Câu lịch sự (sounding polite):</strong> <em>Could I speak to ..., please?</em> / <em>Could you say that again, please?</em> / <em>Can I call you back later?</em>
+        </div>
+      </div>
+
+      <!-- 4. Reading Scan Strategy -->
+      <div class="card">
+        <h2 class="section-title">4. Kỹ năng đọc: Scan a text for specific information</h2>
+        <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);line-height:1.75;">
+          <li>Xác định từ khóa trong câu hỏi (tên người, con số, địa điểm, năm...).</li>
+          <li>Lướt nhanh mắt qua bài đọc để tìm từ khóa, rồi đọc kỹ các câu xung quanh để lấy thông tin.</li>
+          <li>Nếu chưa thấy, tìm ví dụ tiếp theo của từ khóa. Cẩn thận với các bẫy số liệu (<em>one week ≠ four hours</em>; <em>1996–2006 ≠ every year</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: READING (SECTION G) ================= -->
+  <section id="panel-reading" class="tab-panel">
+    <div class="toolbar">
+      <div class="chips" id="reading-tabs"></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="btn btn-sm" id="rd-font-dec" aria-label="Giảm cỡ chữ">A-</button>
+        <button class="btn btn-sm" id="rd-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+    <div class="split-layout">
+      <aside class="card passage-sticky">
+        <span class="badge badge-primary" id="rd-range-badge" style="margin-bottom:8px;"></span>
+        <h2 class="section-title" id="rd-title"></h2>
+        <div class="passage-text" id="rd-body" style="font-size:15px;"></div>
+      </aside>
+      <div class="q-list" id="rd-questions"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: CLOZE (SECTION H) ================= -->
+  <section id="panel-cloze" class="tab-panel">
+    <div class="toolbar">
+      <div class="chips" id="cloze-tabs"></div>
+      <span class="muted" style="font-size:12.5px;">Nhấn vào chỗ trống trong đoạn văn để nhảy tới câu hỏi tương ứng.</span>
+    </div>
+    <div class="split-layout">
+      <aside class="card passage-sticky">
+        <span class="badge badge-accent" id="cz-range-badge" style="margin-bottom:8px;"></span>
+        <h2 class="section-title" id="cz-title"></h2>
+        <div class="passage-text" id="cz-body" style="font-size:15.5px;"></div>
+      </aside>
+      <div class="q-list" id="cz-questions"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 6: QUIZ (ALL 215) ================= -->
+  <section id="panel-quiz" class="tab-panel">
+    <div class="toolbar">
+      <div class="chips" id="quiz-filters"></div>
+      <div class="segmented">
+        <button class="seg-btn active" id="qmode-practice">Luyện tập</button>
+        <button class="seg-btn" id="qmode-exam">Thi thử</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 18px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div class="tabular" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;font-weight:600;">
+        <span>Đã làm: <strong id="qz-done">0</strong>/<span id="qz-total">215</span></span>
+        <span style="color:var(--success);">Đúng: <strong id="qz-ok">0</strong></span>
+        <span style="color:var(--danger);">Sai: <strong id="qz-bad">0</strong></span>
+        <span style="color:var(--primary);">Tỉ lệ: <strong id="qz-rate">0%</strong></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-sm" id="qz-nav-toggle">Danh sách câu ▾</button>
+        <button class="btn btn-sm btn-primary" id="qz-submit-exam" style="display:none;">Nộp bài chấm điểm</button>
+        <button class="btn btn-sm" id="qz-reset-filter">Làm lại mục này</button>
+        <button class="btn btn-sm btn-danger" id="qz-reset-all">Xóa toàn bộ</button>
+      </div>
+    </div>
+
+    <div id="qz-confirm" class="confirm-banner" style="display:none;">
+      <span id="qz-confirm-text" style="font-size:13.5px;font-weight:600;"></span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm" id="qz-confirm-no">Hủy</button>
+        <button class="btn btn-sm btn-danger" id="qz-confirm-yes">Xác nhận</button>
+      </div>
+    </div>
+
+    <div id="qz-nav-drawer" class="card" style="display:none;margin-bottom:14px;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12px;" class="muted">
+        <strong>Nhảy nhanh đến câu hỏi (1–215)</strong>
+        <span>Xám: chưa làm · Xanh: đúng · Đỏ: sai · Viền vàng: đánh dấu</span>
+      </div>
+      <div class="nav-grid" id="qz-nav-grid"></div>
+    </div>
+
+    <div id="qz-exam-result" class="callout-info" style="display:none;margin-bottom:14px;"></div>
+    <div class="q-list" id="qz-list"></div>
+    <div id="qz-empty" class="card" style="display:none;text-align:center;padding:42px 20px;">
+      <p style="font-weight:700;margin:0 0 6px;">Không có câu hỏi nào trong bộ lọc này.</p>
+      <p class="muted" style="font-size:13.5px;margin:0;">Chọn một phần khác ở phía trên để tiếp tục.</p>
+    </div>
+  </section>
+
+  <!-- ================= TAB 7: REVIEW & ANSWER KEY ================= -->
+  <section id="panel-review" class="tab-panel">
+    <div class="toolbar">
+      <div class="chips" id="rv-filters">
+        <button class="chip active" data-rv="wrong">Câu làm sai</button>
+        <button class="chip" data-rv="flagged">Câu đã đánh dấu</button>
+        <button class="chip" data-rv="key">Đáp án nhanh (1–215)</button>
+      </div>
+      <input type="search" id="rv-search" class="search-input" placeholder="Tìm số câu hoặc từ khóa..." />
+    </div>
+    <div id="rv-list" class="q-list"></div>
+    <div id="rv-key-wrap" class="card" style="display:none;">
+      <h2 class="section-title">Phần III – Bảng đáp án nhanh (1–215)</h2>
+      <div class="key-grid" id="rv-key-grid"></div>
+      <p class="muted" style="font-size:12.5px;margin:12px 0 0;">Nhấn vào bất kỳ ô số câu nào để xem giải thích chi tiết.</p>
+      <div id="rv-key-detail" style="margin-top:12px;"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// =========================================================================
+// 1. ICONS (Consistent 2px stroke Lucide-style inline SVGs)
+// =========================================================================
+const ICONS = {
+  home: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+  layers: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  fileText: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  checkSq: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  flag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+  sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>',
+  moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  speaker: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+  clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  link: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  city: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M16 10h.01M8 10h.01M12 14h.01M16 14h.01M8 14h.01"/></svg>',
+  sparkle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 4 1.6 6.3L12 17.6 7.4 21 9 14.7l-5-4 6.1-1.9L12 3z"/></svg>'
+};
+
+// Minimalist custom SVG spot illustrations for each vocabulary item
+function getSpotSVG(key) {
+  const s = 'width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+  const map = {
+    plant: `<svg ${s}><path d="M12 22v-8"/><path d="M7 14c0-4 2.5-7 5-7s5 3 5 7"/><path d="M12 14C9 14 5 11 5 7c4 0 7 2.5 7 7z"/><path d="M12 14c3 0 7-3 7-7-4 0-7 2.5-7 7z"/></svg>`,
+    trash: `<svg ${s}><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>`,
+    shelf: `<svg ${s}><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/></svg>`,
+    kitchen: `<svg ${s}><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="7.5" cy="7.5" r="1"/><circle cx="12" cy="7.5" r="1"/></svg>`,
+    laundry: `<svg ${s}><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="13" r="5"/><path d="M9.5 13c1-1.5 4 1.5 5 0"/><line x1="7" y1="6" x2="9" y2="6"/></svg>`,
+    dish: `<svg ${s}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>`,
+    table: `<svg ${s}><rect x="2" y="7" width="20" height="4" rx="1"/><line x1="5" y1="11" x2="5" y2="20"/><line x1="19" y1="11" x2="19" y2="20"/></svg>`,
+    broom: `<svg ${s}><line x1="12" y1="2" x2="12" y2="13"/><path d="M7 13h10l2 9H5l2-9z"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/></svg>`,
+    pet: `<svg ${s}><circle cx="6.5" cy="9.5" r="2"/><circle cx="17.5" cy="9.5" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><path d="M12 12c-3 0-5 2.5-5 5a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3c0-2.5-2-5-5-5z"/></svg>`,
+    iron: `<svg ${s}><path d="M4 17h16l-2-7H9a5 5 0 0 0-5 5v2z"/><path d="M9 10V7h8l1 3"/></svg>`,
+    clothes: `<svg ${s}><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`,
+    bench: `<svg ${s}><rect x="3" y="9" width="18" height="4" rx="1"/><line x1="5" y1="13" x2="5" y2="20"/><line x1="19" y1="13" x2="19" y2="20"/><line x1="3" y1="16" x2="21" y2="16"/></svg>`,
+    playground: `<svg ${s}><path d="M4 20L10 6h4l6 14"/><line x1="6" y1="14" x2="18" y2="14"/><circle cx="12" cy="10" r="1.5"/></svg>`,
+    bike: `<svg ${s}><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l5-7 5 7M11 10h4l3 7"/></svg>`,
+    sidewalk: `<svg ${s}><path d="M4 20l4-16h8l4 16"/><line x1="12" y1="6" x2="12" y2="9"/><line x1="12" y1="13" x2="12" y2="17"/></svg>`,
+    atm: `<svg ${s}><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`,
+    sign: `<svg ${s}><rect x="4" y="4" width="16" height="9" rx="2"/><line x1="12" y1="13" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>`,
+    fountain: `<svg ${s}><path d="M4 18h16l-1 3H5l-1-3z"/><line x1="12" y1="18" x2="12" y2="10"/><path d="M12 10c-3-4-6-3-6 2"/><path d="M12 10c3-4 6-3 6 2"/></svg>`,
+    circle: `<svg ${s}><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>`,
+    cross: `<svg ${s}><path d="M12 2v20M2 12h20"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>`,
+    jam: `<svg ${s}><rect x="3" y="10" width="11" height="7" rx="2"/><circle cx="6" cy="18" r="1.5"/><circle cx="11" cy="18" r="1.5"/><rect x="14" y="7" width="7" height="10" rx="2"/></svg>`,
+    light: `<svg ${s}><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>`
+  };
+  return map[key] || ICONS.home;
+}
+
+// =========================================================================
+// 2. DATA: VOCABULARY (36 exact items)
+// =========================================================================
+const VOCAB = [
+  { id:'v1', cat:'chores', catLabel:'Việc nhà (7.1)', en:'water the plants', vi:'tưới cây', note:'', icon:'plant' },
+  { id:'v2', cat:'chores', catLabel:'Việc nhà (7.1)', en:'empty the garbage can', vi:'đổ thùng rác', note:'', icon:'trash' },
+  { id:'v3', cat:'chores', catLabel:'Việc nhà (7.1)', en:'dust the shelves', vi:'lau bụi kệ', note:'', icon:'shelf' },
+  { id:'v4', cat:'chores', catLabel:'Việc nhà (7.1)', en:'clean up the kitchen', vi:'dọn dẹp nhà bếp', note:'', icon:'kitchen' },
+  { id:'v5', cat:'chores', catLabel:'Việc nhà (7.1)', en:'throw out the garbage', vi:'đổ / vứt rác', note:'', icon:'trash' },
+  { id:'v6', cat:'chores', catLabel:'Việc nhà (7.1)', en:'do the laundry', vi:'giặt đồ', note:'Có thể dùng do the + V-ing: do the ironing, do the shopping.', icon:'laundry' },
+  { id:'v7', cat:'chores', catLabel:'Việc nhà (7.1)', en:'load the dishwasher', vi:'xếp chén vào máy rửa chén', note:'', icon:'dish' },
+  { id:'v8', cat:'chores', catLabel:'Việc nhà (7.1)', en:'wash the dishes', vi:'rửa chén dĩa', note:'', icon:'dish' },
+  { id:'v9', cat:'chores', catLabel:'Việc nhà (7.1)', en:'clear the table', vi:'dọn bàn ăn', note:'', icon:'table' },
+  { id:'v10', cat:'chores', catLabel:'Việc nhà (7.1)', en:'sweep the floor', vi:'quét nhà', note:'', icon:'broom' },
+  { id:'v11', cat:'chores', catLabel:'Việc nhà (7.1)', en:'feed the pet', vi:'cho thú cưng ăn', note:'', icon:'pet' },
+  { id:'v12', cat:'chores', catLabel:'Việc nhà (7.1)', en:'iron the clothes', vi:'ủi quần áo', note:'Cũng dùng được: do the ironing.', icon:'iron' },
+  // Support (10)
+  { id:'v13', cat:'support', catLabel:'Từ vựng bổ trợ', en:'clothes', vi:'quần áo', note:'', icon:'clothes' },
+  { id:'v14', cat:'support', catLabel:'Từ vựng bổ trợ', en:'garbage / garbage can', vi:'rác / thùng rác', note:'', icon:'trash' },
+  { id:'v15', cat:'support', catLabel:'Từ vựng bổ trợ', en:'dishes', vi:'chén dĩa', note:'', icon:'dish' },
+  { id:'v16', cat:'support', catLabel:'Từ vựng bổ trợ', en:'kitchen', vi:'nhà bếp', note:'', icon:'kitchen' },
+  { id:'v17', cat:'support', catLabel:'Từ vựng bổ trợ', en:'dishwasher', vi:'máy rửa chén', note:'', icon:'dish' },
+  { id:'v18', cat:'support', catLabel:'Từ vựng bổ trợ', en:'laundry', vi:'đồ giặt', note:'', icon:'laundry' },
+  { id:'v19', cat:'support', catLabel:'Từ vựng bổ trợ', en:'floor', vi:'sàn nhà', note:'', icon:'broom' },
+  { id:'v20', cat:'support', catLabel:'Từ vựng bổ trợ', en:'pet / plant', vi:'thú cưng / cây', note:'', icon:'pet' },
+  { id:'v21', cat:'support', catLabel:'Từ vựng bổ trợ', en:'shelves', vi:'kệ (số nhiều của shelf)', note:'', icon:'shelf' },
+  { id:'v22', cat:'support', catLabel:'Từ vựng bổ trợ', en:'table', vi:'bàn', note:'', icon:'table' },
+  // City features (14)
+  { id:'v23', cat:'city', catLabel:'Thành phố (7.2)', en:'bench', vi:'ghế băng / ghế đá', note:'', icon:'bench' },
+  { id:'v24', cat:'city', catLabel:'Thành phố (7.2)', en:'playground', vi:'sân chơi', note:'', icon:'playground' },
+  { id:'v25', cat:'city', catLabel:'Thành phố (7.2)', en:'bike lane', vi:'làn xe đạp', note:'', icon:'bike' },
+  { id:'v26', cat:'city', catLabel:'Thành phố (7.2)', en:'sidewalk', vi:'vỉa hè', note:'', icon:'sidewalk' },
+  { id:'v27', cat:'city', catLabel:'Thành phố (7.2)', en:'cash machine', vi:'máy rút tiền (ATM)', note:'', icon:'atm' },
+  { id:'v28', cat:'city', catLabel:'Thành phố (7.2)', en:'sign', vi:'biển báo', note:'', icon:'sign' },
+  { id:'v29', cat:'city', catLabel:'Thành phố (7.2)', en:'fountain', vi:'đài phun nước', note:'', icon:'fountain' },
+  { id:'v30', cat:'city', catLabel:'Thành phố (7.2)', en:'traffic circle', vi:'vòng xoay', note:'', icon:'circle' },
+  { id:'v31', cat:'city', catLabel:'Thành phố (7.2)', en:'intersection', vi:'giao lộ / ngã tư', note:'', icon:'cross' },
+  { id:'v32', cat:'city', catLabel:'Thành phố (7.2)', en:'traffic jam', vi:'kẹt xe', note:'', icon:'jam' },
+  { id:'v33', cat:'city', catLabel:'Thành phố (7.2)', en:'litter', vi:'rác vứt bừa bãi', note:'Danh từ không đếm được', icon:'trash' },
+  { id:'v34', cat:'city', catLabel:'Thành phố (7.2)', en:'traffic light', vi:'đèn giao thông', note:'', icon:'light' },
+  { id:'v35', cat:'city', catLabel:'Thành phố (7.2)', en:'bin', vi:'thùng rác', note:'Đồng nghĩa: trash can', icon:'trash' },
+  { id:'v36', cat:'city', catLabel:'Thành phố (7.2)', en:'trash can', vi:'thùng rác', note:'Đồng nghĩa: bin', icon:'trash' }
+];
+
+// =========================================================================
+// 3. DATA: PASSAGES (READING & CLOZE)
+// =========================================================================
+const READING_PASSAGES = [
+  {
+    id:'p1', title:'Passage 1 – The City That Banned Cars', range:'Câu 135–145', from:135, to:145,
+    text:`Pontevedra is a city in Spain. Before 1999, its downtown was noisy and dirty: parked cars and scooters filled the sidewalks, and the traffic was dangerous. Between 1996 and 2006, thirty people died in traffic accidents.
+
+In 1999, the new mayor, Miguel Anxo Fernández Lores, decided to ban almost all cars from the downtown area. Today, the streets are quiet, and there are green spaces and playgrounds everywhere. Nobody has died in a traffic accident since 2009, and CO2 emissions are 70% lower.
+
+The mayor also doesn't allow big shopping malls outside the center, so the local stores have stayed busy for years. Since the ban, central Pontevedra has gained 12,000 new residents. Many of them are young families from other parts of Spain, who want their children to live in a cleaner and safer city.`
+  },
+  {
+    id:'p2', title:'Passage 2 – The Cubo House', range:'Câu 146–156', from:146, to:156,
+    text:`Millions of people around the world live in poor-quality, crowded housing called slums. People in slums have a low quality of life and often have health problems. Governments would like to help them, but building good houses takes a long time and costs a lot of money.
+
+Earl Forlales, a 23-year-old from Manila in the Philippines, has designed a house that may help. It is called Cubo, and it is made from bamboo. It won first prize in a competition about cities of the future. The judges liked it because it is cheap and quick to build. According to Forlales, the materials for one house can be made in a week, and the house can be built in just four hours. Cubo is also good for the planet, because bamboo is the fastest-growing plant in the world.
+
+Forlales is using the $60,000 prize to build houses. He hopes companies will invest in his business so he can start building for the poorest people in Manila. He plans to build houses for 10,000 families in the Philippines in the next five years. Some houses will be connected, so residents will share bathrooms and kitchens and save money. He also thinks shared space will help build communities. Although he will only build Cubo in the Philippines at first, he believes it could also work in other places where bamboo grows, such as Africa and South America.`
+  },
+  {
+    id:'p3', title:'Passage 3 – A Model City: Curitiba', range:'Câu 157–164', from:157, to:164,
+    text:`For many years, people have called Curitiba, in Brazil, a model city. In the 1960s, city planners, including Jaime Lerner, who later became mayor, wanted to create a green, friendly city while keeping its identity. In 1972, part of the downtown area became pedestrian-only. In 1974, they developed the Bus Rapid Transit (BRT) system, with special bus lanes and stations on all the main roads. The buses were longer, and people paid before getting on, so trips were quicker and the buses could carry more people.
+
+Today, about 85% of people use the BRT, and pollution is 25% lower than in other Brazilian cities. Curitiba has more than 50 square meters of green space per person, compared with just 2 in Buenos Aires. In 1989, the city also started a 'trash for tokens' program: for 1.8 kg of garbage, people receive a token to buy 0.9 kg of food.
+
+However, the city has problems, too. Since the 1960s, the population has grown from 350,000 to about 2 million, and there aren't enough affordable homes. About 8% of the population lives in poor-quality housing called favelas.`
+  }
+];
+
+const CLOZE_PASSAGES = [
+  {
+    id:'c1', title:'Cloze 1 – An email about housework', range:'Câu 165–173', from:165, to:173,
+    text:`Dear Lan,
+It's Saturday, and my roommates and I are cleaning our apartment. I (165) ______ swept the floor, and Minh (166) ______ washed the dishes, so the kitchen looks great. We haven't cleaned the bathroom (167) ______. We've shared this apartment (168) ______ two years, and (169) ______ we moved in, we have done the chores together.
+(170) ______ Tuan is very tired today, he's (171) ______ emptied the garbage can. Our apartment is small. (172) ______, it's cozy, and it's close to the university, (173) ______.
+See you soon! – Hoa`
+  },
+  {
+    id:'c2', title:"Cloze 2 – Seoul's highway", range:'Câu 174–181', from:174, to:181,
+    text:`Seoul, the capital of South Korea, had a serious air pollution problem (174) ______ many years. A busy highway ran through the city center (175) ______ 1973 (176) ______ 2003, and about 170,000 vehicles used it every day. The road was very busy (177) ______ 8:00 a.m. (178) ______ 7:00 p.m.
+Many people wanted more lanes, but the government removed the highway and opened the river again. (179) ______ then, residents have enjoyed a riverside park with 1.5 million trees. (180) ______ nearly twenty years, local people and tourists have enjoyed the river, and since the highway disappeared, people (181) ______ driving into the city. Now they take the subway!`
+  },
+  {
+    id:'c3', title:'Cloze 3 – A phone call', range:'Câu 182–189', from:182, to:189,
+    text:`A: Good morning, Sunrise Hotel. (182) ______ Lan. (183) ______?
+B: Hello, (184) ______ Mark Brown. Could I (185) ______ to Ms. Tran, please?
+A: I'm sorry, she's (186) ______ at the moment.
+B: Oh, OK. Could you ask her to call me back?
+A: Of course. Sorry, I can't hear you very well. Can you speak a (187) ______ louder?
+B: Yes, sure. My number is 0901 234 567.
+A: Thank you. I'll tell her.
+B: Thanks for your (188) ______.
+A: (189) ______ for calling. Goodbye.`
+  },
+  {
+    id:'c4', title:'Cloze 4 – A new kind of house', range:'Câu 190–196', from:190, to:196,
+    text:`Millions of people around the world live in poor-quality housing called slums. (190) ______ governments would like to help them, building good houses takes a long time (191) ______ is very expensive. A young designer from Manila has created a bamboo house called Cubo. It is a very simple house, (192) ______ it is strong, and it is good for the planet (193) ______.
+He has lived in the Philippines (194) ______ he was born, so he is starting there. He has (195) ______ chosen the land for the first houses, but he hasn't started building (196) ______.`
+  }
+];
+
+// =========================================================================
+// 4. DATA: ALL 215 QUESTIONS (100% VERBATIM, ans = 0..3)
+// =========================================================================
+const SECTIONS = [
+  { key:'A', name:'Từ vựng – Household chores', short:'A. Việc nhà', count:19, icon:'home' },
+  { key:'B', name:'Từ vựng – City features', short:'B. Đặc điểm TP', count:18, icon:'city' },
+  { key:'C', name:'Ngữ pháp 7.1 – already, yet, just', short:'C. already/yet/just', count:28, icon:'clock' },
+  { key:'D', name:'Ngữ pháp 7.2 – for và since', short:'D. for/since', count:26, icon:'clock' },
+  { key:'E', name:'Ngữ pháp 7.3 – Linkers', short:'E. Linkers', count:24, icon:'link' },
+  { key:'F', name:'Telephone language (7.4)', short:'F. Điện thoại', count:19, icon:'phone' },
+  { key:'G', name:'Reading – Bài đọc hiểu', short:'G. Đọc hiểu', count:30, icon:'fileText' },
+  { key:'H', name:'Cloze – Bài điền khuyết', short:'H. Cloze', count:32, icon:'edit' },
+  { key:'I', name:'Bài tập tổng hợp', short:'I. Tổng hợp', count:19, icon:'sparkle' }
+];
+
+const L2I = { A:0, B:1, C:2, D:3 };
+const I2L = ['A', 'B', 'C', 'D'];
+const Q = (id, sec, q, opts, ans, exp) => ({ id, sec, q, opts, ans: L2I[ans], exp });
+
+const questions = [
+  // A (1–19)
+  Q(1,'A',"Please ___ the dishwasher after dinner so we can start it before bed.",["feed","water","dust","load"],'D',"load – load the dishwasher = xếp chén dĩa vào máy rửa chén."),
+  Q(2,'A',"My plants look dry. I need to ___ them.",["water","sweep","iron","empty"],'A',"water – water the plants = tưới cây."),
+  Q(3,'A',"My cat is hungry, so I have to ___ her before I leave for work.",["dust","load","feed","iron"],'C',"feed – feed the pet = cho thú cưng ăn."),
+  Q(4,'A',"After dinner, please ___ the table and take the dishes to the sink.",["water","dust","clear","sweep"],'C',"clear – clear the table = dọn bàn ăn."),
+  Q(5,'A',"There is a lot of dust on the bookcase. I'll ___ the shelves this afternoon.",["dust","feed","empty","load"],'A',"dust – dust the shelves = lau bụi kệ."),
+  Q(6,'A',"The garbage can is full. Can you ___ it, please?",["water","iron","dust","empty"],'D',"empty – empty the garbage can = đổ thùng rác."),
+  Q(7,'A',"My shirt is wrinkled. I need to ___ it before the interview.",["sweep","iron","feed","load"],'B',"iron – iron the clothes = ủi quần áo."),
+  Q(8,'A',"Which verb goes with 'the floor'?",["iron","sweep","feed","water"],'B',"sweep – sweep the floor = quét nhà."),
+  Q(9,'A',"Which phrase is correct?",["feed the laundry","dust the laundry","water the laundry","do the laundry"],'D',"do the laundry – Chỉ có do the laundry (giặt đồ) là cụm đúng."),
+  Q(10,'A',"Which phrase is NOT a household chore?",["sit on the bench","wash the dishes","sweep the floor","throw out the garbage"],'A',"sit on the bench – Sit on the bench (ngồi ghế băng) không phải việc nhà."),
+  Q(11,'A',"'Clean up the kitchen' có nghĩa là gì?",["Nấu ăn trong bếp","Mua đồ cho nhà bếp","Dọn dẹp nhà bếp","Sơn lại nhà bếp"],'C',"Dọn dẹp nhà bếp – clean up = dọn dẹp."),
+  Q(12,'A',"'Throw out the garbage' có nghĩa là gì?",["Quét nhà","Ủi quần áo","Đổ / vứt rác","Tưới cây"],'C',"Đổ / vứt rác – throw out = vứt đi; garbage = rác."),
+  Q(13,'A',"I don't like ___ the ironing. It takes a long time.",["doing","making","loading","clearing"],'A',"doing – Cấu trúc do the + V-ing: do the ironing, do the shopping."),
+  Q(14,'A',"Tom does the shopping every Sunday. This means he ___ every Sunday.",["cleans the shelves","washes the dishes","feeds the pet","buys food and things for the house"],'D',"buys food and things for the house – do the shopping = đi mua sắm / đi chợ."),
+  Q(15,'A',"We put dirty plates and glasses in the ___ to wash them.",["garbage can","dishwasher","shelves","laundry"],'B',"dishwasher – dishwasher = máy rửa chén."),
+  Q(16,'A',"I have a lot of ___ to do: three pairs of jeans, five shirts and some towels.",["shelves","laundry","plants","pets"],'B',"laundry – laundry = quần áo cần giặt."),
+  Q(17,'A',"We have two dogs and a bird. Everyone in the family helps to feed the ___.",["plants","floors","dishes","pets"],'D',"pets – feed the pets = cho thú cưng ăn."),
+  Q(18,'A',"Don't forget to ___ out the garbage tonight. The truck comes early tomorrow.",["throw","clear","dust","water"],'A',"throw – throw out the garbage."),
+  Q(19,'A',"Which word is different from the others?",["sweep","dust","fountain","iron"],'C',"fountain – Fountain (đài phun nước) là city feature; ba từ còn lại là động từ chỉ việc nhà."),
+
+  // B (20–37)
+  Q(20,'B',"You can get money here. It's a ___.",["fountain","bench","cash machine","sign"],'C',"cash machine – cash machine = máy rút tiền (ATM)."),
+  Q(21,'B',"The road goes in a circle here. It's a ___.",["traffic circle","intersection","sidewalk","playground"],'A',"traffic circle – traffic circle = vòng xoay."),
+  Q(22,'B',"You walk on this. It's next to the road.",["fountain","bench","sign","sidewalk"],'D',"sidewalk – sidewalk = vỉa hè."),
+  Q(23,'B',"Children go here to play after school.",["intersection","playground","cash machine","traffic light"],'B',"playground – playground = sân chơi."),
+  Q(24,'B',"Roads meet here, and people can cross the street. It's an ___.",["playground","intersection","bench","bin"],'B',"intersection – intersection = giao lộ / ngã tư."),
+  Q(25,'B',"Cyclists ride on this part of the street.",["sidewalk","bench","fountain","bike lane"],'D',"bike lane – bike lane = làn xe đạp."),
+  Q(26,'B',"You sit on this in a park.",["bench","fountain","sign","bin"],'A',"bench – bench = ghế băng / ghế đá."),
+  Q(27,'B',"Water comes out of this in a park or a square.",["bench","sign","fountain","bike lane"],'C',"fountain – fountain = đài phun nước."),
+  Q(28,'B',"It gives drivers information, for example the speed limit.",["bench","bin","sign","litter"],'C',"sign – sign = biển báo."),
+  Q(29,'B',"Cars must stop when it is red. It's a ___.",["traffic light","traffic jam","traffic circle","intersection"],'A',"traffic light – traffic light = đèn giao thông."),
+  Q(30,'B',"Because of a ___ on the main road, I arrived late.",["playground","fountain","bench","traffic jam"],'D',"traffic jam – traffic jam = kẹt xe."),
+  Q(31,'B',"Don't drop ___ in the park. Put your empty bottles in the bin.",["benches","litter","signs","fountains"],'B',"litter – litter = rác vứt bừa bãi (không đếm được)."),
+  Q(32,'B',"'Bin' và 'trash can' đều có nghĩa là:",["ghế băng","thùng rác","biển báo","vỉa hè"],'B',"thùng rác – bin / trash can = thùng rác."),
+  Q(33,'B',"'Traffic circle' có nghĩa là:",["ngã tư","đèn giao thông","kẹt xe","vòng xoay"],'D',"vòng xoay – traffic circle = vòng xoay."),
+  Q(34,'B',"'Sidewalk' có nghĩa là:",["vỉa hè","làn xe đạp","sân chơi","ghế đá"],'A',"vỉa hè – sidewalk = vỉa hè."),
+  Q(35,'B',"I need to take out some money. Is there a ___ near here?",["playground","fountain","cash machine","bike lane"],'C',"cash machine – cash machine = máy ATM."),
+  Q(36,'B',"Which word is NOT a city feature?",["bench","fountain","laundry","sidewalk"],'C',"laundry – Laundry (đồ giặt) thuộc nhóm việc nhà."),
+  Q(37,'B',"Pontevedra has green spaces and children's ___ everywhere.",["playgrounds","traffic jams","cash machines","intersections"],'A',"playgrounds – Bài đọc: green spaces and children's playgrounds everywhere."),
+
+  // C (38–65)
+  Q(38,'C',"I've ___ cleaned the kitchen, so we can relax now.",["yet","since","ago","already"],'D',"already – already đứng giữa have/has và V3 trong câu khẳng định."),
+  Q(39,'C',"Have you finished your homework ___?",["since","yet","ago","ever"],'B',"yet – yet đứng cuối câu nghi vấn để hỏi hành động đã xong chưa."),
+  Q(40,'C',"I haven't thrown out the garbage ___.",["already","yet","just","ever"],'B',"yet – Câu phủ định dùng yet (chưa)."),
+  Q(41,'C',"Don't walk on the floor – I just ___ it.",["have swept","sweep","am sweeping","swept"],'D',"swept – just + Simple Past (V2/ed): I just swept it."),
+  Q(42,'C',"A: Have you had lunch yet?   B: Yes, I ___ had a sandwich.",["just","yet","for","since"],'A',"just – just + V2/ed = vừa mới."),
+  Q(43,'C',"My sister ___ called. She'll be here in a few minutes.",["yet","since","just","for"],'C',"just – just = vừa mới (hành động xảy ra ngay trước lúc nói)."),
+  Q(44,'C',"I haven't opened the letter ___ because I'm nervous.",["already","just","yet","still"],'C',"yet – Phủ định → yet đứng cuối câu."),
+  Q(45,'C',"A: Should I load the dishwasher?   B: No need. I ___ it.",["'ve already done","don't already do","already don't do","'m already do"],'A',"'ve already done – I've already done it = tôi đã làm rồi."),
+  Q(46,'C',"Which sentence is correct?",["I've loaded already the dishwasher.","I've yet loaded the dishwasher.","I've loaded yet the dishwasher.","I've already loaded the dishwasher."],'D',"I've already loaded the dishwasher. – already đứng giữa have/has và V3."),
+  Q(47,'C',"Which sentence is correct?",["She hasn't already called me.","She hasn't called me yet.","She has called me yet.","She yet hasn't call me."],'B',"She hasn't called me yet. – Phủ định + yet ở cuối câu; không dùng already trong câu phủ định."),
+  Q(48,'C',"They ___ the plants yet, so the leaves are dry.",["didn't watered","haven't watered","hasn't watered","don't water"],'B',"haven't watered – yet đi với haven't + V3."),
+  Q(49,'C',"___ your brother ___ the shopping yet?",["Have / done","Did / done","Does / did","Has / done"],'D',"Has / done – Has + S (số ít) + V3 + yet?"),
+  Q(50,'C',"'I haven't fed the cat yet' có nghĩa là:",["Tôi chưa cho mèo ăn (sẽ làm sau)","Tôi đã cho mèo ăn rồi","Tôi không bao giờ cho mèo ăn","Tôi vừa mới cho mèo ăn"],'A',"Tôi chưa cho mèo ăn (sẽ làm sau) – haven't ... yet = chưa."),
+  Q(51,'C',"'He's already ironed his shirt' có nghĩa là:",["Anh ấy chưa ủi áo","Anh ấy sẽ ủi áo ngày mai","Anh ấy đã ủi áo rồi","Anh ấy không thích ủi áo"],'C',"Anh ấy đã ủi áo rồi – already = rồi."),
+  Q(52,'C',"Từ nào diễn tả hành động 'vừa mới' xảy ra?",["yet","already","just","since"],'C',"just – just = vừa mới."),
+  Q(53,'C',"Từ nào dùng trong câu phủ định / nghi vấn để nói hành động chưa xong hoặc hỏi đã xong chưa?",["yet","already","just","too"],'A',"yet – yet = chưa / chưa nhỉ."),
+  Q(54,'C',"Choose the correct order: already / the dishes / washed / I've",["I've washed already the dishes.","Already I've the dishes washed.","I've the dishes already washed.","I've already washed the dishes."],'D',"I've already washed the dishes. – S + have + already + V3 + O."),
+  Q(55,'C',"Choose the correct order: you / thrown out / have / the garbage / yet / ?",["Yet have you thrown out the garbage?","Have you thrown out the garbage yet?","Have you yet thrown the out garbage?","You have thrown out the garbage yet?"],'B',"Have you thrown out the garbage yet? – Have + S + V3 + O + yet?"),
+  Q(56,'C',"A: Have you swept the floor?   B: Yes, I have, but I ___ thrown out the garbage ___.",["have / already","haven't / yet","didn't / yet","haven't / already"],'B',"haven't / yet – haven't + V3 + yet."),
+  Q(57,'C',"Find the mistake: 'She hasn't cleaned her room already.'",["hasn't","cleaned","her room","already"],'D',"already – Câu phủ định dùng yet, không dùng already → She hasn't cleaned her room yet."),
+  Q(58,'C',"Find the mistake: 'I have finished my report yet.'",["have","finished","my report","yet"],'D',"yet – yet không dùng trong câu khẳng định → I've already finished my report."),
+  Q(59,'C',"Find the mistake: 'Has he went home yet?'",["Has","he","went","yet"],'C',"went – Has + S + V3 (gone) → Has he gone home yet?"),
+  Q(60,'C',"The bus left a minute ago. = ___",["The bus hasn't left yet.","The bus will just leave.","The bus just left.","The bus yet left."],'C',"The bus just left. – just = vừa mới."),
+  Q(61,'C',"Theo giáo trình, 'just' đi với thì nào?",["Simple Past","Present Continuous","Future Simple","Past Perfect"],'A',"Simple Past – Ví dụ: I just made some coffee."),
+  Q(62,'C',"Trong câu 'I haven't ironed my clothes yet', những từ thường được nhấn trọng âm (sentence stress) là:",["Chỉ từ 'I' và 'my'","Chỉ từ 'the' và 'a'","Tất cả các từ nhấn như nhau","Từ mang nghĩa chính: ironed, clothes, yet"],'D',"Từ mang nghĩa chính: ironed, clothes, yet – Từ nội dung (động từ chính, danh từ, trạng từ) thường được nhấn."),
+  Q(63,'C',"A: Does Pam want to see the movie?   B: No, she ___ it.",["hasn't already seen","has already seen","has seen yet","already has saw"],'B',"has already seen – has already seen = đã xem rồi."),
+  Q(64,'C',"A: Has Paulo started college ___?   B: Yes, he started a month ago.",["just","yet","for","since"],'B',"yet – Câu hỏi: has + S + V3 + yet?"),
+  Q(65,'C',"A: Do you want some coffee?   B: No, thanks. I ___ a cup.",["yet had","have yet had","had yet","just had"],'D',"just had – just + V2: I just had a cup = tôi vừa uống một tách."),
+
+  // D (66–91)
+  Q(66,'D',"She has lived here ___ 2015.",["since","for","from","ago"],'A',"since – since + mốc thời gian bắt đầu."),
+  Q(67,'D',"They have been married ___ ten years.",["since","from","for","ago"],'C',"for – for + khoảng thời gian."),
+  Q(68,'D',"You still live in Hanoi. How long ___ you ___ there?",["did / live","do / live","have / lived","are / living"],'C',"have / lived – Tình huống còn tiếp diễn → Present Perfect."),
+  Q(69,'D',"We haven't had cars here ___ a long time.",["for","since","from","to"],'A',"for – for a long time = trong một thời gian dài."),
+  Q(70,'D',"Nobody has died on this street ___ 2009.",["for","during","ago","since"],'D',"since – since 2009 = kể từ năm 2009."),
+  Q(71,'D',"I've known him ___ I was a child.",["for","since","from","while"],'B',"since – since + mệnh đề Simple Past."),
+  Q(72,'D',"Lores has been mayor ___ over twenty years.",["since","for","from","ago"],'B',"for – for + khoảng thời gian."),
+  Q(73,'D',"Anna lived in Madrid from 2010 to 2014. She doesn't live there now. Which question is correct?",["How long has she lived in Madrid?","How long does she live in Madrid?","How long is she living in Madrid?","How long did she live in Madrid?"],'D',"How long did she live in Madrid? – Hành động đã chấm dứt → Simple Past."),
+  Q(74,'D',"My brother ___ in Da Nang since 2020. He still lives there.",["has lived","lived","lives","is living"],'A',"has lived – since + Present Perfect."),
+  Q(75,'D',"Which expression is used with 'for'?",["last Monday","2019","two weeks","I was ten"],'C',"two weeks – for + khoảng thời gian: two weeks."),
+  Q(76,'D',"Which expression is used with 'since'?",["a long time","ages","March","six months"],'C',"March – since + mốc thời gian: March."),
+  Q(77,'D',"The city's stores have been busy ___ years.",["for","since","from","during"],'A',"for – for years = nhiều năm."),
+  Q(78,'D',"They ___ together for three years. They're still a great team.",["worked","work","were working","have worked"],'D',"have worked – Còn tiếp diễn → Present Perfect."),
+  Q(79,'D',"I lived in Paris ___ 1990 ___ 1996.",["since / to","from / to","for / since","from / since"],'B',"from / to – Khoảng thời gian đã kết thúc: from ... to ..."),
+  Q(80,'D',"Find the mistake: 'I live here since 2010.'",["live","here","since","2010"],'A',"live – Phải dùng Present Perfect → I have lived here since 2010."),
+  Q(81,'D',"Find the mistake: 'He has worked at this school since five years.'",["has","worked","since","five years"],'C',"since – five years là khoảng thời gian → dùng for."),
+  Q(82,'D',"She has been a painter ___ she was a teenager.",["since","for","from","during"],'A',"since – since + mệnh đề Simple Past."),
+  Q(83,'D',"I haven't seen her ___ ages.",["since","from","for","to"],'C',"for – for ages = rất lâu rồi."),
+  Q(84,'D',"We ___ here for three hours. Let's go home.",["were","are","have been","had been"],'C',"have been – for three hours + Present Perfect."),
+  Q(85,'D',"'I've lived in Tokyo since 2020' có nghĩa là:",["Tôi vẫn đang sống ở Tokyo.","Tôi không còn sống ở Tokyo.","Tôi sẽ chuyển đến Tokyo năm 2020.","Tôi chưa bao giờ sống ở Tokyo."],'A',"Tôi vẫn đang sống ở Tokyo. – Present Perfect + since = còn tiếp diễn."),
+  Q(86,'D',"Which sentence is correct?",["I am here since Monday.","I was here since Monday.","I have been here from Monday.","I have been here since Monday."],'D',"I have been here since Monday. – since + Present Perfect."),
+  Q(87,'D',"In 'He's been mayor since 1999', the 's stands for:",["is","has","was","does"],'B',"has – 's + V3 (been) = has."),
+  Q(88,'D',"In 'We've worked together for ages', 've stands for:",["has","have","had","are"],'B',"have – We + 've = have."),
+  Q(89,'D',"Which question asks about the DURATION of a situation?",["Where does Lores live?","Who is Lores?","Why did Lores ban cars?","How long has Lores been mayor?"],'D',"How long has Lores been mayor? – How long + have/has + S + V3?"),
+  Q(90,'D',"Since đi với:",["mốc thời gian bắt đầu","khoảng thời gian","thời gian ở tương lai","tần suất"],'A',"mốc thời gian bắt đầu – for = khoảng thời gian; since = mốc bắt đầu."),
+  Q(91,'D',"Pontevedra has changed a lot ___ the ban.",["for","from","since","ago"],'C',"since – since the ban = kể từ lệnh cấm."),
+
+  // E (92–115)
+  Q(92,'E',"Governments would like to help slum residents, ___ building houses takes a long time.",["and","also","but","too"],'C',"but – but nối hai ý đối lập trong cùng một câu."),
+  Q(93,'E',"The Cubo house is cheap ___ quick to build.",["and","but","however","although"],'A',"and – and bổ sung thông tin."),
+  Q(94,'E',"Cubo is environmentally friendly, ___.",["however","but","although","as well"],'D',"as well – as well đứng cuối câu để bổ sung thông tin."),
+  Q(95,'E',"I like living with other people. ___, I don't like sharing a kitchen.",["Also","However","And","Too"],'B',"However – However đứng đầu câu mới, có dấu phẩy phía sau."),
+  Q(96,'E',"___ these houses are cheap, they are good quality.",["However","Although","And","Also"],'B',"Although – Although + mệnh đề nhượng bộ."),
+  Q(97,'E',"We have a spare bedroom, ___ you can't sleep there because it's full of boxes.",["and","too","as well","but"],'D',"but – but = nhưng."),
+  Q(98,'E',"I do all the cleaning up in my house. I do the laundry, ___.",["too","although","however","but"],'A',"too – too đứng cuối câu khẳng định."),
+  Q(99,'E',"My uncle has an amazing house with a huge garden. He has a swimming pool, ___!",["however","although","as well","but"],'C',"as well – as well = cũng; bổ sung thông tin."),
+  Q(100,'E',"I want to buy a house. ___, I don't earn enough money yet.",["Also,","Too,","However,","As well,"],'C',"However, – However, = tuy nhiên (tương phản)."),
+  Q(101,'E',"My roommates and I share everything. We ___ cook together.",["also","however","although","but"],'A',"also – also đứng trước động từ thường."),
+  Q(102,'E',"There is no garden at my building, ___ the park is very close.",["and","also","too","but"],'D',"but – but nối hai ý tương phản."),
+  Q(103,'E',"___ our neighbors are nice, we don't see them very often.",["However","Although","But","Also"],'B',"Although – Although + mệnh đề, + mệnh đề chính."),
+  Q(104,'E',"Which linker is used to ADD information?",["however","also","although","but"],'B',"also – also, too, as well, and = bổ sung."),
+  Q(105,'E',"Which linker CONTRASTS information and usually starts a new sentence, followed by a comma?",["Also","And","Too","However"],'D',"However – However, + mệnh đề."),
+  Q(106,'E',"Which sentence is correct?",["Although it's small, it's cozy.","Although it's small, but it's cozy.","It's small, however it's cozy.","It's small although, it's cozy."],'A',"Although it's small, it's cozy. – Không dùng Although và but trong cùng một câu."),
+  Q(107,'E',"Which sentence is correct?",["It's nice, however it's small.","It's nice however, small.","It's nice. However, it's small.","It's nice. But, it's small however."],'C',"It's nice. However, it's small. – However cần dấu chấm phía trước và dấu phẩy phía sau."),
+  Q(108,'E',"The apartment is near the center. It's cheap, ___.",["also","however","too","although"],'C',"too – too đứng cuối mệnh đề (also không đứng cuối)."),
+  Q(109,'E',"Which sentence is correct?",["The houses are also cheap.","The houses also are cheap.","The houses are cheap also too.","Also the houses are cheap, but."],'A',"The houses are also cheap. – also đứng sau động từ to be."),
+  Q(110,'E',"Find the mistake: 'Although the room is small, but it's comfortable.'",["Although","small","but","comfortable"],'C',"but – Không dùng Although và but trong cùng một câu."),
+  Q(111,'E',"'These houses are good quality although they're cheap.' = ___",["These houses are cheap because they are good quality.","Although these houses are cheap, they are good quality.","These houses are cheap, so they are bad quality.","These houses are good quality, and they aren't cheap."],'B',"Although these houses are cheap, they are good quality. – Although có thể đứng giữa câu hoặc đầu câu."),
+  Q(112,'E',"Chọn nhận định đúng về 'but' và 'however':",["However nối hai mệnh đề bằng dấu phẩy phía trước.","But nối hai mệnh đề trong một câu; However cần dấu chấm trước và dấu phẩy sau.","But phải đứng đầu câu mới và có dấu phẩy sau.","But và however không khác nhau về dấu câu."],'B',"But nối hai mệnh đề trong một câu; However cần dấu chấm trước và dấu phẩy sau. – Phân biệt but (liên từ) và however (trạng từ liên kết)."),
+  Q(113,'E',"Also, too và as well được dùng để:",["đối lập thông tin","chỉ nguyên nhân","chỉ kết quả","thêm thông tin"],'D',"thêm thông tin – Nhóm bổ sung thông tin."),
+  Q(114,'E',"Living in this city is exciting, ___ it's very expensive.",["but","however","although","also"],'A',"but – but đứng giữa câu, sau dấu phẩy."),
+  Q(115,'E',"Kris loves living in the country. ___ he sometimes gets wet when it rains, he doesn't mind.",["However","Also","Although","Too"],'C',"Although – Although + mệnh đề nhượng bộ."),
+
+  // F (116–134)
+  Q(116,'F',"At the office, you answer the phone: '___ How can I help you?'",["Hi! It's me.","I should get going.","This is Jane.","Talk soon."],'C',"This is Jane. – Office: This is ... How can I help you?"),
+  Q(117,'F',"You call a friend at home: 'Hi! ___. Is Fiona there?'",["It's John","Thank you for your help","How can I help you","I think you have the wrong number"],'A',"It's John – Home: Hi. This is / It's ... Is ... there?"),
+  Q(118,'F',"At the end of an office call, you say: 'Thank you for ___.'",["call","to call","called","calling"],'D',"calling – Thank you for + V-ing."),
+  Q(119,'F',"'I can't hear you very well. Can you speak a ___ louder?'",["few","little","much","many"],'B',"little – a little louder = to hơn một chút."),
+  Q(120,'F',"'Sorry, I think you have the wrong ___.'",["name","number","signal","battery"],'B',"number – wrong number = nhầm số."),
+  Q(121,'F',"'Hello, could I ___ to Alicia, please?'",["say","tell","call","speak"],'D',"speak – Could I speak to ..., please?"),
+  Q(122,'F',"'Hi, is Núria ___?'",["there","where","what","who"],'A',"there – Is ... there? = ... có ở đó không?"),
+  Q(123,'F',"'Can I call you ___ later? I'm very busy now.'",["away","off","back","in"],'C',"back – call you back = gọi lại cho bạn."),
+  Q(124,'F',"Which phrase is used to DEAL WITH A PROBLEM?",["Thanks for calling.","This is Jane. How can I help you?","Could you say that again, please?","Talk soon."],'C',"Could you say that again, please? – Dealing with problems: nghe không rõ, sóng yếu, sai số, hết pin."),
+  Q(125,'F',"'I should get going' is used to ___.",["end a conversation","answer the phone","respond to a caller","deal with a problem"],'A',"end a conversation – Ending conversation."),
+  Q(126,'F',"'Is Fiona there?' is used to ___.",["end a conversation","deal with a problem","answer an office call","respond and ask for someone"],'D',"respond and ask for someone – Respond: hỏi tìm người."),
+  Q(127,'F',"'Hello?' is the typical way to ___ at home.",["end a call","answer the phone","say there is a problem","ask for someone"],'B',"answer the phone – Answer – Home: Hello?"),
+  Q(128,'F',"Which sentence sounds more polite?",["What?","Could you say that again, please?","Say it again.","Speak louder."],'B',"Could you say that again, please? – Could you ... , please? lịch sự hơn."),
+  Q(129,'F',"Which sentence sounds more polite?",["I want Selina.","Give me Selina.","Where's Selina?","Could I speak to Selina, please?"],'D',"Could I speak to Selina, please? – Could I ... , please?"),
+  Q(130,'F',"'Could you say that again, please?' – Best response:",["I said, the meeting is at 3:30.","Thanks for calling.","This is Jane.","Sorry, she's busy at the moment."],'A',"I said, the meeting is at 3:30. – Lặp lại thông tin."),
+  Q(131,'F',"'Hello, could I speak to Alicia, please?' – Best response:",["I said, the meeting is at 3:30.","Thanks for calling.","Sorry, she's busy at the moment.","I should get going."],'C',"Sorry, she's busy at the moment. – Báo người đó đang bận."),
+  Q(132,'F',"Your phone battery is almost empty. What do you say?",["Thank you for your help.","This is Jane.","My battery is running out. I'll call you back.","Hi! It's me."],'C',"My battery is running out. I'll call you back. – Dealing with problems."),
+  Q(133,'F',"'I'd like to speak to Kay Lam. I'm calling ___ of a technical problem.'",["because","although","however","also"],'A',"because – because of + danh từ = bởi vì."),
+  Q(134,'F',"Put the telephone conversation in the correct order.\n(a) Thanks for calling.\n(b) I'd like to speak to Kay Lam. I'm calling because of a technical problem.\n(c) Ah, OK. I'm sorry, but Kay isn't available at the moment. I'll ask her to call you back.\n(d) Hello, this is Laura Waters. Could I speak to Kay Lam, please?\n(e) Good afternoon, Tech World, this is Phoebe. How can I help you?\n(f) That's great. Thank you.\n(g) Sorry, I can't hear you very well. Could you say that again, please?",["d – e – g – b – c – f – a","e – d – b – g – c – f – a","e – g – d – b – c – a – f","e – d – g – b – c – f – a"],'D',"e – d – g – b – c – f – a – Trả lời máy → xin gặp Kay → nghe không rõ → lặp lại → Kay vắng → cảm ơn → kết thúc."),
+
+  // G - Passage 1 (135–145)
+  Q(135,'G',"Who decided to ban almost all cars from the downtown area?",["A group of young families","The mayor, Miguel Anxo Fernández Lores","The Spanish government","The shop owners"],'B',"The mayor, Miguel Anxo Fernández Lores – He decided to ban almost all cars."),
+  Q(136,'G',"When did the ban begin?",["In 1996","In 1999","In 2006","In 2009"],'B',"In 1999 – The new mayor decided in 1999."),
+  Q(137,'G',"How many people died in traffic accidents between 1996 and 2006?",["12,000","70","Nobody","30"],'D',"30 – Thirty people died."),
+  Q(138,'G',"What has happened to CO2 emissions?",["They have gone down by 70%.","They have gone up by 70%.","They haven't changed.","They have gone down by 12,000."],'A',"They have gone down by 70%. – CO2 emissions are 70% lower."),
+  Q(139,'G',"Why have the local stores stayed busy?",["There are many cars downtown.","The stores are very cheap.","Big shopping malls are not allowed outside the center.","Tourists visit them every year."],'C',"Big shopping malls are not allowed outside the center. – The mayor doesn't allow big malls outside the center."),
+  Q(140,'G',"Many of the new residents are ___.",["people from other countries","local shop owners","young families from other parts of Spain","retired people from the city"],'C',"young families from other parts of Spain – Họ là các gia đình trẻ từ nơi khác của Tây Ban Nha."),
+  Q(141,'G',"Which statement is TRUE according to the passage?",["Nobody has died in a traffic accident since 2009.","There were no sidewalks in the past.","Thirty people died every year before the ban.","The number of residents has decreased."],'A',"Nobody has died in a traffic accident since 2009. – Nobody has died since 2009."),
+  Q(142,'G',"Which statement is NOT true according to the passage?",["The streets are quiet now.","There are playgrounds everywhere.","The mayor doesn't allow big malls outside the center.","Most new residents come from other countries."],'D',"Most new residents come from other countries. – Họ đến từ nơi khác của Tây Ban Nha, không phải từ nước ngoài."),
+  Q(143,'G',"The word 'ban' (verb) is closest in meaning to ___.",["build","not allow","repair","clean"],'B',"not allow – ban = cấm."),
+  Q(144,'G',"What is the best title for the passage?",["Why Shopping Malls Are Good","The City That Banned Cars","Life in a Big Spanish Capital","A Short History of Bikes"],'B',"The City That Banned Cars – Ý chính: thành phố cấm xe hơi."),
+  Q(145,'G',"'Central Pontevedra has gained 12,000 new residents since the ban.' Why is the Present Perfect used?",["The action finished a long time ago.","It's a future plan.","It's a daily habit.","The situation started in the past and continues now."],'D',"The situation started in the past and continues now. – since + Present Perfect."),
+
+  // G - Passage 2 (146–156)
+  Q(146,'G',"What is a slum?",["Poor-quality, crowded housing","A very expensive neighborhood","A new type of bamboo","A building competition"],'A',"Poor-quality, crowded housing – slums = khu nhà ổ chuột."),
+  Q(147,'G',"How old is Earl Forlales?",["32","10","23","60"],'C',"23 – He is 23 years old."),
+  Q(148,'G',"Where is Forlales from?",["Hanoi, in Vietnam","Bangkok, in Thailand","Manila, in the Philippines","Lima, in Peru"],'C',"Manila, in the Philippines – From Manila."),
+  Q(149,'G',"What is the Cubo house made from?",["Bamboo","Concrete","Plastic","Metal"],'A',"Bamboo – made from bamboo."),
+  Q(150,'G',"How much prize money did he win?",["$10,000","$600,000","$23,000","$60,000"],'D',"$60,000 – The prize was $60,000."),
+  Q(151,'G',"How long does it take to build a Cubo house?",["One week","About four hours","One month","Five years"],'B',"About four hours – Làm vật liệu mất một tuần; xây nhà chỉ mất bốn giờ."),
+  Q(152,'G',"Why is Cubo good for the planet?",["It uses a lot of electricity.","Bamboo is the fastest-growing plant in the world.","It is very expensive.","It is built in big factories."],'B',"Bamboo is the fastest-growing plant in the world. – Bamboo grows very fast."),
+  Q(153,'G',"Why will some residents save money?",["They won't pay for the land.","They will live for free.","They will build the houses alone.","They will share bathrooms and kitchens."],'D',"They will share bathrooms and kitchens. – Connected houses → shared bathrooms and kitchens."),
+  Q(154,'G',"How many families will probably have Cubo houses in the next five years?",["10,000","1,000","60,000","23"],'A',"10,000 – He plans houses for 10,000 families."),
+  Q(155,'G',"Where could Cubo also work, according to Forlales?",["Only in Manila","Only in Europe","Africa and South America","In very cold countries"],'C',"Africa and South America – Other places where bamboo grows."),
+  Q(156,'G',"In 'Although he will only build Cubo in the Philippines at first, ...', the word 'Although' shows ___.",["addition","reason","contrast","time"],'C',"contrast – Although = tương phản."),
+
+  // G - Passage 3 (157–164)
+  Q(157,'G',"Who later became the mayor of Curitiba?",["Jaime Lerner","Earl Forlales","Miguel Anxo Fernández Lores","A BRT driver"],'A',"Jaime Lerner – Jaime Lerner."),
+  Q(158,'G',"What percentage of people use the BRT today?",["About 25%","About 8%","About 50%","About 85%"],'D',"About 85% – About 85%."),
+  Q(159,'G',"Why were BRT trips quicker?",["The buses were smaller.","People paid before getting on the bus.","There were fewer stations.","Cars could use the bus lanes."],'B',"People paid before getting on the bus. – Pay before they get on → quicker."),
+  Q(160,'G',"What can people buy with the 'trash tokens'?",["Bus tickets","Food","Clothes","Houses"],'B',"Food – Tokens to buy food."),
+  Q(161,'G',"What was the population of Curitiba in the 1960s?",["2 million","100,000","8%","350,000"],'D',"350,000 – Grown from 350,000 to about 2 million."),
+  Q(162,'G',"How many people live in favelas?",["About 8% of the population","About 85% of the population","About 25% of the population","More than 100,000 people"],'A',"About 8% of the population – About 8%."),
+  Q(163,'G',"The BRT system was developed in ___.",["1972","1989","1974","1960"],'C',"1974 – 1974 = BRT; 1972 = khu đi bộ; 1989 = trash for tokens."),
+  Q(164,'G',"Which sentence is TRUE?",["Curitiba has less green space than Buenos Aires.","The city has no problems.","Pollution in Curitiba is 25% lower than in other Brazilian cities.","Most people live in favelas."],'C',"Pollution in Curitiba is 25% lower than in other Brazilian cities. – Pollution is 25% lower."),
+
+  // H - Cloze 1 (165–173)
+  Q(165,'H',"Chỗ trống (165) — I (165) ______ swept the floor",["'ve already","haven't","yet","just have"],'A',"'ve already – Khẳng định: have + already + V3."),
+  Q(166,'H',"Chỗ trống (166) — and Minh (166) ______ washed the dishes",["yet","since","for","just"],'D',"just – just + Simple Past: vừa mới rửa chén."),
+  Q(167,'H',"Chỗ trống (167) — We haven't cleaned the bathroom (167) ______.",["already","yet","just","ever"],'B',"yet – Phủ định → yet cuối câu."),
+  Q(168,'H',"Chỗ trống (168) — We've shared this apartment (168) ______ two years",["since","for","from","ago"],'B',"for – two years = khoảng thời gian → for."),
+  Q(169,'H',"Chỗ trống (169) — and (169) ______ we moved in",["for","from","ago","since"],'D',"since – since + mệnh đề Simple Past (we moved in)."),
+  Q(170,'H',"Chỗ trống (170) — (170) ______ Tuan is very tired today,",["Although","However","But","Also"],'A',"Although – Although + mệnh đề, + mệnh đề chính."),
+  Q(171,'H',"Chỗ trống (171) — he's (171) ______ emptied the garbage can.",["yet","since","already","for"],'C',"already – he's already emptied = anh ấy đã đổ rồi."),
+  Q(172,'H',"Chỗ trống (172) — Our apartment is small. (172) ______, it's cozy,",["Although","Also","However","And"],'C',"However – However, + mệnh đề (tương phản, đầu câu mới)."),
+  Q(173,'H',"Chỗ trống (173) — and it's close to the university, (173) ______.",["too","however","although","but"],'A',"too – too đứng cuối câu để bổ sung thông tin."),
+
+  // H - Cloze 2 (174–181)
+  Q(174,'H',"Chỗ trống (174) — serious air pollution problem (174) ______ many years.",["since","from","ago","for"],'D',"for – for many years = trong nhiều năm."),
+  Q(175,'H',"Chỗ trống (175) — through the city center (175) ______ 1973",["since","from","for","at"],'B',"from – from 1973 to 2003 = khoảng thời gian đã kết thúc."),
+  Q(176,'H',"Chỗ trống (176) — 1973 (176) ______ 2003",["since","to","for","at"],'B',"to – from ... to ..."),
+  Q(177,'H',"Chỗ trống (177) — very busy (177) ______ 8:00 a.m.",["since","for","at","from"],'D',"from – from 8:00 a.m. to 7:00 p.m."),
+  Q(178,'H',"Chỗ trống (178) — 8:00 a.m. (178) ______ 7:00 p.m.",["to","since","after","at"],'A',"to – from ... to ..."),
+  Q(179,'H',"Chỗ trống (179) — (179) ______ then, residents have enjoyed a riverside park",["For","During","Since","At"],'C',"Since – Since then = kể từ đó."),
+  Q(180,'H',"Chỗ trống (180) — (180) ______ nearly twenty years, local people and tourists have enjoyed the river",["Since","From","For","Ago"],'C',"For – for nearly twenty years = suốt gần hai mươi năm."),
+  Q(181,'H',"Chỗ trống (181) — since the highway disappeared, people (181) ______ driving into the city.",["have stopped","stopped","will stop","had stopped"],'A',"have stopped – since + Present Perfect."),
+
+  // H - Cloze 3 (182–189)
+  Q(182,'H',"Chỗ trống (182) — Sunrise Hotel. (182) ______ Lan.",["This","Is it","That is","This is"],'D',"This is – Office: This is ... How can I help you?"),
+  Q(183,'H',"Chỗ trống (183) — (183) ______?",["How I can help you","How can I help you","How do I help you","What can help you"],'B',"How can I help you – Cách hỏi chuẩn của nhân viên văn phòng."),
+  Q(184,'H',"Chỗ trống (184) — Hello, (184) ______ Mark Brown.",["there is","this is","I have","here"],'B',"this is – Giới thiệu bản thân: this is ..."),
+  Q(185,'H',"Chỗ trống (185) — Could I (185) ______ to Ms. Tran, please?",["say","tell","hear","speak"],'D',"speak – Could I speak to ..., please?"),
+  Q(186,'H',"Chỗ trống (186) — I'm sorry, she's (186) ______ at the moment.",["busy","wrong","loud","number"],'A',"busy – she's busy at the moment."),
+  Q(187,'H',"Chỗ trống (187) — Can you speak a (187) ______ louder?",["few","much","little","many"],'C',"little – a little louder."),
+  Q(188,'H',"Chỗ trống (188) — Thanks for your (188) ______.",["calling","number","help","battery"],'C',"help – Thanks for your help."),
+  Q(189,'H',"Chỗ trống (189) — (189) ______ for calling. Goodbye.",["Thanks","Please","Sorry","Because"],'A',"Thanks – Thanks for calling."),
+
+  // H - Cloze 4 (190–196)
+  Q(190,'H',"Chỗ trống (190) — (190) ______ governments would like to help them,",["However","Also","Too","Although"],'D',"Although – Although + mệnh đề, + mệnh đề chính."),
+  Q(191,'H',"Chỗ trống (191) — takes a long time (191) ______ is very expensive.",["although","and","however","too"],'B',"and – and nối hai mệnh đề đồng đẳng."),
+  Q(192,'H',"Chỗ trống (192) — It is a very simple house, (192) ______ it is strong,",["too","but","also","as well"],'B',"but – but = nhưng."),
+  Q(193,'H',"Chỗ trống (193) — and it is good for the planet (193) ______.",["also","however","although","too"],'D',"too – too đứng cuối câu."),
+  Q(194,'H',"Chỗ trống (194) — He has lived in the Philippines (194) ______ he was born",["since","for","from","ago"],'A',"since – since + mệnh đề Simple Past."),
+  Q(195,'H',"Chỗ trống (195) — He has (195) ______ chosen the land for the first houses,",["yet","for","already","ago"],'C',"already – Khẳng định → already."),
+  Q(196,'H',"Chỗ trống (196) — but he hasn't started building (196) ______.",["already","just","yet","since"],'C',"yet – Phủ định → yet."),
+
+  // I (197–215)
+  Q(197,'I',"My daughter left home two years ago. = My daughter ___.",["hasn't lived at home for two years","has lived at home for two years","hasn't lived at home since two years","lived at home for two years now"],'A',"hasn't lived at home for two years – Chuyển sang Present Perfect phủ định + for."),
+  Q(198,'I',"I arrived at the hotel last Friday. I'm still there. = ___",["I've been at the hotel for Friday.","I was at the hotel since Friday.","I've arrived at the hotel since Friday.","I've been at the hotel since Friday."],'D',"I've been at the hotel since Friday. – since + mốc thời gian (Friday)."),
+  Q(199,'I',"Paul and Marta's wedding was ten years ago. = ___",["Paul and Marta have been married since ten years.","Paul and Marta have been married for ten years.","Paul and Marta were married for ten years.","Paul and Marta got married for ten years."],'B',"Paul and Marta have been married for ten years. – be married for + khoảng thời gian."),
+  Q(200,'I',"Sam started working here in 2019. He still works here. = ___",["Sam has worked here for 2019.","Sam has worked here since 2019.","Sam worked here since 2019.","Sam works here since 2019."],'B',"Sam has worked here since 2019. – since 2019 + Present Perfect."),
+  Q(201,'I',"I began living in Hue five years ago, and I still live there. = ___",["I lived in Hue for five years.","I've lived in Hue since five years.","I live in Hue for five years.","I've lived in Hue for five years."],'D',"I've lived in Hue for five years. – for five years + Present Perfect."),
+  Q(202,'I',"I did my homework before dinner, so it's finished now. = ___",["I've already done my homework.","I haven't done my homework yet.","I've done my homework yet.","I already haven't done my homework."],'A',"I've already done my homework. – already trong câu khẳng định."),
+  Q(203,'I',"Although the flat is small, it's comfortable. = ___",["The flat is small, however, but it's comfortable.","The flat is comfortable, so it's small.","The flat is small, but it's comfortable.","The flat is small, and it isn't comfortable."],'C',"The flat is small, but it's comfortable. – Although = but về nghĩa tương phản."),
+  Q(204,'I',"The apartment is cheap. It's near the center as well. = ___",["The apartment is cheap. However, it's near the center.","The apartment is cheap, but it's near the center.","The apartment is cheap, and it's near the center, too.","Although it's near the center, the apartment is cheap."],'C',"The apartment is cheap, and it's near the center, too. – as well = too = bổ sung thông tin."),
+  Q(205,'I',"Tôi đã dọn bàn rồi.",["I've already cleared the table.","I've cleared the table yet.","I haven't cleared the table already.","I already have clear the table."],'A',"I've already cleared the table. – already + V3 trong câu khẳng định."),
+  Q(206,'I',"Tôi chưa đổ rác.",["I haven't thrown out the garbage already.","I have thrown out the garbage yet.","I not thrown out the garbage yet.","I haven't thrown out the garbage yet."],'D',"I haven't thrown out the garbage yet. – haven't + V3 + yet."),
+  Q(207,'I',"Cô ấy vừa mới gọi cho tôi.",["She has called me yet.","She just called me.","She calls just me.","She just has call me."],'B',"She just called me. – just + Simple Past."),
+  Q(208,'I',"Gia đình tôi đã sống ở căn hộ này từ năm 2018.",["My family has lived in this apartment for 2018.","My family has lived in this apartment since 2018.","My family lived in this apartment since 2018.","My family is living in this apartment since 2018."],'B',"My family has lived in this apartment since 2018. – since + mốc thời gian + Present Perfect."),
+  Q(209,'I',"Cô ấy đã làm việc ở đây được ba năm.",["She has worked here since three years.","She worked here for three years now.","She works here since three years.","She has worked here for three years."],'D',"She has worked here for three years. – for + khoảng thời gian."),
+  Q(210,'I',"Căn nhà này rẻ, nhưng chất lượng tốt.",["This house is cheap, but it's good quality.","This house is cheap, however it's good quality.","Although this house is cheap, but it's good quality.","This house is cheap, too it's good quality."],'A',"This house is cheap, but it's good quality. – but nối hai mệnh đề tương phản."),
+  Q(211,'I',"A: Have you cleaned up the kitchen?   B: ___",["Yes, I haven't.","No, I've already done it.","Yes, I've already done it.","Yes, I haven't done it yet."],'C',"Yes, I've already done it. – Trả lời nhất quán: Yes + đã làm rồi."),
+  Q(212,'I',"A: Could you help me clean up the house? I haven't done everything.   B: ___ Have you swept the floor?",["I should get going.","Thanks for calling.","Of course!","Wrong number."],'C',"Of course! – Of course! = Dĩ nhiên rồi!"),
+  Q(213,'I',"A: Is dinner ready? I'm hungry!   B: No, sorry. I ___ it yet.",["haven't cooked","have cooked","already cooked","'ve just cooked"],'A',"haven't cooked – haven't + V3 + yet."),
+  Q(214,'I',"A: How long have you lived here?   B: ___",["In 2018.","Ago two years.","Next year.","Since 2018."],'D',"Since 2018. – How long ... ? → for / since."),
+  Q(215,'I',"A: Has Anneke been an artist for a long time?   B: Yes, she ___ a painter since she was a teenager.",["was","'s been","is","'d been"],'B',"'s been – since + Present Perfect.")
+];
+
+// Self-check assertion
+(function selfCheck() {
+  console.assert(questions.length === 215, `Expected 215 questions, got ${questions.length}`);
+  const idSet = new Set(questions.map(q => q.id));
+  for (let i = 1; i <= 215; i++) {
+    console.assert(idSet.has(i), `Missing question ID ${i}`);
+  }
+  console.assert(questions.every(q => Number.isInteger(q.ans) && q.ans >= 0 && q.ans <= 3), 'Every question must have valid ans 0..3');
+})();
+
+// =========================================================================
+// 5. PERSISTENCE (safe localStorage)
+// =========================================================================
+const STORE_KEY = 'u7_homelife_editorial_v2';
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return {};
+    return JSON.parse(raw) || {};
+  } catch (e) { return {}; }
+}
+function saveStore() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      theme: state.theme,
+      tab: state.tab,
+      answers: state.answers,
+      knownVocab: Array.from(state.knownVocab),
+      flagged: Array.from(state.flagged)
+    }));
+  } catch (e) {}
+}
+
+const saved = loadStore();
+const VALID_TABS = new Set(['overview','vocab','grammar','reading','cloze','quiz','review']);
+// Drop invalid answer indices left over from older schemas in localStorage
+const cleanAnswers = {};
+if (saved.answers && typeof saved.answers === 'object') {
+  Object.keys(saved.answers).forEach(k => {
+    const v = saved.answers[k];
+    if (Number.isInteger(v) && v >= 0 && v <= 3) cleanAnswers[k] = v;
+  });
+}
+const state = {
+  theme: saved.theme === 'dark' ? 'dark' : 'light',
+  tab: VALID_TABS.has(saved.tab) ? saved.tab : 'overview',
+  answers: cleanAnswers,
+  knownVocab: new Set(Array.isArray(saved.knownVocab) ? saved.knownVocab : []),
+  flagged: new Set(Array.isArray(saved.flagged) ? saved.flagged : []),
+  // Vocab UI
+  vFilter: 'all', vMode: 'flash', vSearch: '', fcDeck: [], fcIdx: 0, fcFlipped: false,
+  // Reading / Cloze
+  rdId: 'p1', rdFont: 15, czId: 'c1', activeBlank: 165,
+  // Quiz
+  qzFilter: 'ALL', qzMode: 'practice', examTemp: {}, examGraded: false, qzNavOpen: false,
+  // Review
+  rvFilter: 'wrong', rvSearch: '',
+  // Confetti flag per section
+  celebrated: new Set(),
+  pendingConfirm: null
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+// =========================================================================
+// 6. THEME & SPEECH
+// =========================================================================
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const btn = document.getElementById('theme-toggle');
+  btn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+}
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveStore();
+});
+
+const speechSupported = 'speechSynthesis' in window;
+function speakEn(text, btnEl) {
+  if (!speechSupported) return;
+  try {
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    if (btnEl) btnEl.classList.add('is-speaking');
+    u.onend = u.onerror = () => { if (btnEl) btnEl.classList.remove('is-speaking'); };
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+// =========================================================================
+// 7. CONFETTI BURST (pure Canvas, triggered at >= 80% section completion)
+// =========================================================================
+function launchConfetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('confetti-canvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#0F5C52','#1B7E70','#D96B38','#45C98E','#F0BA4E'];
+  const pieces = Array.from({length: 70}, () => ({
+    x: c.width * 0.5 + (Math.random() - 0.5) * 140,
+    y: c.height * 0.35,
+    vx: (Math.random() - 0.5) * 12,
+    vy: -Math.random() * 11 - 4,
+    r: 4 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    life: 85 + Math.random() * 30
+  }));
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--;
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.life / 100);
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.65);
+    });
+    frame++;
+    if (frame < 120) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  tick();
+}
+
+// =========================================================================
+// 8. NAVIGATION SETUP
+// =========================================================================
+const NAV_ITEMS = [
+  { key:'overview', label:'Tổng quan', short:'Tổng quan', icon:'home' },
+  { key:'vocab', label:'Từ vựng', short:'Từ vựng', icon:'layers' },
+  { key:'grammar', label:'Ngữ pháp & ĐT', short:'Ngữ pháp', icon:'book' },
+  { key:'reading', label:'Đọc hiểu', short:'Đọc hiểu', icon:'fileText' },
+  { key:'cloze', label:'Điền khuyết', short:'Cloze', icon:'edit' },
+  { key:'quiz', label:'Trắc nghiệm', short:'Quiz', icon:'checkSq' },
+  { key:'review', label:'Ôn lỗi & Key', short:'Ôn lỗi', icon:'flag' }
+];
+document.querySelectorAll('.nav-pill').forEach((btn, i) => {
+  const it = NAV_ITEMS[i];
+  btn.innerHTML = `${ICONS[it.icon]}<span>${it.label}</span>`;
+  btn.addEventListener('click', () => switchTab(it.key));
+});
+document.querySelectorAll('.m-tab').forEach((btn, i) => {
+  const it = NAV_ITEMS[i];
+  btn.innerHTML = `${ICONS[it.icon]}<span>${it.short}</span>`;
+  btn.addEventListener('click', () => switchTab(it.key));
+});
+
+function switchTab(tab) {
+  state.tab = tab;
+  saveStore();
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+  document.querySelectorAll('.nav-pill, .m-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  updateHeaderStat();
+  if (tab === 'overview') renderOverview();
+  if (tab === 'vocab') renderVocab();
+  if (tab === 'reading') renderReading();
+  if (tab === 'cloze') renderCloze();
+  if (tab === 'quiz') renderQuiz();
+  if (tab === 'review') renderReview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getStats() {
+  let done = 0, correct = 0, wrong = 0;
+  questions.forEach(q => {
+    const a = state.answers[q.id];
+    if (a !== undefined) {
+      done++;
+      if (a === q.ans) correct++; else wrong++;
+    }
+  });
+  return { done, correct, wrong, acc: done ? Math.round((correct / done) * 100) : 0 };
+}
+function updateHeaderStat() {
+  const st = getStats();
+  document.getElementById('header-stat').textContent = `${st.done}/215`;
+}
+
+// =========================================================================
+// 9. TAB 1: OVERVIEW
+// =========================================================================
+function svgRing(pct, color) {
+  const r = 29, c = 2 * Math.PI * r;
+  const off = c - (pct / 100) * c;
+  return `<svg viewBox="0 0 72 72">
+    <circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="7"/>
+    <circle cx="36" cy="36" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" style="transition:stroke-dashoffset .5s ease"/>
+  </svg>`;
+}
+
+function renderOverview() {
+  const st = getStats();
+  const qPct = Math.round((st.done / 215) * 100);
+  const vKnown = state.knownVocab.size;
+  const vPct = Math.round((vKnown / VOCAB.length) * 100);
+  const needReview = st.wrong + state.flagged.size;
+
+  document.getElementById('overview-total-badge').textContent = `${st.done} / 215 hoàn thành`;
+  document.getElementById('overview-kpis').innerHTML = `
+    <div class="card ring-card">
+      <div class="ring-wrap">${svgRing(qPct, 'var(--primary)')}<div class="ring-label tabular">${qPct}%</div></div>
+      <div><div class="kpi-val tabular">${st.done}/215</div><div class="kpi-sub">Câu đã hoàn thành</div></div>
+    </div>
+    <div class="card ring-card">
+      <div class="ring-wrap">${svgRing(st.acc, 'var(--success)')}<div class="ring-label tabular">${st.acc}%</div></div>
+      <div><div class="kpi-val tabular">${st.correct} đúng</div><div class="kpi-sub">${st.wrong} câu làm sai</div></div>
+    </div>
+    <div class="card ring-card">
+      <div class="ring-wrap">${svgRing(vPct, 'var(--accent)')}<div class="ring-label tabular">${vPct}%</div></div>
+      <div><div class="kpi-val tabular">${vKnown}/${VOCAB.length}</div><div class="kpi-sub">Từ vựng đã thuộc</div></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="kpi-val tabular" style="color:var(--amber);">${needReview}</div>
+      <div class="kpi-sub">${st.wrong} sai · ${state.flagged.size} đã đánh dấu</div>
+    </div>
+  `;
+
+  document.getElementById('overview-sections').innerHTML = SECTIONS.map(sec => {
+    const list = questions.filter(q => q.sec === sec.key);
+    let done = 0, ok = 0;
+    list.forEach(q => { if (state.answers[q.id] !== undefined) { done++; if (state.answers[q.id] === q.ans) ok++; } });
+    const pct = Math.round((done / list.length) * 100);
+    const acc = done ? Math.round((ok / done) * 100) : 0;
+    return `<button class="sec-card" data-jump-sec="${sec.key}">
+      <div class="sec-top">
+        <div class="sec-icon">${ICONS[sec.icon]}</div>
+        <span class="badge ${done ? (acc >= 80 ? 'badge-success' : 'badge-accent') : 'badge-primary'} tabular">${done ? `${acc}% đúng` : `${sec.count} câu`}</span>
+      </div>
+      <div>
+        <div class="sec-title">Phần II – ${sec.key}: ${sec.name}</div>
+        <div class="sec-meta tabular">${done} / ${list.length} câu đã làm</div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+    </button>`;
+  }).join('');
+
+  document.querySelectorAll('[data-jump-sec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.jumpSec;
+      if (k === 'G') return switchTab('reading');
+      if (k === 'H') return switchTab('cloze');
+      state.qzFilter = k;
+      switchTab('quiz');
+    });
+  });
+}
+document.getElementById('go-vocab-btn').addEventListener('click', () => switchTab('vocab'));
+document.getElementById('go-quiz-btn').addEventListener('click', () => { state.qzFilter = 'ALL'; switchTab('quiz'); });
+document.getElementById('go-review-btn').addEventListener('click', () => { state.rvFilter = 'wrong'; switchTab('review'); });
+
+// =========================================================================
+// 10. TAB 2: VOCABULARY
+// =========================================================================
+const V_FILTERS = [
+  { key:'all', label:'Tất cả (36)' },
+  { key:'chores', label:'Việc nhà 7.1 (12)' },
+  { key:'support', label:'Bổ trợ (10)' },
+  { key:'city', label:'Thành phố 7.2 (14)' },
+  { key:'unknown', label:'Chưa thuộc' },
+  { key:'known', label:'Đã thuộc' }
+];
+function getVocabPool() {
+  if (state.vFilter === 'all') return VOCAB.slice();
+  if (state.vFilter === 'unknown') return VOCAB.filter(v => !state.knownVocab.has(v.id));
+  if (state.vFilter === 'known') return VOCAB.filter(v => state.knownVocab.has(v.id));
+  return VOCAB.filter(v => v.cat === state.vFilter);
+}
+function rebuildFcDeck(keepIdx = false) {
+  state.fcDeck = getVocabPool();
+  if (!keepIdx) state.fcIdx = 0;
+  else if (state.fcIdx >= state.fcDeck.length) state.fcIdx = Math.max(0, state.fcDeck.length - 1);
+  state.fcFlipped = false;
+}
+function renderVocab() {
+  document.getElementById('vocab-filters').innerHTML = V_FILTERS.map(f => {
+    let label = f.label;
+    if (f.key === 'unknown') label = `Chưa thuộc (${VOCAB.filter(v => !state.knownVocab.has(v.id)).length})`;
+    if (f.key === 'known') label = `Đã thuộc (${state.knownVocab.size})`;
+    return `<button class="chip ${state.vFilter === f.key ? 'active' : ''}" data-vf="${f.key}">${label}</button>`;
+  }).join('');
+  document.querySelectorAll('[data-vf]').forEach(b => b.addEventListener('click', () => {
+    state.vFilter = b.dataset.vf;
+    rebuildFcDeck(false);
+    renderVocab();
+  }));
+
+  document.getElementById('vmode-flash').classList.toggle('active', state.vMode === 'flash');
+  document.getElementById('vmode-table').classList.toggle('active', state.vMode === 'table');
+  document.getElementById('vocab-flash-view').style.display = state.vMode === 'flash' ? 'block' : 'none';
+  document.getElementById('vocab-table-view').style.display = state.vMode === 'table' ? 'block' : 'none';
+
+  const vPct = Math.round((state.knownVocab.size / VOCAB.length) * 100);
+  document.getElementById('vc-prog-text').textContent = `${state.knownVocab.size} / ${VOCAB.length} đã thuộc`;
+  document.getElementById('vc-prog-fill').style.width = `${vPct}%`;
+
+  if (state.vMode === 'flash') {
+    if (state.fcDeck.length === 0) {
+      document.getElementById('fc-empty').style.display = 'block';
+      document.getElementById('fc-stage').style.display = 'none';
+      return;
+    }
+    document.getElementById('fc-empty').style.display = 'none';
+    document.getElementById('fc-stage').style.display = 'block';
+    const card = state.fcDeck[state.fcIdx];
+    const known = state.knownVocab.has(card.id);
+    document.getElementById('fc-counter').textContent = `Thẻ ${state.fcIdx + 1} / ${state.fcDeck.length}`;
+    document.getElementById('fc-cat-f').textContent = card.catLabel;
+    document.getElementById('fc-cat-b').textContent = card.catLabel;
+    document.getElementById('fc-known-badge').style.display = known ? 'inline-flex' : 'none';
+    document.getElementById('fc-illus').innerHTML = getSpotSVG(card.icon);
+    document.getElementById('fc-en').textContent = card.en;
+    document.getElementById('fc-vi').textContent = card.vi;
+    document.getElementById('fc-note').textContent = card.note || '';
+    document.getElementById('fc-inner').classList.toggle('flipped', state.fcFlipped);
+    const sp = document.getElementById('fc-speak');
+    sp.disabled = !speechSupported;
+    sp.innerHTML = speechSupported
+      ? `<span class="wave"><span></span><span></span><span></span></span> Nghe phát âm`
+      : `Không hỗ trợ âm thanh`;
+    const mk = document.getElementById('fc-mark');
+    mk.textContent = known ? 'Đánh dấu Chưa thuộc' : 'Đánh dấu Đã thuộc';
+    mk.className = known ? 'btn' : 'btn btn-primary';
+  } else {
+    const q = state.vSearch.trim().toLowerCase();
+    const list = getVocabPool().filter(v => !q || v.en.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q));
+    document.getElementById('vocab-grid-count').textContent = `${list.length} mục`;
+    document.getElementById('vocab-grid').innerHTML = list.map(v => {
+      const known = state.knownVocab.has(v.id);
+      return `<div class="vocab-card">
+        <div class="spot-illus">${getSpotSVG(v.icon)}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:14.5px;">${esc(v.en)}</div>
+          <div class="muted" style="font-size:13px;">${esc(v.vi)}</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" data-speak-word="${esc(v.en)}" ${speechSupported ? '' : 'disabled'}>${ICONS.speaker}</button>
+            <button class="btn btn-sm ${known ? 'btn-primary' : ''}" data-toggle-known="${v.id}">${known ? 'Đã thuộc' : 'Chưa thuộc'}</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('[data-speak-word]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.speakWord, b)));
+    document.querySelectorAll('[data-toggle-known]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.toggleKnown;
+      if (state.knownVocab.has(id)) state.knownVocab.delete(id); else state.knownVocab.add(id);
+      saveStore(); renderVocab();
+    }));
+  }
+}
+document.getElementById('vmode-flash').addEventListener('click', () => { state.vMode = 'flash'; renderVocab(); });
+document.getElementById('vmode-table').addEventListener('click', () => { state.vMode = 'table'; renderVocab(); });
+document.getElementById('vocab-search').addEventListener('input', e => { state.vSearch = e.target.value; renderVocab(); });
+document.getElementById('fc-card-wrap').addEventListener('click', e => {
+  if (e.target.closest('#fc-speak')) return;
+  state.fcFlipped = !state.fcFlipped;
+  document.getElementById('fc-inner').classList.toggle('flipped', state.fcFlipped);
+});
+document.getElementById('fc-speak').addEventListener('click', e => {
+  e.stopPropagation();
+  const c = state.fcDeck[state.fcIdx]; if (c) speakEn(c.en, e.currentTarget);
+});
+document.getElementById('fc-prev').addEventListener('click', () => { if (!state.fcDeck.length) return; state.fcIdx = (state.fcIdx - 1 + state.fcDeck.length) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); });
+document.getElementById('fc-next').addEventListener('click', () => { if (!state.fcDeck.length) return; state.fcIdx = (state.fcIdx + 1) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); });
+document.getElementById('fc-mark').addEventListener('click', () => {
+  const c = state.fcDeck[state.fcIdx]; if (!c) return;
+  if (state.knownVocab.has(c.id)) state.knownVocab.delete(c.id); else state.knownVocab.add(c.id);
+  saveStore();
+  if (state.vFilter === 'unknown' || state.vFilter === 'known') rebuildFcDeck(true);
+  renderVocab();
+});
+document.getElementById('fc-shuffle').addEventListener('click', () => {
+  for (let i = state.fcDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.fcDeck[i], state.fcDeck[j]] = [state.fcDeck[j], state.fcDeck[i]]; }
+  state.fcIdx = 0; state.fcFlipped = false; renderVocab();
+});
+document.getElementById('fc-reset-filter').addEventListener('click', () => { state.vFilter = 'all'; rebuildFcDeck(false); renderVocab(); });
+
+// =========================================================================
+// 11. SHARED QUESTION CARD BUILDER
+// =========================================================================
+function buildQuestionCardHTML(q, opts = {}) {
+  const mode = opts.mode || 'practice';
+  const ansMap = mode === 'exam' && !state.examGraded ? state.examTemp : state.answers;
+  const userAns = ansMap[q.id];
+  const reveal = mode !== 'exam' || state.examGraded;
+  const isFlagged = state.flagged.has(q.id);
+  const hl = opts.highlightId === q.id ? 'highlight-card' : '';
+
+  const optsHTML = q.opts.map((txt, i) => {
+    let cls = '';
+    if (userAns !== undefined) {
+      if (reveal) {
+        if (i === q.ans) cls = 'correct';
+        else if (i === userAns && userAns !== q.ans) cls = 'wrong';
+      } else if (i === userAns) cls = 'selected';
+    }
+    const locked = reveal && userAns !== undefined;
+    return `<button class="opt-btn ${cls}" data-q="${q.id}" data-opt="${i}" ${locked ? 'disabled' : ''}>
+      <span class="opt-key">${I2L[i]}</span>
+      <span style="padding-top:2px;">${esc(txt)}</span>
+    </button>`;
+  }).join('');
+
+  let expHTML = '';
+  if (reveal && userAns !== undefined) {
+    const ok = userAns === q.ans;
+    expHTML = `<div class="exp-box ${ok ? 'exp-ok' : 'exp-bad'}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div>
+          <strong style="color:${ok ? 'var(--success)' : 'var(--danger)'};">${ok ? 'Chính xác!' : `Chưa đúng — Đáp án đúng: ${I2L[q.ans]}`}</strong>
+          <div style="margin-top:4px;color:var(--ink-2);">${esc(q.exp)}</div>
+        </div>
+        <button class="btn btn-sm" data-retry="${q.id}" style="flex-shrink:0;">Làm lại</button>
+      </div>
+    </div>`;
+  }
+
+  return `<article class="q-card ${hl}" id="qcard-${opts.prefix || 'q'}-${q.id}">
+    <div class="q-head">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="badge badge-primary tabular">Câu ${q.id}</span>
+        <span class="badge" style="background:var(--surface-2);color:var(--muted);">Phần ${q.sec}</span>
+      </div>
+      <button class="bookmark-btn ${isFlagged ? 'flagged' : ''}" data-flag="${q.id}" title="Đánh dấu câu hỏi">${ICONS.flag}</button>
+    </div>
+    <div class="q-prompt">${esc(q.q)}</div>
+    <div class="opts">${optsHTML}</div>
+    ${expHTML}
+  </article>`;
+}
+
+function bindQuestionEvents(container, opts = {}) {
+  const mode = opts.mode || 'practice';
+  container.querySelectorAll('[data-q]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = Number(btn.dataset.q);
+      const oi = Number(btn.dataset.opt);
+      if (mode === 'exam' && !state.examGraded) {
+        state.examTemp[qid] = oi;
+      } else {
+        state.answers[qid] = oi;
+        saveStore();
+        checkSectionCelebration(qid);
+      }
+      updateHeaderStat();
+      if (opts.onChange) opts.onChange(qid);
+    });
+  });
+  container.querySelectorAll('[data-flag]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = Number(btn.dataset.flag);
+      if (state.flagged.has(qid)) state.flagged.delete(qid); else state.flagged.add(qid);
+      saveStore();
+      if (opts.onChange) opts.onChange(qid);
+    });
+  });
+  container.querySelectorAll('[data-retry]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = Number(btn.dataset.retry);
+      delete state.answers[qid];
+      saveStore();
+      updateHeaderStat();
+      if (opts.onChange) opts.onChange(qid);
+    });
+  });
+}
+
+function checkSectionCelebration(qid) {
+  const q = questions.find(x => x.id === qid); if (!q) return;
+  if (state.celebrated.has(q.sec)) return;
+  const list = questions.filter(x => x.sec === q.sec);
+  if (list.every(x => state.answers[x.id] !== undefined)) {
+    const ok = list.filter(x => state.answers[x.id] === x.ans).length;
+    if (ok / list.length >= 0.8) {
+      state.celebrated.add(q.sec);
+      launchConfetti();
+    }
+  }
+}
+
+// =========================================================================
+// 12. TAB 4: READING (SECTION G)
+// =========================================================================
+function renderReading() {
+  document.getElementById('reading-tabs').innerHTML = READING_PASSAGES.map(p =>
+    `<button class="chip ${state.rdId === p.id ? 'active' : ''}" data-rd="${p.id}">${p.title.split(' – ')[0]} (${p.range})</button>`
+  ).join('');
+  document.querySelectorAll('[data-rd]').forEach(b => b.addEventListener('click', () => { state.rdId = b.dataset.rd; renderReading(); }));
+  const p = READING_PASSAGES.find(x => x.id === state.rdId) || READING_PASSAGES[0];
+  if (!p) return;
+  state.rdId = p.id;
+  document.getElementById('rd-range-badge').textContent = p.range;
+  document.getElementById('rd-title').textContent = p.title;
+  const body = document.getElementById('rd-body');
+  body.style.fontSize = `${state.rdFont}px`;
+  body.textContent = p.text;
+  const list = questions.filter(q => q.id >= p.from && q.id <= p.to);
+  const el = document.getElementById('rd-questions');
+  el.innerHTML = list.map(q => buildQuestionCardHTML(q, { prefix:'rd' })).join('');
+  bindQuestionEvents(el, { onChange: renderReading });
+}
+document.getElementById('rd-font-dec').addEventListener('click', () => { state.rdFont = Math.max(13, state.rdFont - 1); document.getElementById('rd-body').style.fontSize = `${state.rdFont}px`; });
+document.getElementById('rd-font-inc').addEventListener('click', () => { state.rdFont = Math.min(20, state.rdFont + 1); document.getElementById('rd-body').style.fontSize = `${state.rdFont}px`; });
+
+// =========================================================================
+// 13. TAB 5: CLOZE (SECTION H — LIVE INTERACTIVE BLANKS)
+// =========================================================================
+function renderCloze() {
+  document.getElementById('cloze-tabs').innerHTML = CLOZE_PASSAGES.map(p =>
+    `<button class="chip ${state.czId === p.id ? 'active' : ''}" data-cz="${p.id}">${p.title.split(' – ')[0]} (${p.range})</button>`
+  ).join('');
+  document.querySelectorAll('[data-cz]').forEach(b => b.addEventListener('click', () => {
+    state.czId = b.dataset.cz;
+    const target = CLOZE_PASSAGES.find(x => x.id === state.czId);
+    if (target) state.activeBlank = target.from;
+    renderCloze();
+  }));
+  const p = CLOZE_PASSAGES.find(x => x.id === state.czId) || CLOZE_PASSAGES[0];
+  if (!p) return;
+  state.czId = p.id;
+  document.getElementById('cz-range-badge').textContent = p.range;
+  document.getElementById('cz-title').textContent = p.title;
+  const safe = esc(p.text).replace(/\((\d{3})\)\s*______/g, (_, n) => {
+    const id = Number(n);
+    const qObj = questions.find(x => x.id === id);
+    const uAns = state.answers[id];
+    const validAns = uAns !== undefined && qObj && Array.isArray(qObj.opts) && qObj.opts[uAns] !== undefined;
+    let cls = 'blank-btn';
+    if (state.activeBlank === id) cls += ' active';
+    if (validAns) cls += (uAns === qObj.ans ? ' ok' : ' bad');
+    const txt = validAns ? esc(qObj.opts[uAns]) : '______';
+    return `<button type="button" class="${cls}" data-blank="${id}">(${n}) ${txt}</button>`;
+  });
+  const body = document.getElementById('cz-body');
+  body.innerHTML = safe;
+  body.querySelectorAll('[data-blank]').forEach(b => b.addEventListener('click', () => {
+    state.activeBlank = Number(b.dataset.blank);
+    renderCloze();
+    const card = document.getElementById(`qcard-cz-${state.activeBlank}`);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  const list = questions.filter(q => q.id >= p.from && q.id <= p.to);
+  const el = document.getElementById('cz-questions');
+  el.innerHTML = list.map(q => buildQuestionCardHTML(q, { prefix:'cz', highlightId: state.activeBlank })).join('');
+  bindQuestionEvents(el, { onChange: qid => { state.activeBlank = qid; renderCloze(); } });
+}
+
+// =========================================================================
+// 14. TAB 6: QUIZ (ALL 215, PRACTICE / EXAM, NAV GRID)
+// =========================================================================
+const QZ_FILTERS = [
+  { key:'ALL', label:'Tất cả (215)' },
+  ...SECTIONS.map(s => ({ key: s.key, label: `${s.short} (${s.count})` })),
+  { key:'UNANSWERED', label:'Chưa làm' },
+  { key:'WRONG', label:'Sai' },
+  { key:'FLAGGED', label:'Đã đánh dấu' }
+];
+function getQuizPool() {
+  if (state.qzFilter === 'ALL') return questions.slice();
+  if (state.qzFilter === 'UNANSWERED') return questions.filter(q => state.answers[q.id] === undefined);
+  if (state.qzFilter === 'WRONG') return questions.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans);
+  if (state.qzFilter === 'FLAGGED') return questions.filter(q => state.flagged.has(q.id));
+  return questions.filter(q => q.sec === state.qzFilter);
+}
+function renderQuiz() {
+  const st = getStats();
+  document.getElementById('qz-done').textContent = st.done;
+  document.getElementById('qz-ok').textContent = st.correct;
+  document.getElementById('qz-bad').textContent = st.wrong;
+  document.getElementById('qz-rate').textContent = `${st.acc}%`;
+
+  document.getElementById('quiz-filters').innerHTML = QZ_FILTERS.map(f =>
+    `<button class="chip ${state.qzFilter === f.key ? 'active' : ''}" data-qzf="${f.key}">${f.label}</button>`
+  ).join('');
+  document.querySelectorAll('[data-qzf]').forEach(b => b.addEventListener('click', () => {
+    state.qzFilter = b.dataset.qzf;
+    state.examGraded = false;
+    state.examTemp = {};
+    renderQuiz();
+  }));
+
+  document.getElementById('qmode-practice').classList.toggle('active', state.qzMode === 'practice');
+  document.getElementById('qmode-exam').classList.toggle('active', state.qzMode === 'exam');
+  document.getElementById('qz-submit-exam').style.display = (state.qzMode === 'exam' && !state.examGraded) ? 'inline-flex' : 'none';
+  document.getElementById('qz-exam-result').style.display = (state.qzMode === 'exam' && state.examGraded) ? 'block' : 'none';
+
+  const pool = getQuizPool();
+  const drawer = document.getElementById('qz-nav-drawer');
+  drawer.style.display = state.qzNavOpen ? 'block' : 'none';
+  if (state.qzNavOpen) {
+    document.getElementById('qz-nav-grid').innerHTML = pool.map(q => {
+      const a = state.answers[q.id];
+      let cls = '';
+      if (a !== undefined) cls = a === q.ans ? 'ok' : 'bad';
+      if (state.flagged.has(q.id)) cls += ' flagged';
+      return `<button class="nav-num tabular ${cls}" data-jump-q="${q.id}">${q.id}</button>`;
+    }).join('');
+    document.querySelectorAll('[data-jump-q]').forEach(b => b.addEventListener('click', () => {
+      const el = document.getElementById(`qcard-qz-${b.dataset.jumpQ}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+  }
+
+  const listEl = document.getElementById('qz-list');
+  const emptyEl = document.getElementById('qz-empty');
+  if (pool.length === 0) {
+    listEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    return;
+  }
+  emptyEl.style.display = 'none';
+  listEl.innerHTML = pool.map(q => buildQuestionCardHTML(q, { prefix:'qz', mode: state.qzMode })).join('');
+  bindQuestionEvents(listEl, { mode: state.qzMode, onChange: renderQuiz });
+}
+
+document.getElementById('qmode-practice').addEventListener('click', () => { state.qzMode = 'practice'; state.examGraded = false; renderQuiz(); });
+document.getElementById('qmode-exam').addEventListener('click', () => { state.qzMode = 'exam'; state.examGraded = false; state.examTemp = {}; renderQuiz(); });
+document.getElementById('qz-nav-toggle').addEventListener('click', () => {
+  state.qzNavOpen = !state.qzNavOpen;
+  document.getElementById('qz-nav-toggle').textContent = state.qzNavOpen ? 'Danh sách câu ▴' : 'Danh sách câu ▾';
+  renderQuiz();
+});
+document.getElementById('qz-submit-exam').addEventListener('click', () => {
+  const pool = getQuizPool();
+  let ok = 0;
+  pool.forEach(q => {
+    if (state.examTemp[q.id] !== undefined) state.answers[q.id] = state.examTemp[q.id];
+    if (state.answers[q.id] === q.ans) ok++;
+  });
+  state.examGraded = true;
+  saveStore();
+  updateHeaderStat();
+  const pct = pool.length ? Math.round((ok / pool.length) * 100) : 0;
+  document.getElementById('qz-exam-result').innerHTML = `<strong>Kết quả thi thử:</strong> Bạn đạt <strong class="tabular">${ok}/${pool.length} (${pct}%)</strong>. Xem lại giải thích ở từng câu bên dưới.`;
+  if (pct >= 80) launchConfetti();
+  renderQuiz();
+});
+
+function askConfirm(text, onYes) {
+  state.pendingConfirm = onYes;
+  document.getElementById('qz-confirm-text').textContent = text;
+  document.getElementById('qz-confirm').style.display = 'flex';
+}
+document.getElementById('qz-confirm-no').addEventListener('click', () => { state.pendingConfirm = null; document.getElementById('qz-confirm').style.display = 'none'; });
+document.getElementById('qz-confirm-yes').addEventListener('click', () => {
+  const fn = state.pendingConfirm; state.pendingConfirm = null;
+  document.getElementById('qz-confirm').style.display = 'none';
+  if (fn) fn();
+});
+document.getElementById('qz-reset-filter').addEventListener('click', () => {
+  askConfirm('Xóa đáp án của các câu đang hiển thị để làm lại?', () => {
+    getQuizPool().forEach(q => delete state.answers[q.id]);
+    state.examTemp = {}; state.examGraded = false;
+    saveStore(); updateHeaderStat(); renderQuiz();
+  });
+});
+document.getElementById('qz-reset-all').addEventListener('click', () => {
+  askConfirm('Xóa toàn bộ tiến độ làm bài (tất cả 215 câu)?', () => {
+    state.answers = {}; state.examTemp = {}; state.examGraded = false; state.celebrated.clear();
+    saveStore(); updateHeaderStat(); renderQuiz();
+  });
+});
+
+// =========================================================================
+// 15. TAB 7: REVIEW & QUICK ANSWER KEY
+// =========================================================================
+function renderReview() {
+  document.querySelectorAll('[data-rv]').forEach(b => b.classList.toggle('active', b.dataset.rv === state.rvFilter));
+  const listEl = document.getElementById('rv-list');
+  const keyWrap = document.getElementById('rv-key-wrap');
+  const s = state.rvSearch.trim().toLowerCase();
+
+  if (state.rvFilter === 'key') {
+    listEl.style.display = 'none';
+    keyWrap.style.display = 'block';
+    const filtered = questions.filter(q => !s || String(q.id) === s || q.q.toLowerCase().includes(s));
+    document.getElementById('rv-key-grid').innerHTML = filtered.map(q => {
+      const a = state.answers[q.id];
+      const cls = a === undefined ? '' : (a === q.ans ? 'ok' : 'bad');
+      return `<button class="key-pill tabular ${cls}" data-key-q="${q.id}">${q.id}. ${I2L[q.ans]}</button>`;
+    }).join('');
+    document.querySelectorAll('[data-key-q]').forEach(b => b.addEventListener('click', () => {
+      const q = questions.find(x => x.id === Number(b.dataset.keyQ));
+      if (!q) return;
+      document.getElementById('rv-key-detail').innerHTML = `<div class="callout-info"><strong>Câu ${q.id} (${q.sec}) — Đáp án: ${I2L[q.ans]}</strong><div style="margin-top:4px;">${esc(q.q)}</div><div style="margin-top:4px;color:var(--muted);">${esc(q.exp)}</div></div>`;
+    }));
+    return;
+  }
+
+  keyWrap.style.display = 'none';
+  listEl.style.display = 'flex';
+  let pool = state.rvFilter === 'wrong'
+    ? questions.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans)
+    : questions.filter(q => state.flagged.has(q.id));
+  if (s) pool = pool.filter(q => String(q.id).includes(s) || q.q.toLowerCase().includes(s));
+  if (pool.length === 0) {
+    listEl.innerHTML = `<div class="card" style="text-align:center;padding:38px 20px;"><strong>${state.rvFilter === 'wrong' ? 'Chưa có câu nào làm sai!' : 'Chưa có câu nào được đánh dấu.'}</strong><p class="muted" style="font-size:13.5px;margin:6px 0 0;">Tiếp tục luyện tập ở tab Trắc nghiệm, Đọc hiểu hoặc Điền khuyết nhé.</p></div>`;
+    return;
+  }
+  listEl.innerHTML = pool.map(q => buildQuestionCardHTML(q, { prefix:'rv' })).join('');
+  bindQuestionEvents(listEl, { onChange: renderReview });
+}
+document.querySelectorAll('[data-rv]').forEach(b => b.addEventListener('click', () => { state.rvFilter = b.dataset.rv; renderReview(); }));
+document.getElementById('rv-search').addEventListener('input', e => { state.rvSearch = e.target.value; renderReview(); });
+
+// =========================================================================
+// 16. KEYBOARD SHORTCUTS (VOCAB FLASHCARD)
+// =========================================================================
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (state.tab === 'vocab' && state.vMode === 'flash' && state.fcDeck.length) {
+    if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); state.fcFlipped = !state.fcFlipped; document.getElementById('fc-inner').classList.toggle('flipped', state.fcFlipped); }
+    else if (e.key === 'ArrowRight') { state.fcIdx = (state.fcIdx + 1) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); }
+    else if (e.key === 'ArrowLeft') { state.fcIdx = (state.fcIdx - 1 + state.fcDeck.length) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); }
+    else if (e.key.toLowerCase() === 'm') { document.getElementById('fc-mark').click(); }
+  }
+});
+
+// =========================================================================
+// 17. INIT
+// =========================================================================
+applyTheme();
+rebuildFcDeck(false);
+updateHeaderStat();
+switchTab(state.tab);
+</script>
+</body>
+</html>

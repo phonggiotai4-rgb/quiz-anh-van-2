@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn Tập Anh Văn 2 — Trang chủ</title>
+<meta name="description" content="Trang chủ ôn tập Anh Văn 2: chọn Unit 7–12, theo dõi tiến độ và làm quiz trắc nghiệm có giải thích." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5C52'/%3E%3Cpath d='M14 32L32 16l18 16M19 30v19h26V30' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  /* ================= DESIGN SYSTEM TOKENS ================= */
+  :root {
+    --bg: #FAF7F2;
+    --bg-dot: rgba(15, 92, 82, 0.055);
+    --surface: #FFFFFF;
+    --surface-2: #F4EFE7;
+    --surface-3: #EFE9DF;
+    --border: #E8E1D5;
+    --border-strong: #D5CBB9;
+    --ink: #1C2422;
+    --ink-2: #3A4744;
+    --muted: #5E6B68;
+    --primary: #0F5C52;
+    --primary-hover: #0B463E;
+    --primary-2: #1B7E70;
+    --primary-soft: #E5F2F0;
+    --accent: #D96B38;
+    --accent-soft: #FCEEE6;
+    --success: #1F8A5B;
+    --success-soft: #E6F5EE;
+    --danger: #C93B3B;
+    --danger-soft: #FBEAEA;
+    --amber: #C78A1B;
+    --amber-soft: #FDF5E4;
+    --shadow-sm: 0 2px 8px rgba(28, 36, 34, 0.05), 0 1px 2px rgba(28, 36, 34, 0.04);
+    --shadow-md: 0 10px 28px rgba(28, 36, 34, 0.08), 0 2px 6px rgba(28, 36, 34, 0.04);
+    --shadow-lg: 0 20px 44px rgba(15, 92, 82, 0.14);
+    --header-bg: rgba(250, 247, 242, 0.86);
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --r-xl: 24px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111716;
+    --bg-dot: rgba(60, 196, 174, 0.06);
+    --surface: #1B2422;
+    --surface-2: #222E2B;
+    --surface-3: #283633;
+    --border: #2B3835;
+    --border-strong: #394A46;
+    --ink: #EEF3F1;
+    --ink-2: #CFDAD6;
+    --muted: #9AB0AA;
+    --primary: #3CC4AE;
+    --primary-hover: #53D3BE;
+    --primary-2: #269E8B;
+    --primary-soft: rgba(60, 196, 174, 0.14);
+    --accent: #F2995E;
+    --accent-soft: rgba(242, 153, 94, 0.16);
+    --success: #45C98E;
+    --success-soft: rgba(69, 201, 142, 0.14);
+    --danger: #F06D6D;
+    --danger-soft: rgba(240, 109, 109, 0.15);
+    --amber: #F0BA4E;
+    --amber-soft: rgba(240, 186, 78, 0.15);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+    --header-bg: rgba(17, 23, 22, 0.86);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px);
+    background-size: 20px 20px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+  svg { display: block; flex-shrink: 0; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  section[id] { scroll-margin-top: 76px; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+  /* ================= HEADER ================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .brand-logo { color: #0b1917; }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { color: var(--ink); background: var(--surface-3); }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .mini-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+
+  /* ================= LAYOUT & BUTTONS ================= */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 12px;
+  }
+  .home-section { margin-bottom: 30px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 0 0 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-success { background: var(--success-soft); color: var(--success); }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-muted { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ================= HERO ================= */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: linear-gradient(125deg, #0D4F47 0%, #0F5C52 46%, #1B7E70 100%);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 26px;
+  }
+  .hero-content {
+    padding: 28px 28px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3vw, 33px);
+    line-height: 1.16;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .hero h1 span {
+    display: block;
+    margin-top: 5px;
+    font-weight: 600;
+    font-size: 0.68em;
+    opacity: 0.92;
+    letter-spacing: -0.01em;
+  }
+  .hero p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 50ch;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 9px; }
+  .hero-btn-main {
+    background: #FFFFFF;
+    color: #0F5C52;
+    border: 0;
+    font-weight: 700;
+  }
+  .hero-btn-main:hover { background: #F4EFE7; color: #0B463E; }
+  .hero-btn-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.24); color: #fff; }
+  .hero-art {
+    position: relative;
+    min-height: 250px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  .hero-art svg { width: 100%; height: 100%; min-height: 250px; }
+
+  /* Hero SVG animations */
+  @keyframes drift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(12px); }
+  }
+  @keyframes driftSlow {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-14px); }
+  }
+  .cloud-a { animation: drift 9s ease-in-out infinite; }
+  .cloud-b { animation: driftSlow 11s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+  .twinkle.t2 { animation-delay: 1.1s; animation-duration: 4s; }
+  .twinkle.t3 { animation-delay: 2s; animation-duration: 3.6s; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .float-pill { animation: bob 5.5s ease-in-out infinite; }
+  .float-pill.fp2 { animation-delay: 0.9s; animation-duration: 6.4s; }
+  .float-pill.fp3 { animation-delay: 1.8s; animation-duration: 5.9s; }
+  @keyframes steamUp {
+    0% { opacity: 0; transform: translateY(4px); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+  .steam { animation: steamUp 2.8s ease-in-out infinite; }
+  .steam.s2 { animation-delay: 1.1s; animation-duration: 3.3s; }
+
+  /* ================= PROGRESS KPI ================= */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .ring-card { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .ring-wrap {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+  }
+  .ring-wrap svg { width: 72px; height: 72px; transform: rotate(-90deg); }
+  .ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  /* ================= UNIT CARDS ================= */
+  .unit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .acc-0 { --u-main: #D96B38; --u-on: #fff; --u-soft: rgba(217, 107, 56, 0.13); --u-grad: linear-gradient(135deg, #E6834F, #C4582A); }
+  .acc-1 { --u-main: #0F5C52; --u-on: #fff; --u-soft: rgba(15, 92, 82, 0.12); --u-grad: linear-gradient(135deg, #1B7E70, #0B463E); }
+  .acc-2 { --u-main: #1F8A5B; --u-on: #fff; --u-soft: rgba(31, 138, 91, 0.13); --u-grad: linear-gradient(135deg, #2A9A66, #146B45); }
+  .acc-3 { --u-main: #B47A12; --u-on: #2A1D05; --u-soft: rgba(218, 165, 45, 0.16); --u-grad: linear-gradient(135deg, #D9A238, #A56C0C); }
+  .acc-4 { --u-main: #2A7696; --u-on: #fff; --u-soft: rgba(42, 118, 150, 0.13); --u-grad: linear-gradient(135deg, #3B8FB2, #1F5D78); }
+  .acc-5 { --u-main: #B44D73; --u-on: #fff; --u-soft: rgba(180, 77, 115, 0.13); --u-grad: linear-gradient(135deg, #CC6389, #943A5C); }
+  [data-theme="dark"] .acc-0 { --u-main: #F2995E; }
+  [data-theme="dark"] .acc-1 { --u-main: #3CC4AE; --u-grad: linear-gradient(135deg, #1F8F7E, #0F5C52); }
+  [data-theme="dark"] .acc-2 { --u-main: #45C98E; --u-grad: linear-gradient(135deg, #2A9E6B, #1B7A50); }
+  [data-theme="dark"] .acc-3 { --u-main: #F0BA4E; --u-grad: linear-gradient(135deg, #D69A2B, #9C660C); }
+  [data-theme="dark"] .acc-4 { --u-main: #6CC3E3; --u-grad: linear-gradient(135deg, #2F86A8, #1D566F); }
+  [data-theme="dark"] .acc-5 { --u-main: #EE8FB1; --u-grad: linear-gradient(135deg, #B9557C, #8A3655); }
+
+  .unit-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 18px 18px;
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .unit-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: var(--u-grad);
+    opacity: 0.95;
+  }
+  .unit-card.is-ready:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--u-main);
+  }
+  .unit-card.is-ready:hover .unit-cta { gap: 11px; filter: brightness(1.04); }
+  .unit-card.is-ready:hover .unit-plate { transform: rotate(-3deg) scale(1.03); }
+  .unit-card.is-ready:focus-visible { outline-color: var(--u-main); }
+  .unit-card.is-soon { cursor: default; }
+  .unit-card.animate {
+    animation: cardUp 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 65ms);
+  }
+  @keyframes cardUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .unit-head { display: flex; align-items: flex-start; gap: 12px; }
+  .unit-plate {
+    width: 58px;
+    height: 62px;
+    border-radius: 14px;
+    background: var(--u-grad);
+    color: var(--u-on);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(28, 36, 34, 0.14);
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+  .unit-plate small { font-size: 8.5px; font-weight: 800; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 4px; }
+  .unit-plate strong { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .unit-info { min-width: 0; flex: 1; }
+  .unit-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--u-main);
+    margin-bottom: 4px;
+    min-height: 22px;
+  }
+  .unit-eyebrow .badge { letter-spacing: 0; text-transform: none; font-size: 11px; }
+  .unit-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .unit-vi { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+  .unit-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    min-height: 61px;
+  }
+  .unit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .unit-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .unit-card.is-ready .unit-tag {
+    background: var(--u-soft);
+    color: var(--u-main);
+    border-color: transparent;
+  }
+
+  .unit-prog { margin-top: auto; padding-top: 2px; }
+  .prog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .prog-head strong { color: var(--ink); font-weight: 800; }
+  .prog-bar {
+    height: 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--u-grad);
+    transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .unit-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .metric b { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .metric.ok b { color: var(--success); }
+  .metric.bad b { color: var(--danger); }
+
+  .unit-soon-box {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-strong);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .unit-soon-box svg { color: var(--amber); }
+
+  .unit-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: var(--u-soft);
+    color: var(--u-main);
+    font-size: 13px;
+    font-weight: 800;
+    transition: all 0.18s ease;
+  }
+  .unit-cta svg { transition: transform 0.18s ease; }
+  .unit-card.is-ready:hover .unit-cta svg { transform: translateX(3px); }
+  .unit-card.is-soon .unit-cta {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .unit-card.is-soon .unit-tag { opacity: 0.75; }
+  .unit-card.is-soon .unit-desc { color: var(--muted); }
+
+  /* ================= HOW-TO STEPS ================= */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .step-card { padding: 18px 18px 17px; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .step-title { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+  .step-text { font-size: 13.5px; color: var(--muted); }
+  .callout-info {
+    margin-top: 14px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(15, 92, 82, 0.2);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  [data-theme="dark"] .callout-info { border-color: rgba(60, 196, 174, 0.25); border-left-color: var(--primary); }
+
+  /* ================= FOOTER ================= */
+  .site-footer { border-top: 1px solid var(--border); margin-top: 8px; padding: 20px 16px 34px; }
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1024px) {
+    .desktop-nav { display: none; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .unit-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 22px 20px 8px; }
+    .hero-art { min-height: 178px; }
+    .hero-art svg { min-height: 178px; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .mini-stat { display: none; }
+    .unit-desc { min-height: 0; }
+  }
+  @media (max-width: 680px) {
+    .unit-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" title="Trang chủ Ôn Tập Anh Văn 2">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8.5 7.5h7M8.5 11.5h5"/>
+        </svg>
+      </div>
+      <div style="min-width:0">
+        <div class="brand-title">Ôn Tập Anh Văn 2</div>
+        <div class="brand-sub">Units 7–12 · Trang chủ</div>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Điều hướng trang chủ">
+      <a class="nav-pill" href="#progress">Tiến độ</a>
+      <a class="nav-pill" href="#units">Các Unit</a>
+      <a class="nav-pill" href="#how">Cách học</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="mini-stat tabular" id="header-stat" title="Tổng số câu trắc nghiệm đã làm">0/215</div>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg>
+        Đề cương ôn tập · Anh Văn 2
+      </div>
+      <h1 id="hero-title">Ôn Tập Anh Văn 2<span>Units 7–12 · Học chắc từng unit</span></h1>
+      <p>Chọn một unit để bắt đầu: học từ vựng bằng flashcard, nắm ngữ pháp qua sơ đồ, luyện đọc – điền khuyết và làm trắc nghiệm có giải thích. Tiến độ từng unit được lưu ngay trên trình duyệt của bạn.</p>
+      <div class="hero-btns">
+        <a class="btn hero-btn-main" id="hero-cta" href="Anh%20V%C4%83n%202%20-%20Unit%207%20Homelife.html">Bắt đầu Unit 7</a>
+        <a class="btn hero-btn-ghost" href="#units">Xem tất cả Unit</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <!-- Study shelf panorama: Units 7–12 + study pills -->
+      <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+        <!-- Glow, sun & soft back shapes -->
+        <circle cx="498" cy="50" r="38" fill="#FCD68A" opacity="0.12"/>
+        <circle cx="498" cy="50" r="20" fill="#FCD68A" opacity="0.9"/>
+        <circle cx="60" cy="246" r="120" fill="#0B463E" opacity="0.30"/>
+        <circle cx="540" cy="250" r="140" fill="#0B463E" opacity="0.22"/>
+        <!-- Drifting clouds -->
+        <g class="cloud-a" opacity="0.14">
+          <rect x="128" y="74" width="86" height="16" rx="8" fill="#fff"/>
+          <circle cx="154" cy="74" r="12" fill="#fff"/>
+          <circle cx="180" cy="70" r="15" fill="#fff"/>
+        </g>
+        <g class="cloud-b" opacity="0.11">
+          <rect x="290" y="98" width="74" height="14" rx="7" fill="#fff"/>
+          <circle cx="314" cy="98" r="10" fill="#fff"/>
+          <circle cx="336" cy="94" r="12" fill="#fff"/>
+        </g>
+        <!-- Sparkles -->
+        <g class="twinkle t1" fill="#FCD68A"><path d="M44 112 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/></g>
+        <g class="twinkle t2" fill="#fff"><path d="M540 130 l2.4 6.4 6.4 2.4 -6.4 2.4 -2.4 6.4 -2.4 -6.4 -6.4 -2.4 6.4 -2.4 z"/></g>
+        <g class="twinkle t3" fill="#9BE7DC"><path d="M24 66 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2 z"/></g>
+
+        <!-- Floating feature pills -->
+        <g class="float-pill fp1">
+          <rect x="92" y="40" width="100" height="32" rx="16" fill="#FAF7F2"/>
+          <circle cx="110" cy="56" r="6" fill="#D96B38"/>
+          <text x="123" y="60.5" font-size="12.5" font-weight="700" fill="#0F5C52">Từ vựng</text>
+        </g>
+        <g class="float-pill fp2">
+          <rect x="212" y="24" width="114" height="32" rx="16" fill="#FAF7F2"/>
+          <circle cx="230" cy="40" r="6" fill="#1B7E70"/>
+          <text x="243" y="44.5" font-size="12.5" font-weight="700" fill="#0F5C52">Ngữ pháp</text>
+        </g>
+        <g class="float-pill fp3">
+          <rect x="344" y="48" width="112" height="32" rx="16" fill="#FAF7F2"/>
+          <circle cx="362" cy="64" r="6" fill="#45C98E"/>
+          <text x="375" y="68.5" font-size="12.5" font-weight="700" fill="#0F5C52">Trắc nghiệm</text>
+        </g>
+
+        <!-- Books 7–12 standing on the shelf -->
+        <g>
+          <!-- Book 7 -->
+          <rect x="66" y="86" width="44" height="130" rx="5" fill="#D96B38"/>
+          <rect x="66" y="98" width="44" height="6" fill="#FAF7F2" opacity="0.88"/>
+          <rect x="66" y="196" width="44" height="6" fill="#FAF7F2" opacity="0.88"/>
+          <text x="88" y="158" text-anchor="middle" font-size="23" font-weight="800" fill="#FAF7F2">7</text>
+          <rect x="76" y="169" width="24" height="3" rx="1.5" fill="#FAF7F2" opacity="0.7"/>
+          <path d="M97 86 h9 v24 l-4.5 -5.5 l-4.5 5.5 Z" fill="#FCD68A"/>
+          <!-- Book 8 -->
+          <rect x="114" y="108" width="34" height="108" rx="4" fill="#FAF7F2"/>
+          <rect x="114" y="108" width="34" height="13" rx="4" fill="#1B7E70"/>
+          <rect x="114" y="194" width="34" height="7" fill="#1B7E70" opacity="0.85"/>
+          <text x="131" y="162" text-anchor="middle" font-size="19" font-weight="800" fill="#0F5C52">8</text>
+          <rect x="122" y="171" width="18" height="2.6" rx="1.3" fill="#D5CBB9"/>
+          <rect x="122" y="178" width="12" height="2.6" rx="1.3" fill="#D5CBB9"/>
+          <!-- Book 9 -->
+          <rect x="152" y="76" width="46" height="140" rx="5" fill="#178273"/>
+          <rect x="152" y="88" width="46" height="6" fill="#FCD68A"/>
+          <rect x="152" y="198" width="46" height="6" fill="#FCD68A"/>
+          <text x="175" y="154" text-anchor="middle" font-size="24" font-weight="800" fill="#FCD68A">9</text>
+          <rect x="164" y="165" width="22" height="3" rx="1.5" fill="#FCD68A" opacity="0.65"/>
+          <circle cx="175" cy="128" r="3" fill="#9BE7DC" opacity="0.9"/>
+          <!-- Book 10 (leaning) -->
+          <g transform="rotate(6 208 216)">
+            <rect x="208" y="98" width="38" height="118" rx="4" fill="#FCD68A"/>
+            <rect x="208" y="108" width="38" height="5" fill="#0F5C52" opacity="0.8"/>
+            <rect x="208" y="200" width="38" height="6" fill="#0F5C52" opacity="0.8"/>
+            <text x="227" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#0B463E">10</text>
+            <rect x="217" y="169" width="20" height="3" rx="1.5" fill="#0B463E" opacity="0.55"/>
+          </g>
+          <!-- Book 11 -->
+          <rect x="266" y="94" width="40" height="122" rx="5" fill="#45C98E"/>
+          <rect x="266" y="104" width="40" height="5" fill="#0B463E" opacity="0.45"/>
+          <rect x="266" y="200" width="40" height="5" fill="#0B463E" opacity="0.45"/>
+          <text x="286" y="154" text-anchor="middle" font-size="20" font-weight="800" fill="#0B3F38">11</text>
+          <rect x="275" y="163" width="22" height="3" rx="1.5" fill="#0B3F38" opacity="0.5"/>
+          <!-- Book 12 -->
+          <rect x="314" y="102" width="44" height="114" rx="5" fill="#B8557A"/>
+          <rect x="314" y="112" width="44" height="5" fill="#FCD68A"/>
+          <rect x="314" y="202" width="44" height="6" fill="#FCD68A"/>
+          <text x="336" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#FAF7F2">12</text>
+          <rect x="325" y="169" width="22" height="3" rx="1.5" fill="#FAF7F2" opacity="0.65"/>
+        </g>
+
+        <!-- Potted monstera plant -->
+        <g>
+          <path d="M478 174 C478 162 478 154 478 142" stroke="#2FA372" stroke-width="4" stroke-linecap="round"/>
+          <path d="M478 174 C486 168 494 168 502 172" stroke="#2FA372" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(478 150) rotate(-40) scale(1.08)">
+            <path d="M0 0 C10 -24 34 -32 50 -18 C34 -2 14 6 0 0 Z" fill="#3CC4AE"/>
+            <path d="M2 -1 L44 -17" stroke="#9BE7DC" stroke-width="2" opacity="0.6"/>
+          </g>
+          <g transform="translate(476 138) rotate(-136) scale(0.95)">
+            <path d="M0 0 C10 -24 34 -32 50 -18 C34 -2 14 6 0 0 Z" fill="#45C98E"/>
+            <path d="M2 -1 L44 -17" stroke="#0B463E" stroke-width="2" opacity="0.35"/>
+          </g>
+          <g transform="translate(480 164) rotate(-8) scale(0.98)">
+            <path d="M0 0 C10 -24 34 -32 50 -18 C34 -2 14 6 0 0 Z" fill="#2FA372"/>
+            <path d="M2 -1 L44 -17" stroke="#9BE7DC" stroke-width="2" opacity="0.45"/>
+          </g>
+          <g transform="translate(474 172) rotate(-168) scale(0.9)">
+            <path d="M0 0 C10 -24 34 -32 50 -18 C34 -2 14 6 0 0 Z" fill="#45C98E"/>
+            <path d="M2 -1 L44 -17" stroke="#0B463E" stroke-width="2" opacity="0.3"/>
+          </g>
+          <g transform="translate(478 128) rotate(-84) scale(0.8)">
+            <path d="M0 0 C10 -24 34 -32 50 -18 C34 -2 14 6 0 0 Z" fill="#7FE0C4"/>
+            <path d="M2 -1 L44 -17" stroke="#0F5C52" stroke-width="2" opacity="0.3"/>
+          </g>
+          <circle cx="504" cy="171" r="7" fill="#45C98E"/>
+          <circle cx="512" cy="165" r="5" fill="#7FE0C4"/>
+          <path d="M454 178 h48 l-7 36 h-34 Z" fill="#D96B38"/>
+          <rect x="450" y="172" width="56" height="10" rx="5" fill="#E2804F"/>
+          <path d="M460 190 h36" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
+          <path d="M466 200 h24" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" opacity="0.4"/>
+        </g>
+
+        <!-- Steaming mug -->
+        <g>
+          <g class="steam s1"><path d="M384 176 c-4 -6 4 -10 0 -18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/></g>
+          <g class="steam s2"><path d="M394 178 c-4 -6 4 -11 0 -20" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/></g>
+          <path d="M404 190 h5 a9 9 0 0 1 0 18 h-5" fill="none" stroke="#FAF7F2" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="374" y="184" width="32" height="28" rx="5" fill="#FAF7F2"/>
+          <rect x="374" y="196" width="32" height="5" fill="#D96B38" opacity="0.9"/>
+        </g>
+
+        <!-- Shelf plank & brackets -->
+        <ellipse cx="280" cy="264" rx="236" ry="9" fill="#0B463E" opacity="0.35"/>
+        <rect x="30" y="212" width="500" height="14" rx="7" fill="#E8E1D5"/>
+        <rect x="30" y="221" width="500" height="6" rx="3" fill="#C9BFAE" opacity="0.85"/>
+        <path d="M86 232 L86 258 L112 232 Z" fill="#0B463E" opacity="0.55"/>
+        <path d="M474 232 L474 258 L448 232 Z" fill="#0B463E" opacity="0.55"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESS ================= -->
+  <section class="home-section" id="progress" aria-labelledby="progress-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="progress-title">Tiến độ học tập</h2>
+        <p class="section-sub">Tự động cập nhật từ dữ liệu lưu trên trình duyệt này.</p>
+      </div>
+      <span class="badge badge-primary tabular" id="progress-badge">0 / 215 câu đã làm</span>
+    </div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <!-- ================= UNITS ================= -->
+  <section class="home-section" id="units" aria-labelledby="units-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="units-title">Danh sách Unit</h2>
+        <p class="section-sub">Chọn một unit để vào trang ôn tập. Các unit chưa có đề sẽ hiện nhãn <span style="white-space:nowrap">“Sắp có”</span>.</p>
+      </div>
+      <span class="badge badge-amber tabular" id="units-badge">1 / 6 unit sẵn sàng</span>
+    </div>
+    <div class="unit-grid" id="unit-grid"></div>
+    <noscript>
+      <div class="callout-info" style="margin-top:14px;">Trang cần bật JavaScript để hiển thị danh sách Unit và tiến độ học tập.</div>
+    </noscript>
+  </section>
+
+  <!-- ================= HOW TO STUDY ================= -->
+  <section class="home-section" id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="how-title">Cách học trên trang</h2>
+        <p class="section-sub">Mỗi unit là một đề ôn tập trọn gói — đi theo 3 bước là nhớ bài.</p>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <div class="card step-card">
+        <span class="step-num">BƯỚC 1</span>
+        <div class="step-title">Chọn unit</div>
+        <div class="step-text">Nhấn vào thẻ Unit để mở trang ôn tập. Mỗi unit lưu tiến độ riêng, không ảnh hưởng nhau.</div>
+      </div>
+      <div class="card step-card">
+        <span class="step-num">BƯỚC 2</span>
+        <div class="step-title">Học và luyện đủ 7 mục</div>
+        <div class="step-text">Tổng quan, Từ vựng (flashcard 3D), Ngữ pháp &amp; ĐT, Đọc hiểu, Điền khuyết, Trắc nghiệm và Ôn lỗi &amp; Key.</div>
+      </div>
+      <div class="card step-card">
+        <span class="step-num">BƯỚC 3</span>
+        <div class="step-title">Quay lại và xem tiến độ</div>
+        <div class="step-text">Nhấn nút Trang chủ ở đầu trang unit để quay lại đây. Số câu đã làm, đúng, sai sẽ tự cập nhật.</div>
+      </div>
+    </div>
+    <div class="callout-info">
+      <strong>Mẹo:</strong> nút công tắc Sáng / Tối ở góc phải được ghi nhớ giữa các trang. Các unit chưa có đề sẽ tự kích hoạt khi file quiz của unit đó được thêm vào thư mục.
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Ôn Tập Anh Văn 2 · Units 7–12</span>
+    <span>Tiến độ lưu cục bộ trên trình duyệt · Hoạt động offline</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CẤU HÌNH UNIT
+   - Unit đã có file quiz: điền file, storeKey, total, vocabTotal, answerKey.
+   - Unit chưa có đề: để file: null (thẻ sẽ hiện “Sắp có”).
+   CÁCH THÊM / KÍCH HOẠT UNIT MỚI:
+   1) Đặt file quiz vào cùng thư mục với index.html.
+   2) Sửa unit tương ứng bên dưới: điền file, storeKey, total, vocabTotal, answerKey.
+      (storeKey / total / answerKey có thể bỏ trống — khi đó thẻ chỉ có nút vào học.)
+   3) Lưu file. Trang chủ tự đọc tiến độ từ localStorage của từng unit.
+   ===================================================================== */
+const UNITS = [
+  {
+    num: 7,
+    title: 'Homelife',
+    titleVi: 'Đời sống gia đình & không gian sống',
+    desc: 'Việc nhà, thì hiện tại hoàn thành, ngôn ngữ điện thoại, 3 bài đọc hiểu, 4 bài điền khuyết và 215 câu trắc nghiệm kèm giải thích.',
+    file: 'Anh Văn 2 - Unit 7 Homelife.html',
+    storeKey: 'u7_homelife_editorial_v2',
+    total: 215,
+    vocabTotal: 36,
+    answerKey: 'DACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDDCCADBBDACCADBBDACCADBACACCADBBDACCADBBDACCADBBDACCACBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADB'
+  },
+  {
+    num: 8,
+    title: 'Technology',
+    titleVi: 'Công nghệ',
+    desc: 'Từ vựng công nghệ, ngữ pháp liên quan, đọc hiểu, điền khuyết và 255 câu trắc nghiệm có giải thích.',
+    file: 'Anh văn 2 - Unit 8 Technology.html',
+    storeKey: 'u8_technology_v1',
+    total: 255,
+    vocabTotal: 0,
+    answerKey: 'DACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACAADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCBBCCDACCADBBDACCADBBDACCADBBDACCAABCBACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADB'
+  },
+  {
+    num: 9,
+    title: 'Healthy Lifestyles',
+    titleVi: 'Lối sống lành mạnh',
+    desc: 'Sức khỏe và thói quen lành mạnh: từ vựng, ngữ pháp, đọc hiểu, điền khuyết và 274 câu trắc nghiệm có giải thích.',
+    file: 'Anh văn 2 - Unit 9 Healthy Lifestyles.html',
+    storeKey: 'u9_healthy_lifestyles_v1',
+    total: 274,
+    vocabTotal: 0,
+    answerKey: 'DACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDABCCBBBDACCADBBDACCADBBDACCADBBDACCABBCCACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDADCCCBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDA'
+  },
+  {
+    num: 10,
+    title: 'Money and Shopping',
+    titleVi: 'Tiền bạc & mua sắm',
+    desc: 'Chủ đề tiền bạc và mua sắm: từ vựng, ngữ pháp, luyện đọc và 175 câu trắc nghiệm có giải thích.',
+    file: 'Anh văn 2 – Unit 10 Money and Shopping.html',
+    storeKey: 'u10_money_shopping_v1',
+    total: 175,
+    vocabTotal: 0,
+    answerKey: 'DDBDCCAABABADCAABBBDBDBDCAABDCABDBDBBACACABCDDDBAAABBADCDCABDCABADABDDAAAAAAACCDDCBCDBCDBCDBCCDCAAAACBDADBDDBADCADCDCADADBDDADDDCACBCBCDDDADDACADCCCCADBDDDACDBCBACCCAACCDDDADA'
+  },
+  {
+    num: 11,
+    title: 'A Global Market',
+    titleVi: 'Thị trường toàn cầu',
+    desc: 'Chủ đề thị trường toàn cầu: từ vựng, ngữ pháp, luyện đọc và 157 câu trắc nghiệm có giải thích.',
+    file: 'Anh văn 2 – Unit 11 A Global Market.html',
+    storeKey: 'u11_global_market_v1',
+    total: 157,
+    vocabTotal: 0,
+    answerKey: 'DDBDCCAABABADCAABBBDBDBDCAABDCABDBDBBACACABCDDDBAAABBADCDCABDCABADABDDAAAAAAACCDDCBCDBCDBCDBCCDCAAAACBDADBDDBADCADCDCADADBDDADDDCACBCBCDDDADDACADCCCCADBDDDAC'
+  },
+  {
+    num: 12,
+    title: 'Entertain Me!',
+    titleVi: 'Giải trí',
+    desc: 'Chủ đề giải trí: từ vựng, ngữ pháp, luyện đọc và 164 câu trắc nghiệm có giải thích.',
+    file: 'Anh văn 2 – Unit 12 Entertain Me!.html',
+    storeKey: 'u12_entertain_me_v1',
+    total: 164,
+    vocabTotal: 0,
+    answerKey: 'DDBDCCAABABADCAABBBDBDBDCAABDCABDBDBBACACABCDDDBAAABBADCDCABDCABADABDDAAAAAAACCDDCBCDBCDBCDBCCDCAAAACBDADBDDBADCADCDCADADBDDADDDCACBCBCDDDADDACADCCCCADBDDDACDBCBACC'
+  }
+];
+
+const THEME_KEY = 'anhvan2_home_theme';
+const TAGS = ['Từ vựng', 'Ngữ pháp', 'Đọc hiểu', 'Trắc nghiệm'];
+
+const ICON = {
+  sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+  moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>',
+  arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
+  lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>'
+};
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+/* ================= THEME ================= */
+function readTheme() {
+  try {
+    const own = localStorage.getItem(THEME_KEY);
+    if (own === 'dark' || own === 'light') return own;
+    for (const u of UNITS) {
+      if (!u.storeKey) continue;
+      const saved = JSON.parse(localStorage.getItem(u.storeKey) || 'null');
+      if (saved && (saved.theme === 'dark' || saved.theme === 'light')) return saved.theme;
+    }
+  } catch (e) {}
+  return 'light';
+}
+function syncTheme(next) {
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) { return; }
+  UNITS.forEach(u => {
+    if (!u.file || !u.storeKey) return;
+    try {
+      const raw = localStorage.getItem(u.storeKey);
+      const obj = raw ? JSON.parse(raw) : {};
+      if (obj && typeof obj === 'object') {
+        obj.theme = next;
+        localStorage.setItem(u.storeKey, JSON.stringify(obj));
+      }
+    } catch (e) {}
+  });
+}
+let theme = readTheme();
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  btn.innerHTML = theme === 'dark' ? ICON.sun : ICON.moon;
+  const label = theme === 'dark' ? 'Chuyển giao diện Sáng' : 'Chuyển giao diện Tối';
+  btn.title = label;
+  btn.setAttribute('aria-label', label);
+}
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  syncTheme(theme);
+});
+applyTheme();
+
+/* ================= PROGRESS FROM LOCALSTORAGE ================= */
+function getUnitStats(u) {
+  const base = { ready: !!u.file, done: 0, correct: 0, wrong: 0, pct: 0, vocab: 0, hasData: false };
+  if (!base.ready || !u.storeKey) return base;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(u.storeKey) || 'null'); } catch (e) { saved = null; }
+  if (!saved || typeof saved !== 'object') return base;
+
+  const total = Math.max(0, Number(u.total) || 0);
+  const key = typeof u.answerKey === 'string' ? u.answerKey : '';
+  const answers = saved.answers && typeof saved.answers === 'object' ? saved.answers : {};
+  let done = 0, correct = 0, wrong = 0;
+
+  Object.keys(answers).forEach(k => {
+    const id = Number(k), v = answers[k];
+    if (!Number.isInteger(id) || id < 1 || (total && id > total)) return;
+    if (!Number.isInteger(v) || v < 0 || v > 3) return;
+    done++;
+    if (key.length >= id) {
+      const ci = 'ABCD'.indexOf(key.charAt(id - 1).toUpperCase());
+      if (ci === v) correct++; else wrong++;
+    }
+  });
+
+  const vocabArr = Array.isArray(saved.knownVocab) ? saved.knownVocab : (Array.isArray(saved.learned) ? saved.learned : []);
+  const flaggedArr = Array.isArray(saved.flagged) ? saved.flagged : (Array.isArray(saved.marked) ? saved.marked : []);
+  const vocab = vocabArr.length;
+  const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  return {
+    ready: true, done, correct, wrong, pct, vocab,
+    hasData: done > 0 || vocab > 0 || flaggedArr.length > 0
+  };
+}
+
+/* ================= RENDER ================= */
+function ringCard(pct, color, val, sub) {
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const r = 29, c = 2 * Math.PI * r;
+  const off = c - (p / 100) * c;
+  return `<div class="card ring-card">
+    <div class="ring-wrap" aria-hidden="true">
+      <svg viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="7"/>
+        <circle cx="36" cy="36" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/>
+      </svg>
+      <div class="ring-label tabular">${p}%</div>
+    </div>
+    <div style="min-width:0">
+      <div class="kpi-val tabular">${val}</div>
+      <div class="kpi-sub">${sub}</div>
+    </div>
+  </div>`;
+}
+
+function unitCardHTML(u, idx, animate) {
+  const st = u.stats;
+  const acc = `acc-${idx % 6}`;
+  const num = String(u.num).padStart(2, '0');
+  let statusBadge, middleHTML, ctaLabel, ctaIcon;
+
+  if (!st.ready) {
+    statusBadge = '<span class="badge badge-muted">Sắp có</span>';
+    middleHTML = `<div class="unit-soon-box">${ICON.lock}<span>Đề ôn tập đang được biên soạn</span></div>`;
+    ctaLabel = 'Sắp có đề';
+    ctaIcon = '';
+  } else {
+    const total = Number(u.total) || 0;
+    const complete = total > 0 && st.done >= total;
+    if (complete) statusBadge = '<span class="badge badge-success">✓ Hoàn thành</span>';
+    else if (st.hasData) statusBadge = '<span class="badge badge-amber">Đang học</span>';
+    else statusBadge = '<span class="badge badge-success">Sẵn sàng</span>';
+
+    middleHTML = '';
+    if (total > 0) {
+      const vocabHTML = u.vocabTotal
+        ? `<span class="metric">Từ vựng <b>${st.vocab}/${u.vocabTotal}</b></span>`
+        : '';
+      middleHTML = `<div class="unit-prog">
+        <div class="prog-head">
+          <span>Tiến độ trắc nghiệm</span>
+          <strong class="tabular">${st.done}/${total} câu · ${st.pct}%</strong>
+        </div>
+        <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${st.pct}" aria-label="Tiến độ Unit ${u.num}">
+          <div class="prog-fill" style="width:${st.pct}%"></div>
+        </div>
+        <div class="unit-metrics">
+          <span class="metric ok">Đúng <b>${st.correct}</b></span>
+          <span class="metric${st.wrong > 0 ? ' bad' : ''}">Sai <b>${st.wrong}</b></span>
+          ${vocabHTML}
+        </div>
+      </div>`;
+    }
+    ctaLabel = complete ? 'Ôn tập lại' : (st.hasData ? 'Tiếp tục học' : 'Vào học ngay');
+    ctaIcon = ICON.arrow;
+  }
+
+  const inner = `
+    <div class="unit-head">
+      <div class="unit-plate" aria-hidden="true"><small>UNIT</small><strong>${num}</strong></div>
+      <div class="unit-info">
+        <div class="unit-eyebrow"><span>Unit ${u.num}</span>${statusBadge}</div>
+        <h3 class="unit-title">${esc(u.title)}</h3>
+        <div class="unit-vi">${esc(u.titleVi)}</div>
+      </div>
+    </div>
+    <p class="unit-desc">${esc(u.desc)}</p>
+    <div class="unit-tags">${TAGS.map(t => `<span class="unit-tag">${t}</span>`).join('')}</div>
+    ${middleHTML}
+    <span class="unit-cta">${ctaLabel}${ctaIcon}</span>`;
+
+  const cls = `unit-card ${st.ready ? 'is-ready' : 'is-soon'} ${acc}${animate ? ' animate' : ''}`;
+  if (st.ready) {
+    return `<a class="${cls}" style="--i:${idx}" href="${esc(encodeURI(u.file))}" aria-label="Vào Unit ${u.num}: ${esc(u.title)}">${inner}</a>`;
+  }
+  return `<div class="${cls}" style="--i:${idx}" aria-disabled="true">${inner}</div>`;
+}
+
+function renderAll(opts) {
+  const animate = !!(opts && opts.animate);
+  const units = UNITS.map(u => ({ ...u, stats: getUnitStats(u) }));
+  const ready = units.filter(u => u.stats.ready);
+  const totalQ = ready.reduce((s, u) => s + (Number(u.total) || 0), 0);
+  const done = ready.reduce((s, u) => s + u.stats.done, 0);
+  const correct = ready.reduce((s, u) => s + u.stats.correct, 0);
+  const wrong = ready.reduce((s, u) => s + u.stats.wrong, 0);
+  const acc = done ? Math.round((correct / done) * 100) : 0;
+  const overallPct = totalQ ? Math.round((done / totalQ) * 100) : 0;
+  const wrongPct = done ? Math.round((wrong / done) * 100) : 0;
+  const readyPct = units.length ? (ready.length / units.length) * 100 : 0;
+
+  document.getElementById('header-stat').textContent = `${done}/${totalQ}`;
+  document.getElementById('progress-badge').textContent = `${done} / ${totalQ} câu đã làm`;
+  document.getElementById('units-badge').textContent = `${ready.length} / ${units.length} unit sẵn sàng`;
+
+  // Hero CTA: ưu tiên unit đang học dở, sau đó tới unit đầu tiên đã có đề
+  const heroUnit = ready.find(u => u.stats.hasData && (Number(u.total) || 0) > 0 && u.stats.done < u.total) || ready[0];
+  const heroCta = document.getElementById('hero-cta');
+  if (heroUnit) {
+    heroCta.href = encodeURI(heroUnit.file);
+    const verb = heroUnit.stats.hasData ? 'Tiếp tục' : 'Bắt đầu';
+    heroCta.innerHTML = `${verb} Unit ${heroUnit.num} ${ICON.arrow}`;
+  } else {
+    heroCta.innerHTML = `Xem các Unit ${ICON.arrow}`;
+    heroCta.href = '#units';
+  }
+
+  document.getElementById('kpi-grid').innerHTML = [
+    ringCard(overallPct, 'var(--primary)', `${done}/${totalQ}`, `Câu trắc nghiệm đã làm · còn ${Math.max(0, totalQ - done)} câu`),
+    ringCard(acc, 'var(--success)', `${correct} câu đúng`, `${done} câu đã làm · ${wrong} câu sai`),
+    ringCard(wrongPct, 'var(--danger)', `${wrong} câu sai`, 'Ôn lại ở mục “Ôn lỗi &amp; Key” của từng unit'),
+    ringCard(readyPct, 'var(--amber)', `${ready.length}/${units.length} unit`, 'Đã có đề ôn tập')
+  ].join('');
+
+  document.getElementById('unit-grid').innerHTML = units.map((u, i) => unitCardHTML(u, i, animate)).join('');
+}
+
+renderAll({ animate: true });
+
+// Khi quay lại trang (Back/Forward hoặc chuyển tab), đọc lại tiến độ mới nhất
+window.addEventListener('pageshow', e => {
+  if (e.persisted) {
+    theme = readTheme();
+    applyTheme();
+    renderAll({ animate: false });
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) renderAll({ animate: false });
+});
+window.addEventListener('storage', e => {
+  if (e.key === THEME_KEY) {
+    theme = readTheme();
+    applyTheme();
+  }
+  if (!e.key || e.key === THEME_KEY || UNITS.some(u => u.storeKey === e.key)) {
+    renderAll({ animate: false });
+  }
+});
+</script>
+</body>
+</html>
