@@ -482,6 +482,18 @@ if(S.answers[id]===QMAP[id].ans){streak++;if(streak===3||streak%5===0)toast('�
 load();selfCheck();render();enter();
 </script>
 <script>
+/* ghi nhận ngày học để tính streak ở trang chủ */
+try {
+  var k = 'anhvan2_study_days';
+  var d = new Date();
+  var p = function (n) { return String(n).padStart(2, '0'); };
+  var t = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  var a = JSON.parse(localStorage.getItem(k) || '[]');
+  if (!Array.isArray(a)) a = [];
+  if (a.indexOf(t) < 0) { a.push(t); localStorage.setItem(k, JSON.stringify(a.slice(-500))); }
+} catch (e) {}
+</script>
+<script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});

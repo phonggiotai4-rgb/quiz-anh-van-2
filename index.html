@@ -466,6 +466,107 @@
   .backup-row .meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
   .backup-row .btn { padding: 4px 10px; font-size: 11.5px; border-radius: 8px; }
 
+  /* ================= STREAK ================= */
+  .streak-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 14px;
+    padding: 11px 16px;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 13px;
+  }
+  .streak-flame {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .streak-main { font-weight: 700; color: var(--ink-2); }
+  .streak-main b { font-size: 18px; font-weight: 800; color: var(--accent); margin-right: 2px; }
+  .streak-detail { color: var(--muted); font-size: 12.5px; }
+  .streak-sep { width: 1px; height: 22px; background: var(--border); }
+
+  /* ================= SECTION STATS ================= */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.16s ease;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(15, 92, 82, 0.22);
+  }
+  [data-theme="dark"] .chip.active { color: #0c1b18; }
+  .secstats-card { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .secstats-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .secstats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 22px; }
+  .secstat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    min-width: 0;
+  }
+  .secstat-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 11.5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .secstat-row.has .secstat-key { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  .secstat-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); font-weight: 600; }
+  .secstat-mini {
+    width: 84px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .secstat-mini i { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+  .secstat-num { width: 92px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; flex-shrink: 0; }
+  .secstat-num b { color: var(--ink); }
+  .secstat-num em { font-style: normal; font-weight: 700; }
+
   /* ================= UNIT CARDS ================= */
   .unit-grid {
     display: grid;
@@ -984,7 +1085,19 @@
       </div>
       <span class="badge badge-primary tabular" id="progress-badge">0 / 215 câu đã làm</span>
     </div>
+    <div class="streak-bar" id="streak-bar" aria-label="Chuỗi ngày học"></div>
     <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="card secstats-card" aria-labelledby="secstats-title">
+      <div class="secstats-head">
+        <div>
+          <h3 class="backup-title" id="secstats-title">Thống kê theo mục A–I/J</h3>
+          <p class="backup-sub">Chọn unit để xem tiến độ và độ chính xác từng mục, dựa trên các câu bạn đã làm.</p>
+        </div>
+        <div class="chips" id="secstats-units" aria-label="Chọn unit"></div>
+      </div>
+      <div class="secstats-grid" id="secstats-rows"></div>
+    </div>
 
     <div class="card backup-card" aria-labelledby="backup-title">
       <div class="backup-head">
@@ -1411,9 +1524,141 @@ function renderAll(opts) {
   ].join('');
 
   document.getElementById('unit-grid').innerHTML = units.map((u, i) => unitCardHTML(u, i, animate)).join('');
+  renderStreak();
+  renderSectionStats();
   renderBackupRows();
 }
 
+/* ================= STUDY STREAK ================= */
+const STUDY_KEY = 'anhvan2_study_days';
+const FLAME = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 3.1-2.4 4.6-3.8 6.9C6.6 11.3 6 13 6 14.6 6 18.7 8.8 22 12 22s6-3.3 6-7.4c0-2.2-.9-4.4-2.4-6.3-.9-1.1-2.1-2.3-2.5-3.9-.2-.8-.6-1.6-1.1-2.4zm.6 16.9c-1.5 0-2.8-1.2-2.8-2.9 0-1.3.9-2.5 1.9-3.7.5-.6 1-1.3 1.4-2 .4.7.9 1.3 1.4 1.9 1 1.2 1.9 2.4 1.9 3.8 0 1.7-1.3 2.9-3.8 2.9z"/></svg>';
+function dayStr(d) {
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function shiftDay(str, delta) {
+  const d = new Date(str + 'T12:00:00');
+  d.setDate(d.getDate() + delta);
+  return dayStr(d);
+}
+function getStudyDays() {
+  try {
+    const a = JSON.parse(localStorage.getItem(STUDY_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+  } catch (e) { return []; }
+}
+function recordStudyDay() {
+  try {
+    const t = dayStr(new Date());
+    const a = getStudyDays();
+    if (!a.includes(t)) {
+      a.push(t);
+      localStorage.setItem(STUDY_KEY, JSON.stringify(a.slice(-500)));
+    }
+  } catch (e) {}
+}
+function computeStreak(days) {
+  const set = new Set(days);
+  const today = dayStr(new Date());
+  let cur = set.has(today) ? today : (set.has(shiftDay(today, -1)) ? shiftDay(today, -1) : null);
+  let n = 0;
+  while (cur && set.has(cur)) { n++; cur = shiftDay(cur, -1); }
+  return n;
+}
+function bestStreak(days) {
+  const sorted = [...new Set(days)].sort();
+  let best = 0, run = 0, prev = null;
+  for (const d of sorted) {
+    run = prev && shiftDay(prev, 1) === d ? run + 1 : 1;
+    prev = d;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+function renderStreak() {
+  const el = document.getElementById('streak-bar');
+  if (!el) return;
+  const days = getStudyDays();
+  const streak = computeStreak(days);
+  const best = bestStreak(days);
+  const total = new Set(days).size;
+  const todayDone = days.includes(dayStr(new Date()));
+  const hint = streak === 0
+    ? 'Mở một unit và làm vài câu để bắt đầu chuỗi mới!'
+    : (todayDone ? 'Đã học hôm nay ✓' : 'Học hôm nay để giữ chuỗi!');
+  el.innerHTML =
+    '<div class="streak-flame" aria-hidden="true">' + FLAME + '</div>' +
+    '<div class="streak-main"><b>' + streak + '</b> ngày liên tiếp</div>' +
+    '<div class="streak-sep" aria-hidden="true"></div>' +
+    '<div class="streak-detail">Kỷ lục ' + best + ' ngày · Tổng ' + total + ' ngày học</div>' +
+    '<div class="streak-detail" style="margin-left:auto">' + hint + '</div>';
+}
+
+/* ================= SECTION STATS A–I/J ================= */
+const UNIT_SECTIONS = {"7":[{"key":"A","name":"Từ vựng – Household chores","count":19},{"key":"B","name":"Từ vựng – City features","count":18},{"key":"C","name":"Ngữ pháp 7.1 – already, yet, just","count":28},{"key":"D","name":"Ngữ pháp 7.2 – for và since","count":26},{"key":"E","name":"Ngữ pháp 7.3 – Linkers","count":24},{"key":"F","name":"Telephone language (7.4)","count":19},{"key":"G","name":"Reading – Bài đọc hiểu","count":30},{"key":"H","name":"Cloze – Bài điền khuyết","count":32},{"key":"I","name":"Bài tập tổng hợp","count":19}],"8":[{"key":"A","name":"Từ vựng – Free-time activities (Hoạt động thời gian rảnh)","count":24},{"key":"B","name":"Từ vựng – Uncountable nouns (Danh từ không đếm được)","count":23},{"key":"C","name":"Từ vựng – Transportation phrases (Cụm từ về phương tiện)","count":22},{"key":"D","name":"Ngữ pháp 8.1 – -ing form và infinitive","count":36},{"key":"E","name":"Ngữ pháp 8.2 – Quantifiers (Lượng từ)","count":34},{"key":"F","name":"Functional language & Kỹ năng – Opinions, Numbers, For-and-against essay","count":29},{"key":"G","name":"Reading – Bài đọc hiểu","count":33},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":34},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":20}],"9":[{"key":"A","name":"Từ vựng – Food (Thực phẩm)","count":23},{"key":"B","name":"Từ vựng – Sports (Thể thao)","count":25},{"key":"C","name":"Ngữ pháp 9.1 – too, too much / too many, (not) enough","count":35},{"key":"D","name":"Ngữ pháp 9.2 – First conditional (Câu điều kiện loại 1)","count":35},{"key":"E","name":"Ngữ pháp 9.3 – Adverbs of manner (Trạng từ chỉ cách thức)","count":35},{"key":"F","name":"Functional language & Kỹ năng – Warnings, Promises, Invitation","count":34},{"key":"G","name":"Reading – Bài đọc hiểu","count":35},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":30},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":22}],"10":[{"key":"A","name":"Từ vựng – Money nouns (Danh từ về tiền)","count":18},{"key":"B","name":"Từ vựng – Money verbs (Động từ về tiền)","count":17},{"key":"C","name":"Ngữ pháp 10.1 – Second Conditional (Câu điều kiện loại 2)","count":24},{"key":"D","name":"Ngữ pháp 10.2 – so và such","count":22},{"key":"E","name":"Ngữ pháp 10.3 – Indefinite Pronouns (Đại từ bất định)","count":22},{"key":"F","name":"Functional language – Shopping (Mua sắm)","count":16},{"key":"G","name":"Reading – Bài đọc hiểu","count":20},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":24},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":12}],"11":[{"key":"A","name":"Từ vựng – Describing clothes (Miêu tả quần áo)","count":16},{"key":"B","name":"Từ vựng – Verbs and dependent prepositions (Động từ đi với giới từ)","count":16},{"key":"C","name":"Ngữ pháp 11.1 – Passives (Câu bị động)","count":24},{"key":"D","name":"Ngữ pháp 11.2 – used to","count":18},{"key":"E","name":"Ngữ pháp 11.3 – Past Perfect (Quá khứ hoàn thành)","count":21},{"key":"F","name":"Functional language – Asking for and giving permission (Xin phép)","count":14},{"key":"G","name":"Reading – Bài đọc hiểu","count":15},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":23},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":10}],"12":[{"key":"A","name":"Từ vựng – Entertainment (Giải trí)","count":14},{"key":"B","name":"Từ vựng – Music (Âm nhạc)","count":12},{"key":"C","name":"Từ vựng 12.3 – Gradable and extreme adjectives (Tính từ thường và tính từ mạnh)","count":19},{"key":"D","name":"Ngữ pháp 12.1 – Reported speech (Câu tường thuật)","count":23},{"key":"E","name":"Ngữ pháp 12.2 – -ing form and infinitive","count":18},{"key":"F","name":"Functional language – Giving instructions (Đưa hướng dẫn)","count":12},{"key":"G","name":"Reading – Bài đọc hiểu","count":15},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":23},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":12},{"key":"J","name":"Ôn chung Unit 10 – 12 (Bring it together)","count":16}]};
+var secUnit = 0;
+function readSavedUnit(u) {
+  try { return JSON.parse(localStorage.getItem(u.storeKey) || 'null'); } catch (e) { return null; }
+}
+function sectionStats(u) {
+  const list = UNIT_SECTIONS[u.num] || [];
+  let from = 1;
+  const rows = list.map(s => {
+    const r = { key: s.key, name: s.name, count: s.count, from, to: from + s.count - 1, done: 0, correct: 0 };
+    from += s.count;
+    return r;
+  });
+  const saved = readSavedUnit(u);
+  const answers = saved && saved.answers && typeof saved.answers === 'object' ? saved.answers : {};
+  const key = typeof u.answerKey === 'string' ? u.answerKey : '';
+  Object.keys(answers).forEach(k => {
+    const id = Number(k), v = answers[k];
+    if (!Number.isInteger(id) || !Number.isInteger(v) || v < 0 || v > 3) return;
+    const row = rows.find(r => id >= r.from && id <= r.to);
+    if (!row) return;
+    row.done++;
+    if (key.length >= id && 'ABCD'.indexOf(key.charAt(id - 1).toUpperCase()) === v) row.correct++;
+  });
+  return rows;
+}
+function renderSectionStats() {
+  const chipsEl = document.getElementById('secstats-units');
+  const rowsEl = document.getElementById('secstats-rows');
+  if (!chipsEl || !rowsEl) return;
+  const ready = UNITS.filter(u => u.file && UNIT_SECTIONS[u.num]);
+  if (!secUnit || !ready.some(u => u.num === secUnit)) {
+    let best = ready.length ? ready[0].num : 0, bestDone = -1;
+    ready.forEach(u => {
+      const st = getUnitStats(u);
+      if (st.done > bestDone) { bestDone = st.done; best = u.num; }
+    });
+    secUnit = best;
+  }
+  chipsEl.innerHTML = ready.map(u =>
+    '<button class="chip' + (u.num === secUnit ? ' active' : '') + '" type="button" data-sec-unit="' + u.num + '" aria-pressed="' + (u.num === secUnit) + '">Unit ' + u.num + '</button>'
+  ).join('');
+  const u = ready.find(x => x.num === secUnit);
+  if (!u) { rowsEl.innerHTML = ''; return; }
+  rowsEl.innerHTML = sectionStats(u).map(r => {
+    const acc = r.done ? Math.round((r.correct / r.done) * 100) : 0;
+    const pct = r.count ? Math.round((r.done / r.count) * 100) : 0;
+    const color = !r.done ? 'var(--border-strong)' : acc >= 80 ? 'var(--success)' : acc >= 50 ? 'var(--amber)' : 'var(--danger)';
+    return '<div class="secstat-row' + (r.done ? ' has' : '') + '" title="' + esc(r.name) + ' — đúng ' + r.correct + '/' + r.done + ' câu đã làm">' +
+      '<span class="secstat-key">' + esc(r.key) + '</span>' +
+      '<span class="secstat-name">' + esc(r.name) + '</span>' +
+      '<span class="secstat-mini" aria-hidden="true"><i style="width:' + pct + '%;background:' + color + '"></i></span>' +
+      '<span class="secstat-num"><b>' + r.done + '</b>/' + r.count + (r.done ? ' <em style="color:' + color + '">' + acc + '%</em>' : '') + '</span>' +
+      '</div>';
+  }).join('');
+}
+document.getElementById('secstats-units').addEventListener('click', e => {
+  const b = e.target.closest('[data-sec-unit]');
+  if (!b) return;
+  secUnit = Number(b.dataset.secUnit);
+  renderSectionStats();
+});
+
+recordStudyDay();
 renderAll({ animate: true });
 
 // Khi quay lại trang (Back/Forward hoặc chuyển tab), đọc lại tiến độ mới nhất
@@ -1481,6 +1726,8 @@ function collectBackup() {
   try {
     const t = localStorage.getItem(THEME_KEY);
     if (t) data[THEME_KEY] = t;
+    const sd = localStorage.getItem(STUDY_KEY);
+    if (sd) data[STUDY_KEY] = JSON.parse(sd);
   } catch (e) {}
   return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
 }
@@ -1514,11 +1761,18 @@ backupFileInput.addEventListener('change', async () => {
   try {
     const obj = JSON.parse(await file.text());
     if (!obj || obj.app !== BACKUP_APP || !obj.data || typeof obj.data !== 'object') throw new Error('invalid backup');
-    const allowed = new Set(unitStoreKeys().concat([THEME_KEY]));
+    const allowed = new Set(unitStoreKeys().concat([THEME_KEY, STUDY_KEY]));
     let restored = 0;
     Object.keys(obj.data).forEach(k => {
       if (!allowed.has(k)) return;
       const v = obj.data[k];
+      if (k === STUDY_KEY) {
+        // giữ lịch sử ngày học hiện có và gộp thêm từ file sao lưu
+        const merged = [...new Set(getStudyDays().concat(Array.isArray(v) ? v.filter(x => typeof x === 'string') : []))].sort();
+        localStorage.setItem(k, JSON.stringify(merged.slice(-500)));
+        restored++;
+        return;
+      }
       localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
       restored++;
     });
