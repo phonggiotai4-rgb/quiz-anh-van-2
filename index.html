@@ -72,6 +72,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -649,6 +650,44 @@
   }
   .step-title { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
   .step-text { font-size: 13.5px; color: var(--muted); }
+
+  /* ================= APP INSTALL GUIDE ================= */
+  .app-card { display: flex; flex-direction: column; gap: 8px; }
+  .app-card-head { display: flex; align-items: center; gap: 10px; }
+  .app-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .app-card-head strong { font-size: 14.5px; }
+  .app-card-head small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .app-card ol {
+    margin: 2px 0 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .app-card li { margin-bottom: 3px; }
+  .app-card li::marker { color: var(--primary); font-weight: 800; }
+  .kbd {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    background: var(--surface-2);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--ink);
+  }
   .callout-info {
     margin-top: 14px;
     background: var(--primary-soft);
@@ -728,6 +767,7 @@
       <a class="nav-pill" href="#progress">Tiến độ</a>
       <a class="nav-pill" href="#units">Các Unit</a>
       <a class="nav-pill" href="#how">Cách học</a>
+      <a class="nav-pill" href="#app">Dùng như app</a>
     </nav>
 
     <div class="header-actions">
@@ -942,7 +982,67 @@
       </div>
     </div>
     <div class="callout-info">
-      <strong>Mẹo:</strong> nút công tắc Sáng / Tối ở góc phải được ghi nhớ giữa các trang. Các unit chưa có đề sẽ tự kích hoạt khi file quiz của unit đó được thêm vào thư mục.
+      <strong>Mẹo:</strong> nút công tắc Sáng / Tối được ghi nhớ giữa các trang. Tiến độ học lưu trên chính trình duyệt bạn dùng, nên mỗi thiết bị sẽ có tiến độ riêng.
+    </div>
+  </section>
+
+  <!-- ================= USE AS APP ================= -->
+  <section class="home-section" id="app" aria-labelledby="app-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="app-title">Cài như app trên điện thoại &amp; máy tính</h2>
+        <p class="section-sub">Mở trang một lần khi có mạng, sau đó cài để học offline như một ứng dụng thật.</p>
+      </div>
+      <button class="btn btn-primary" id="install-btn" type="button" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+        Cài đặt ứng dụng
+      </button>
+    </div>
+    <div class="steps-grid">
+      <div class="card step-card app-card">
+        <div class="app-card-head">
+          <div class="app-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+          </div>
+          <div><strong>Android</strong><small>Chrome</small></div>
+        </div>
+        <ol>
+          <li>Mở link trang bằng <span class="kbd">Chrome</span>.</li>
+          <li>Nhấn nút <span class="kbd">⋮</span> ở góc phải trên.</li>
+          <li>Chọn <span class="kbd">Thêm vào Màn hình chính</span> hoặc <span class="kbd">Cài đặt ứng dụng</span>.</li>
+          <li>Nhấn <span class="kbd">Cài đặt</span> / <span class="kbd">Thêm</span> để xác nhận.</li>
+        </ol>
+      </div>
+      <div class="card step-card app-card">
+        <div class="app-card-head">
+          <div class="app-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+          </div>
+          <div><strong>iPhone / iPad</strong><small>Safari</small></div>
+        </div>
+        <ol>
+          <li>Mở link bằng <span class="kbd">Safari</span>.</li>
+          <li>Nhấn nút <span class="kbd">Chia sẻ</span> (khung vuông có mũi tên).</li>
+          <li>Chọn <span class="kbd">Thêm vào Màn hình chính</span>.</li>
+          <li>Nhấn <span class="kbd">Thêm</span> ở góc phải.</li>
+        </ol>
+      </div>
+      <div class="card step-card app-card">
+        <div class="app-card-head">
+          <div class="app-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+          </div>
+          <div><strong>Máy tính</strong><small>Chrome / Edge</small></div>
+        </div>
+        <ol>
+          <li>Mở link trên <span class="kbd">Chrome</span> hoặc <span class="kbd">Edge</span>.</li>
+          <li>Nhấn biểu tượng cài đặt trên thanh địa chỉ, hoặc menu <span class="kbd">⋮</span> → <span class="kbd">Cài đặt</span>.</li>
+          <li>Nhấn <span class="kbd">Cài đặt</span> để mở như app riêng.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout-info">
+      <strong>Lưu ý:</strong> cần mở trang online ít nhất một lần trước khi cài. Sau đó app chạy được cả khi mất mạng, và tiến độ học vẫn lưu riêng trên từng thiết bị.
     </div>
   </section>
 </main>
@@ -1266,6 +1366,28 @@ window.addEventListener('storage', e => {
   if (!e.key || e.key === THEME_KEY || UNITS.some(u => u.storeKey === e.key)) {
     renderAll({ animate: false });
   }
+});
+
+/* ================= INSTALL AS APP ================= */
+let deferredPrompt = null;
+const installBtn = document.getElementById('install-btn');
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (e) {}
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+}
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  if (installBtn) installBtn.hidden = true;
 });
 </script>
 <script>
