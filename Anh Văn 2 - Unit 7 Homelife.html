@@ -987,7 +987,6 @@
       <button class="nav-pill" data-tab="overview"></button>
       <button class="nav-pill" data-tab="vocab"></button>
       <button class="nav-pill" data-tab="grammar"></button>
-      <button class="nav-pill" data-tab="practice"></button>
       <button class="nav-pill" data-tab="review"></button>
     </nav>
 
@@ -1008,7 +1007,6 @@
   <button class="m-tab" data-tab="overview"></button>
   <button class="m-tab" data-tab="vocab"></button>
   <button class="m-tab" data-tab="grammar"></button>
-  <button class="m-tab" data-tab="practice"></button>
   <button class="m-tab" data-tab="review"></button>
 </nav>
 
@@ -2034,7 +2032,6 @@ const NAV_ITEMS = [
   { key:'overview', label:'Tổng quan', short:'Tổng quan', icon:'home' },
   { key:'vocab', label:'Từ vựng', short:'Từ vựng', icon:'layers' },
   { key:'grammar', label:'Ngữ pháp & ĐT', short:'Ngữ pháp', icon:'book' },
-  { key:'practice', label:'Luyện tập', short:'Luyện tập', icon:'checkSq' },
   { key:'review', label:'Ôn lỗi & Key', short:'Ôn lỗi', icon:'flag' }
 ];
 document.querySelectorAll('.nav-pill').forEach((btn, i) => {
@@ -2795,7 +2792,7 @@ switchTab(state.tab);
     el.style.cssText = 'position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:16px';
     el.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Phím tắt" style="max-width:440px;width:100%;background:var(--surface);color:var(--ink);border-radius:16px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:13.5px;line-height:1.5">' +
       '<h3 style="margin:0 0 10px;font-size:16px">Phím tắt</h3>' +
-      helpRow('Chuyển tab nhanh', 'Alt + 1…5') +
+      helpRow('Chuyển tab nhanh', 'Alt + 1…4') +
       helpRow('Từ vựng (flashcard)', 'Space lật · ← → chuyển · M đã thuộc') +
       helpRow('Trắc nghiệm', 'A–D / 1–4 chọn đáp án · ↑ ↓ chuyển câu') +
       helpRow('Mở / đóng bảng này', '?') +
@@ -2855,6 +2852,59 @@ switchTab(state.tab);
     if (tab === 'practice') showSub();
   };
   switchTab(state.tab);
+})();
+</script>
+<script>
+/* chế độ từng phần A–I: vào từ thẻ ở Tổng quan, có nút quay lại */
+(function(){
+  const wrap = document.getElementById('panel-practice');
+  const nav = document.getElementById('practice-subtabs');
+  if (!wrap || !nav) return;
+
+  const head = document.createElement('div');
+  head.id = 'part-head';
+  head.style.cssText = 'display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px';
+  head.innerHTML = '<button type="button" class="btn btn-sm" id="part-back">← Tổng quan</button><b id="part-title" style="font-size:15px"></b>';
+  wrap.insertBefore(head, nav);
+  document.getElementById('part-back').addEventListener('click', () => {
+    state.part = null;
+    switchTab('overview');
+  });
+
+  // bấm thẻ phần II ở Tổng quan -> mở riêng phần đó
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-jump-sec]');
+    if (b) state.part = b.dataset.jumpSec;
+  }, true);
+
+  const switch1 = switchTab;
+  switchTab = function(tab) {
+    if (tab === 'overview') state.part = null;
+    switch1(tab);
+    if (state.tab === 'practice') {
+      const sub = state.sub || 'reading';
+      if (sub === 'reading') renderReading();
+      else if (sub === 'cloze') renderCloze();
+      else renderQuiz();
+    }
+    const part = state.part;
+    head.style.display = part ? 'flex' : 'none';
+    nav.style.display = part ? 'none' : 'flex';
+    if (part) {
+      const sec = SECTIONS.find(x => x.key === part);
+      const title = 'Phần II – ' + part + (sec ? ': ' + sec.name : '');
+      const el = document.getElementById('part-title');
+      if (el) el.textContent = title;
+    }
+  };
+
+  // khi mở một phần riêng: ẩn bộ lọc phần khác trong Trắc nghiệm
+  const rq0 = renderQuiz;
+  renderQuiz = function() {
+    rq0();
+    const f = document.getElementById('quiz-filters');
+    if (f) f.style.display = state.part ? 'none' : '';
+  };
 })();
 </script>
 <script>
