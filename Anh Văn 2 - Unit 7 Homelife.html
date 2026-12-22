@@ -958,6 +958,9 @@
     .hero { background: #0F5C52 !important; color: #fff; }
     .tab-panel { animation: none !important; }
   }
+
+  .ring-wrap svg circle { animation: ringDraw 1s ease-out; transition: stroke-dashoffset .6s ease; }
+  @keyframes ringDraw { from { stroke-dashoffset: 999; } }
 </style>
 <link rel="icon" href="icon-192.png" type="image/png" />
 <link rel="manifest" href="manifest.json" />
@@ -2921,6 +2924,47 @@ switchTab(state.tab);
 })();
 </script>
 <script>
+/* nâng cấp giao diện: theo hệ thống, thanh tiến độ đọc */
+(function(){
+  const sysDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  const chosen = () => { try { return localStorage.getItem('anhvan2_theme_chosen') === '1'; } catch (e) { return false; } };
+  const apply0 = applyTheme;
+  applyTheme = function(){
+    apply0();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#111716' : '#FAF7F2');
+  };
+  if (!chosen()) state.theme = sysDark() ? 'dark' : 'light';
+  applyTheme();
+  if (window.matchMedia) {
+    try {
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (chosen()) return;
+        state.theme = e.matches ? 'dark' : 'light';
+        applyTheme();
+      });
+    } catch (err) {}
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('#theme-toggle')) { try { localStorage.setItem('anhvan2_theme_chosen', '1'); } catch (err) {} }
+  }, true);
+
+  // thanh tiến độ đọc
+  const bar = document.createElement('div');
+  bar.id = 'read-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:60;transition:width .12s linear;pointer-events:none';
+  document.body.appendChild(bar);
+  const on = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, Math.max(0, (scrollY / h) * 100)) : 0) + '%';
+  };
+  addEventListener('scroll', on, { passive: true });
+  addEventListener('resize', on);
+  on();
+})();
+</script>
+<script>
 /* ghi nhận ngày học để tính streak ở trang chủ */
 try {
   var k = 'anhvan2_study_days';
@@ -3046,5 +3090,23 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 })();
 </script>
 
+<script>
+/* nút lên đầu trang */
+(function(){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'toTop';
+  b.setAttribute('aria-label', 'Lên đầu trang');
+  b.title = 'Lên đầu trang';
+  b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
+  b.style.cssText = 'position:fixed;right:16px;bottom:84px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--border,var(--bd,#ddd));background:var(--surface,var(--card,#fff));color:var(--primary,var(--pr,#0F5C52));display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;padding:0';
+  document.body.appendChild(b);
+  var on = function(){ b.style.display = (window.scrollY || document.documentElement.scrollTop || 0) > 500 ? 'flex' : 'none'; };
+  window.addEventListener('scroll', on, { passive: true });
+  on();
+  b.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) b.style.bottom = '24px';
+})();
+</script>
 </body>
 </html>
