@@ -987,9 +987,7 @@
       <button class="nav-pill" data-tab="overview"></button>
       <button class="nav-pill" data-tab="vocab"></button>
       <button class="nav-pill" data-tab="grammar"></button>
-      <button class="nav-pill" data-tab="reading"></button>
-      <button class="nav-pill" data-tab="cloze"></button>
-      <button class="nav-pill" data-tab="quiz"></button>
+      <button class="nav-pill" data-tab="practice"></button>
       <button class="nav-pill" data-tab="review"></button>
     </nav>
 
@@ -1010,9 +1008,7 @@
   <button class="m-tab" data-tab="overview"></button>
   <button class="m-tab" data-tab="vocab"></button>
   <button class="m-tab" data-tab="grammar"></button>
-  <button class="m-tab" data-tab="reading"></button>
-  <button class="m-tab" data-tab="cloze"></button>
-  <button class="m-tab" data-tab="quiz"></button>
+  <button class="m-tab" data-tab="practice"></button>
   <button class="m-tab" data-tab="review"></button>
 </nav>
 
@@ -2038,9 +2034,7 @@ const NAV_ITEMS = [
   { key:'overview', label:'Tổng quan', short:'Tổng quan', icon:'home' },
   { key:'vocab', label:'Từ vựng', short:'Từ vựng', icon:'layers' },
   { key:'grammar', label:'Ngữ pháp & ĐT', short:'Ngữ pháp', icon:'book' },
-  { key:'reading', label:'Đọc hiểu', short:'Đọc hiểu', icon:'fileText' },
-  { key:'cloze', label:'Điền khuyết', short:'Cloze', icon:'edit' },
-  { key:'quiz', label:'Trắc nghiệm', short:'Quiz', icon:'checkSq' },
+  { key:'practice', label:'Luyện tập', short:'Luyện tập', icon:'checkSq' },
   { key:'review', label:'Ôn lỗi & Key', short:'Ôn lỗi', icon:'flag' }
 ];
 document.querySelectorAll('.nav-pill').forEach((btn, i) => {
@@ -2759,7 +2753,7 @@ switchTab(state.tab);
   document.addEventListener('keydown', e => {
     if (e.altKey && !e.ctrlKey && !e.metaKey) {
       const n = Number(e.key);
-      if (n >= 1 && n <= 7) { e.preventDefault(); switchTab(NAV_ITEMS[n - 1].key); return; }
+      if (n >= 1 && n <= NAV_ITEMS.length) { e.preventDefault(); switchTab(NAV_ITEMS[n - 1].key); return; }
     }
     if (e.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); toggleHelp(); }
   });
@@ -2767,7 +2761,7 @@ switchTab(state.tab);
   // phím tắt trong Trắc nghiệm: A–D/1–4 chọn đáp án · ↑↓ chuyển câu
   let qzCur = null, qzPrev = null;
   document.addEventListener('keydown', e => {
-    if (state.tab !== 'quiz') return;
+    if (state.tab !== 'practice' || state.sub !== 'quiz') return;
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const pool = getQuizPool();
     if (!pool.length) return;
@@ -2801,7 +2795,7 @@ switchTab(state.tab);
     el.style.cssText = 'position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:16px';
     el.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Phím tắt" style="max-width:440px;width:100%;background:var(--surface);color:var(--ink);border-radius:16px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:13.5px;line-height:1.5">' +
       '<h3 style="margin:0 0 10px;font-size:16px">Phím tắt</h3>' +
-      helpRow('Chuyển tab nhanh', 'Alt + 1…7') +
+      helpRow('Chuyển tab nhanh', 'Alt + 1…5') +
       helpRow('Từ vựng (flashcard)', 'Space lật · ← → chuyển · M đã thuộc') +
       helpRow('Trắc nghiệm', 'A–D / 1–4 chọn đáp án · ↑ ↓ chuyển câu') +
       helpRow('Mở / đóng bảng này', '?') +
@@ -2809,6 +2803,58 @@ switchTab(state.tab);
     el.addEventListener('click', ev => { if (ev.target === el || ev.target.id === 'kbHelpClose') el.remove(); });
     document.body.appendChild(el);
   }
+})();
+</script>
+<script>
+/* gộp Đọc hiểu + Điền khuyết + Trắc nghiệm vào tab Luyện tập */
+(function(){
+  const first = document.getElementById('panel-reading');
+  if (!first || document.getElementById('panel-practice')) return;
+  const wrap = document.createElement('section');
+  wrap.id = 'panel-practice';
+  wrap.className = 'tab-panel';
+  first.parentNode.insertBefore(wrap, first);
+  ['panel-reading', 'panel-cloze', 'panel-quiz'].forEach(id => {
+    const p = document.getElementById(id);
+    if (p) wrap.appendChild(p);
+  });
+  const nav = document.createElement('div');
+  nav.id = 'practice-subtabs';
+  nav.style.cssText = 'display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px';
+  nav.innerHTML = [['reading', 'Đọc hiểu'], ['cloze', 'Điền khuyết'], ['quiz', 'Trắc nghiệm']]
+    .map(x => '<button type="button" class="chip" data-sub="' + x[0] + '">' + x[1] + '</button>').join('');
+  wrap.insertBefore(nav, wrap.firstChild);
+
+  try { state.sub = localStorage.getItem('u7_practice_sub') || 'reading'; } catch (e) { state.sub = 'reading'; }
+
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('[data-sub]');
+    if (!b) return;
+    state.sub = b.dataset.sub;
+    try { localStorage.setItem('u7_practice_sub', state.sub); } catch (err) {}
+    switchTab('practice');
+  });
+
+  function showSub() {
+    const sub = state.sub || 'reading';
+    ['reading', 'cloze', 'quiz'].forEach(k => {
+      const p = document.getElementById('panel-' + k);
+      if (p) p.classList.toggle('active', k === sub);
+    });
+    document.querySelectorAll('#practice-subtabs [data-sub]').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  }
+
+  const switch0 = switchTab;
+  switchTab = function(tab) {
+    if (tab === 'reading' || tab === 'cloze' || tab === 'quiz') {
+      state.sub = tab;
+      try { localStorage.setItem('u7_practice_sub', state.sub); } catch (err) {}
+      tab = 'practice';
+    }
+    switch0(tab);
+    if (tab === 'practice') showSub();
+  };
+  switchTab(state.tab);
 })();
 </script>
 <script>
