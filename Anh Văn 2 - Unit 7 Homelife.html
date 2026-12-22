@@ -2864,7 +2864,7 @@ switchTab(state.tab);
   const head = document.createElement('div');
   head.id = 'part-head';
   head.style.cssText = 'display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px';
-  head.innerHTML = '<button type="button" class="btn btn-sm" id="part-back">← Tổng quan</button><b id="part-title" style="font-size:15px"></b>';
+  head.innerHTML = '<button type="button" class="btn btn-sm" id="part-back">← Tổng quan</button><button type="button" class="btn btn-sm" id="part-next" style="display:none">Phần tiếp theo →</button><b id="part-title" style="font-size:15px"></b>';
   wrap.insertBefore(head, nav);
   document.getElementById('part-back').addEventListener('click', () => {
     state.part = null;
@@ -2895,6 +2895,19 @@ switchTab(state.tab);
       const title = 'Phần II – ' + part + (sec ? ': ' + sec.name : '');
       const el = document.getElementById('part-title');
       if (el) el.textContent = title;
+    }
+    const nextBtn = document.getElementById('part-next');
+    if (nextBtn) {
+      const idx = part ? SECTIONS.findIndex(x => x.key === part) : -1;
+      const nx = idx >= 0 ? SECTIONS[idx + 1] : null;
+      nextBtn.style.display = nx ? '' : 'none';
+      nextBtn.onclick = nx ? () => {
+        state.part = nx.key;
+        if (nx.key === 'G') switchTab('reading');
+        else if (nx.key === 'H') switchTab('cloze');
+        else { state.qzFilter = nx.key; switchTab('quiz'); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } : null;
     }
   };
 

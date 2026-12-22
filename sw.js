@@ -1,6 +1,6 @@
 ﻿/* Service worker â€“ Ã”n Táº­p Anh VÄƒn 2
    Chiáº¿n lÆ°á»£c: cache-first (há»c offline), cáº­p nháº­t ngáº§m báº£n má»›i khi cÃ³ máº¡ng. */
-const CACHE = 'anhvan2-v10';
+const CACHE = 'anhvan2-v11';
 const ASSETS = [
   'index.html',
   'manifest.json',
