@@ -235,6 +235,17 @@ th{background:var(--sof)}
 .res2 .secbar .b i{display:block;height:100%;border-radius:99px}
 .res2 .secbar .n{text-align:right;color:var(--mu);font-variant-numeric:tabular-nums;font-weight:700}
 .res2-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media print{
+  header.top,.mnav,.tools,.nums,.drawer,.btn,.chip,.tbtn,.mk,.chips,#cf,.kb-hint,.exam-clock,.pill,.banner{display:none!important}
+  body{background:#fff!important;color:#000;padding:0;font-size:12pt}
+  .wrap{max-width:none;padding:0}
+  .card,.q{box-shadow:none!important;border-color:#bbb!important;break-inside:avoid}
+  .split{display:block}
+  .split .pas{position:static;max-height:none;overflow:visible}
+  .opt{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .hero .ov{position:static;background:#0F5C52}
+}
 </style>
 <link rel="icon" href="icon-192.png" type="image/png" />
 <link rel="manifest" href="manifest.json" />
@@ -776,6 +787,54 @@ load();selfCheck();
       focusCard(keep, false);
     }
   });
+
+  // đếm số câu làm mỗi ngày (cho mục tiêu ngày ở trang chủ)
+  const DAILY_KEY = 'anhvan2_daily';
+  let lastAnsCount = Object.keys(S.answers).length;
+  const save1 = save;
+  save = function(){
+    save1();
+    try {
+      const n = Object.keys(S.answers).length;
+      if (n > lastAnsCount) {
+        const d = new Date();
+        const t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        let o = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null');
+        if (!o || o.date !== t) o = { date: t, count: 0 };
+        o.count += n - lastAnsCount;
+        localStorage.setItem(DAILY_KEY, JSON.stringify(o));
+      }
+      lastAnsCount = n;
+    } catch (e) {}
+  };
+
+  // phím tắt toàn cục: Alt+1..7 chuyển tab · ? mở bảng phím tắt
+  document.addEventListener('keydown', e => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      const n = Number(e.key);
+      if (n >= 1 && n <= 7) { e.preventDefault(); go(TABS[n - 1][0]); return; }
+    }
+    if (e.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); toggleHelp(); }
+  });
+  function helpRow(label, keys) {
+    return '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--border,var(--bd,#ddd))"><span>' + label + '</span><span style="font-weight:700">' + keys + '</span></div>';
+  }
+  function toggleHelp() {
+    const old = document.getElementById('kbHelp');
+    if (old) { old.remove(); return; }
+    const el = document.createElement('div');
+    el.id = 'kbHelp';
+    el.style.cssText = 'position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:16px';
+    el.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Phím tắt" style="max-width:440px;width:100%;background:var(--surface,var(--card,#fff));color:var(--ink,var(--tx,#111));border-radius:16px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:13.5px;line-height:1.5">' +
+      '<h3 style="margin:0 0 10px;font-size:16px">Phím tắt</h3>' +
+      helpRow('Chuyển tab nhanh', 'Alt + 1…7') +
+      helpRow('Từ vựng (flashcard)', 'Space lật · ← → chuyển · M đã thuộc') +
+      helpRow('Trắc nghiệm', 'A–D / 1–4 chọn đáp án · ↑ ↓ chuyển câu · Enter nộp bài') +
+      helpRow('Mở / đóng bảng này', '?') +
+      '<div style="display:flex;justify-content:flex-end;margin-top:14px"><button type="button" id="kbHelpClose" style="border:1px solid var(--border,var(--bd,#ddd));background:var(--surface-2,var(--sof,#f1f1f1));color:inherit;border-radius:10px;padding:7px 14px;font-weight:700">Đóng</button></div></div>';
+    el.addEventListener('click', ev => { if (ev.target === el || ev.target.id === 'kbHelpClose') el.remove(); });
+    document.body.appendChild(el);
+  }
 
   const render0 = render;
   render = function(){ render0(); ensureClock(); };

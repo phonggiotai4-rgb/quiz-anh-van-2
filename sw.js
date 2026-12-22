@@ -1,11 +1,12 @@
 ﻿/* Service worker â€“ Ã”n Táº­p Anh VÄƒn 2
    Chiáº¿n lÆ°á»£c: cache-first (há»c offline), cáº­p nháº­t ngáº§m báº£n má»›i khi cÃ³ máº¡ng. */
-const CACHE = 'anhvan2-v7';
+const CACHE = 'anhvan2-v8';
 const ASSETS = [
   'index.html',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
+  'Anh Văn 2 - Thi Tổng Hợp.html',
   'Anh VÄƒn 2 - Unit 7 Homelife.html',
   'Anh vÄƒn 2 - Unit 8 Technology.html',
   'Anh vÄƒn 2 - Unit 9 Healthy Lifestyles.html',

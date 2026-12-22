@@ -495,6 +495,68 @@
   .streak-main b { font-size: 18px; font-weight: 800; color: var(--accent); margin-right: 2px; }
   .streak-detail { color: var(--muted); font-size: 12.5px; }
   .streak-sep { width: 1px; height: 22px; background: var(--border); }
+  .goal-mini {
+    width: 64px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .goal-mini i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #E98A57); }
+  .goal-select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  /* ================= FINAL EXAM CTA ================= */
+  .exam-cta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: var(--r-lg);
+    background: linear-gradient(125deg, #0D4F47, #1B7E70);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .exam-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .exam-cta-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .exam-cta-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .exam-cta-txt strong { font-size: 15px; }
+  .exam-cta-txt span { font-size: 12.5px; color: rgba(255,255,255,.85); }
+  .exam-cta-go {
+    font-weight: 800;
+    font-size: 13px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .exam-cta { flex-wrap: wrap; }
+    .exam-cta-go { width: 100%; text-align: center; }
+  }
 
   /* ================= SECTION STATS ================= */
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -1127,11 +1189,21 @@
     <div class="section-head">
       <div>
         <h2 class="section-title" id="units-title">Danh sách Unit</h2>
-        <p class="section-sub">Chọn một unit để vào trang ôn tập. Các unit chưa có đề sẽ hiện nhãn <span style="white-space:nowrap">“Sắp có”</span>.</p>
+        <p class="section-sub">Chọn một unit để vào trang ôn tập đầy đủ.</p>
       </div>
       <span class="badge badge-amber tabular" id="units-badge">1 / 6 unit sẵn sàng</span>
     </div>
     <div class="unit-grid" id="unit-grid"></div>
+    <a class="exam-cta" href="Anh%20V%C4%83n%202%20-%20Thi%20T%E1%BB%95ng%20H%E1%BB%A3p.html">
+      <div class="exam-cta-ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M8.5 13l2.5 2.5 4.5-4.5"/></svg>
+      </div>
+      <div class="exam-cta-txt">
+        <strong>Đề thi tổng hợp cuối kỳ</strong>
+        <span>Trộn câu từ cả 6 unit · hẹn giờ · chấm điểm &amp; xem giải thích</span>
+      </div>
+      <span class="exam-cta-go">Thi thử →</span>
+    </a>
     <noscript>
       <div class="callout-info" style="margin-top:14px;">Trang cần bật JavaScript để hiển thị danh sách Unit và tiến độ học tập.</div>
     </noscript>
@@ -1266,7 +1338,7 @@ const UNITS = [
     file: 'Anh văn 2 - Unit 8 Technology.html',
     storeKey: 'u8_technology_v1',
     total: 255,
-    vocabTotal: 0,
+    vocabTotal: 47,
     answerKey: 'DACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACAADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCBBCCDACCADBBDACCADBBDACCADBBDACCAABCBACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADB'
   },
   {
@@ -1277,7 +1349,7 @@ const UNITS = [
     file: 'Anh văn 2 - Unit 9 Healthy Lifestyles.html',
     storeKey: 'u9_healthy_lifestyles_v1',
     total: 274,
-    vocabTotal: 0,
+    vocabTotal: 34,
     answerKey: 'DACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDABCCBBBDACCADBBDACCADBBDACCADBBDACCABBCCACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDADCCCBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDACCADBBDA'
   },
   {
@@ -1288,7 +1360,7 @@ const UNITS = [
     file: 'Anh văn 2 – Unit 10 Money and Shopping.html',
     storeKey: 'u10_money_shopping_v1',
     total: 175,
-    vocabTotal: 0,
+    vocabTotal: 27,
     answerKey: 'DDBDCCAABABADCAABBBDBDBDCAABDCABDBDBBACACABCDDDBAAABBADCDCABDCABADABDDAAAAAAACCDDCBCDBCDBCDBCCDCAAAACBDADBDDBADCADCDCADADBDDADDDCACBCBCDDDADDACADCCCCADBDDDACDBCBACCCAACCDDDADA'
   },
   {
@@ -1299,7 +1371,7 @@ const UNITS = [
     file: 'Anh văn 2 – Unit 11 A Global Market.html',
     storeKey: 'u11_global_market_v1',
     total: 157,
-    vocabTotal: 0,
+    vocabTotal: 27,
     answerKey: 'DDBDCCAABABADCAABBBDBDBDCAABDCABDBDBBACACABCDDDBAAABBADCDCABDCABADABDDAAAAAAACCDDCBCDBCDBCDBCCDCAAAACBDADBDDBADCADCDCADADBDDADDDCACBCBCDDDADDACADCCCCADBDDDAC'
   },
   {
@@ -1310,7 +1382,7 @@ const UNITS = [
     file: 'Anh văn 2 – Unit 12 Entertain Me!.html',
     storeKey: 'u12_entertain_me_v1',
     total: 164,
-    vocabTotal: 0,
+    vocabTotal: 44,
     answerKey: 'DDBDCCAABABADCAABBBDBDBDCAABDCABDBDBBACACABCDDDBAAABBADCDCABDCABADABDDAAAAAAACCDDCBCDBCDBCDBCCDCAAAACBDADBDDBADCADCDCADADBDDADDDCACBCBCDDDADDACADCCCCADBDDDACDBCBACC'
   }
 ];
@@ -1583,6 +1655,9 @@ function renderStreak() {
   const best = bestStreak(days);
   const total = new Set(days).size;
   const todayDone = days.includes(dayStr(new Date()));
+  const goal = getGoal();
+  const dDone = dailyDone();
+  const goalPct = Math.min(100, Math.round((dDone / goal) * 100));
   const hint = streak === 0
     ? 'Mở một unit và làm vài câu để bắt đầu chuỗi mới!'
     : (todayDone ? 'Đã học hôm nay ✓' : 'Học hôm nay để giữ chuỗi!');
@@ -1591,8 +1666,35 @@ function renderStreak() {
     '<div class="streak-main"><b>' + streak + '</b> ngày liên tiếp</div>' +
     '<div class="streak-sep" aria-hidden="true"></div>' +
     '<div class="streak-detail">Kỷ lục ' + best + ' ngày · Tổng ' + total + ' ngày học</div>' +
+    '<div class="streak-sep" aria-hidden="true"></div>' +
+    '<div class="streak-detail">Hôm nay: <b style="color:var(--ink)">' + dDone + '/' + goal + ' câu</b>' + (dDone >= goal ? ' ✓ đạt mục tiêu' : '') + '</div>' +
+    '<div class="goal-mini" aria-hidden="true"><i style="width:' + goalPct + '%"></i></div>' +
+    '<select class="goal-select" id="goal-select" aria-label="Mục tiêu câu mỗi ngày">' +
+      [10, 20, 30, 50, 100].map(n => '<option value="' + n + '"' + (n === goal ? ' selected' : '') + '>' + n + ' câu/ngày</option>').join('') +
+    '</select>' +
     '<div class="streak-detail" style="margin-left:auto">' + hint + '</div>';
 }
+
+/* ================= DAILY GOAL ================= */
+const GOAL_KEY = 'anhvan2_daily_goal';
+const DAILY_KEY = 'anhvan2_daily';
+const FINAL_KEY = 'anhvan2_final_exam';
+function getGoal() {
+  try { const n = Number(localStorage.getItem(GOAL_KEY)); return n > 0 ? n : 20; } catch (e) { return 20; }
+}
+function dailyDone() {
+  try {
+    const o = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null');
+    if (o && o.date === dayStr(new Date()) && Number.isFinite(o.count)) return Math.max(0, o.count);
+  } catch (e) {}
+  return 0;
+}
+document.addEventListener('change', e => {
+  if (e.target && e.target.id === 'goal-select') {
+    try { localStorage.setItem(GOAL_KEY, e.target.value); } catch (err) {}
+    renderStreak();
+  }
+});
 
 /* ================= SECTION STATS A–I/J ================= */
 const UNIT_SECTIONS = {"7":[{"key":"A","name":"Từ vựng – Household chores","count":19},{"key":"B","name":"Từ vựng – City features","count":18},{"key":"C","name":"Ngữ pháp 7.1 – already, yet, just","count":28},{"key":"D","name":"Ngữ pháp 7.2 – for và since","count":26},{"key":"E","name":"Ngữ pháp 7.3 – Linkers","count":24},{"key":"F","name":"Telephone language (7.4)","count":19},{"key":"G","name":"Reading – Bài đọc hiểu","count":30},{"key":"H","name":"Cloze – Bài điền khuyết","count":32},{"key":"I","name":"Bài tập tổng hợp","count":19}],"8":[{"key":"A","name":"Từ vựng – Free-time activities (Hoạt động thời gian rảnh)","count":24},{"key":"B","name":"Từ vựng – Uncountable nouns (Danh từ không đếm được)","count":23},{"key":"C","name":"Từ vựng – Transportation phrases (Cụm từ về phương tiện)","count":22},{"key":"D","name":"Ngữ pháp 8.1 – -ing form và infinitive","count":36},{"key":"E","name":"Ngữ pháp 8.2 – Quantifiers (Lượng từ)","count":34},{"key":"F","name":"Functional language & Kỹ năng – Opinions, Numbers, For-and-against essay","count":29},{"key":"G","name":"Reading – Bài đọc hiểu","count":33},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":34},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":20}],"9":[{"key":"A","name":"Từ vựng – Food (Thực phẩm)","count":23},{"key":"B","name":"Từ vựng – Sports (Thể thao)","count":25},{"key":"C","name":"Ngữ pháp 9.1 – too, too much / too many, (not) enough","count":35},{"key":"D","name":"Ngữ pháp 9.2 – First conditional (Câu điều kiện loại 1)","count":35},{"key":"E","name":"Ngữ pháp 9.3 – Adverbs of manner (Trạng từ chỉ cách thức)","count":35},{"key":"F","name":"Functional language & Kỹ năng – Warnings, Promises, Invitation","count":34},{"key":"G","name":"Reading – Bài đọc hiểu","count":35},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":30},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":22}],"10":[{"key":"A","name":"Từ vựng – Money nouns (Danh từ về tiền)","count":18},{"key":"B","name":"Từ vựng – Money verbs (Động từ về tiền)","count":17},{"key":"C","name":"Ngữ pháp 10.1 – Second Conditional (Câu điều kiện loại 2)","count":24},{"key":"D","name":"Ngữ pháp 10.2 – so và such","count":22},{"key":"E","name":"Ngữ pháp 10.3 – Indefinite Pronouns (Đại từ bất định)","count":22},{"key":"F","name":"Functional language – Shopping (Mua sắm)","count":16},{"key":"G","name":"Reading – Bài đọc hiểu","count":20},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":24},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":12}],"11":[{"key":"A","name":"Từ vựng – Describing clothes (Miêu tả quần áo)","count":16},{"key":"B","name":"Từ vựng – Verbs and dependent prepositions (Động từ đi với giới từ)","count":16},{"key":"C","name":"Ngữ pháp 11.1 – Passives (Câu bị động)","count":24},{"key":"D","name":"Ngữ pháp 11.2 – used to","count":18},{"key":"E","name":"Ngữ pháp 11.3 – Past Perfect (Quá khứ hoàn thành)","count":21},{"key":"F","name":"Functional language – Asking for and giving permission (Xin phép)","count":14},{"key":"G","name":"Reading – Bài đọc hiểu","count":15},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":23},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":10}],"12":[{"key":"A","name":"Từ vựng – Entertainment (Giải trí)","count":14},{"key":"B","name":"Từ vựng – Music (Âm nhạc)","count":12},{"key":"C","name":"Từ vựng 12.3 – Gradable and extreme adjectives (Tính từ thường và tính từ mạnh)","count":19},{"key":"D","name":"Ngữ pháp 12.1 – Reported speech (Câu tường thuật)","count":23},{"key":"E","name":"Ngữ pháp 12.2 – -ing form and infinitive","count":18},{"key":"F","name":"Functional language – Giving instructions (Đưa hướng dẫn)","count":12},{"key":"G","name":"Reading – Bài đọc hiểu","count":15},{"key":"H","name":"Bài điền khuyết (Cloze) – Chọn từ thích hợp cho mỗi chỗ trống","count":23},{"key":"I","name":"Bài tập tổng hợp – Câu đồng nghĩa, dịch câu, hoàn thành hội thoại","count":12},{"key":"J","name":"Ôn chung Unit 10 – 12 (Bring it together)","count":16}]};
@@ -1728,6 +1830,10 @@ function collectBackup() {
     if (t) data[THEME_KEY] = t;
     const sd = localStorage.getItem(STUDY_KEY);
     if (sd) data[STUDY_KEY] = JSON.parse(sd);
+    const fe = localStorage.getItem(FINAL_KEY);
+    if (fe) data[FINAL_KEY] = JSON.parse(fe);
+    const gl = localStorage.getItem(GOAL_KEY);
+    if (gl) data[GOAL_KEY] = gl;
   } catch (e) {}
   return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
 }
@@ -1761,7 +1867,7 @@ backupFileInput.addEventListener('change', async () => {
   try {
     const obj = JSON.parse(await file.text());
     if (!obj || obj.app !== BACKUP_APP || !obj.data || typeof obj.data !== 'object') throw new Error('invalid backup');
-    const allowed = new Set(unitStoreKeys().concat([THEME_KEY, STUDY_KEY]));
+    const allowed = new Set(unitStoreKeys().concat([THEME_KEY, STUDY_KEY, FINAL_KEY, GOAL_KEY]));
     let restored = 0;
     Object.keys(obj.data).forEach(k => {
       if (!allowed.has(k)) return;
@@ -1830,6 +1936,7 @@ document.getElementById('backup-reset').addEventListener('click', e => {
   pendingReset = null;
   if (key === 'all') {
     UNITS.forEach(u => { if (u.storeKey) { try { localStorage.removeItem(u.storeKey); } catch (e) {} } });
+    try { localStorage.removeItem(FINAL_KEY); } catch (e) {}
     setBackupStatus('Đã xoá tiến độ của tất cả unit trên trình duyệt này.', 'ok');
   } else {
     const u = UNITS.find(x => x.num === Number(key));
