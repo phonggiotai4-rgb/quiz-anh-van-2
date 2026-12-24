@@ -170,6 +170,39 @@ body.scrolled .back-to-top{opacity:1;pointer-events:auto;}
 @media print{.vi-toggle,.ans-toggle,nav.toc,.back-to-top{display:none !important;}body::before{display:none;}body{background:#fff;}section.page{break-inside:avoid-page;box-shadow:none;background:#fff;border:1px solid #ddd;}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
 
+
+/* === Batch 3: đồng bộ giao diện với Ôn Tập Anh Văn 2 === */
+:root {
+  --white: #FFFFFF;
+  --off-white: #FAF7F2;
+  --gray-100: #E6E1D8;
+  --gray-300: #D1CABC;
+  --gray-400: #8A9A97;
+  --gray-600: #445453;
+  --brand: #0F5C52;
+  --brand-deep: #0A3D37;
+  --brand-06: rgba(15, 92, 82, .06);
+  --brand-10: rgba(15, 92, 82, .10);
+  --brand-25: rgba(15, 92, 82, .25);
+  --brand-45: rgba(15, 92, 82, .45);
+  --safe-green: #1F8A5B;
+  --safe-green-bg: #E8F5EE;
+  --alert-red: #D9534F;
+  --alert-red-bg: #FBEAEA;
+  --amber: #D97757;
+  --amber-bg: #FBF0EB;
+  --text:#1C2B2A;--text-strong:#0F5C52;--text-muted:#5A6A68;--text-faint:#8A9A97;
+}
+body { font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important; background: var(--off-white) !important; color: #1C2B2A !important; line-height: 1.65; }
+h1, h2, h3, .title, .hero-title { font-family: 'Fraunces', Georgia, serif !important; letter-spacing: -0.01em; }
+.unit-header { background: rgba(250,247,242,0.92) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--gray-100) !important; }
+.unit-back { color: var(--brand) !important; font-weight: 700; }
+.card, .panel, .q-card, .passage-card, .section-card, .box, .exercise, .dialogue {
+  border-radius: 14px !important; border-color: var(--gray-100) !important;
+}
+.btn, button.primary, .submit-btn, .btn-primary { border-radius: 10px !important; }
+.btn-primary, .submit-btn, .primary, button.primary { background: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important; }
+a { color: var(--brand); }
 /* === Dark mode (đồng bộ với Ôn Tập Anh Văn 2) === */
 html[data-theme="dark"] {
   --white: #1A2221;
@@ -242,6 +275,10 @@ html[data-theme="dark"] .theme-toggle-btn { background: #1E2827; }
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <script src="../assets/pwa.js" defer></script>
 <script src="../assets/progress.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
