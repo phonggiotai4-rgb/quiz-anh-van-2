@@ -1044,6 +1044,14 @@
     .kpi-grid > *:nth-child(4) { animation-delay: .15s; }
   }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Collapsible section */
+  .section-head-toggle { align-items: flex-start; }
+  .collapse-btn { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+  .collapse-chevron { transition: transform .2s ease; }
+  .collapse-btn[aria-expanded="true"] .collapse-chevron { transform: rotate(180deg); }
+  .collapsible-body[hidden] { display: none !important; }
+  .collapsible-body { margin-top: 4px; }
 </style>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0F5C52" />
@@ -1376,31 +1384,37 @@
 
   <!-- ================= HOW TO STUDY ================= -->
   <section class="home-section" id="how" aria-labelledby="how-title">
-    <div class="section-head">
+    <div class="section-head section-head-toggle">
       <div>
         <h2 class="section-title" id="how-title">Cách học trên trang</h2>
         <p class="section-sub">Mỗi unit là một đề ôn tập trọn gói — đi theo 3 bước là nhớ bài.</p>
       </div>
+      <button class="btn btn-ghost collapse-btn" id="how-toggle" type="button" aria-expanded="false" aria-controls="how-body">
+        <span class="collapse-btn-text">Xem hướng dẫn</span>
+        <svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
-    <div class="steps-grid">
-      <div class="card step-card">
-        <span class="step-num">BƯỚC 1</span>
-        <div class="step-title">Chọn unit</div>
-        <div class="step-text">Nhấn vào thẻ Unit để mở trang ôn tập. Mỗi unit lưu tiến độ riêng, không ảnh hưởng nhau.</div>
+    <div id="how-body" class="collapsible-body" hidden>
+      <div class="steps-grid">
+        <div class="card step-card">
+          <span class="step-num">BƯỚC 1</span>
+          <div class="step-title">Chọn unit</div>
+          <div class="step-text">Nhấn vào thẻ Unit để mở trang ôn tập. Mỗi unit lưu tiến độ riêng, không ảnh hưởng nhau.</div>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">BƯỚC 2</span>
+          <div class="step-title">Học và luyện đủ 7 mục</div>
+          <div class="step-text">Tổng quan, Từ vựng (flashcard 3D), Ngữ pháp &amp; ĐT, Đọc hiểu, Điền khuyết, Trắc nghiệm và Ôn lỗi &amp; Key.</div>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">BƯỚC 3</span>
+          <div class="step-title">Quay lại và xem tiến độ</div>
+          <div class="step-text">Nhấn nút Trang chủ ở đầu trang unit để quay lại đây. Số câu đã làm, đúng, sai sẽ tự cập nhật.</div>
+        </div>
       </div>
-      <div class="card step-card">
-        <span class="step-num">BƯỚC 2</span>
-        <div class="step-title">Học và luyện đủ 7 mục</div>
-        <div class="step-text">Tổng quan, Từ vựng (flashcard 3D), Ngữ pháp &amp; ĐT, Đọc hiểu, Điền khuyết, Trắc nghiệm và Ôn lỗi &amp; Key.</div>
+      <div class="callout-info">
+        <strong>Mẹo:</strong> nút công tắc Sáng / Tối được ghi nhớ giữa các trang. Tiến độ học lưu trên chính trình duyệt bạn dùng, nên mỗi thiết bị sẽ có tiến độ riêng.
       </div>
-      <div class="card step-card">
-        <span class="step-num">BƯỚC 3</span>
-        <div class="step-title">Quay lại và xem tiến độ</div>
-        <div class="step-text">Nhấn nút Trang chủ ở đầu trang unit để quay lại đây. Số câu đã làm, đúng, sai sẽ tự cập nhật.</div>
-      </div>
-    </div>
-    <div class="callout-info">
-      <strong>Mẹo:</strong> nút công tắc Sáng / Tối được ghi nhớ giữa các trang. Tiến độ học lưu trên chính trình duyệt bạn dùng, nên mỗi thiết bị sẽ có tiến độ riêng.
     </div>
   </section>
 
@@ -2280,6 +2294,22 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   on();
   b.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) b.style.bottom = '24px';
+})();
+</script>
+
+<script>
+/* how-toggle handler */
+(function(){
+  var btn = document.getElementById('how-toggle');
+  var body = document.getElementById('how-body');
+  if(!btn || !body) return;
+  btn.addEventListener('click', function(){
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    body.hidden = open;
+    var t = btn.querySelector('.collapse-btn-text');
+    if(t) t.textContent = open ? 'Xem hướng dẫn' : 'Thu gọn';
+  });
 })();
 </script>
 </body>
