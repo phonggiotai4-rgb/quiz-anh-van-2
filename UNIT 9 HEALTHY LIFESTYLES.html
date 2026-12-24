@@ -383,6 +383,67 @@ body.vbi .vcard.zero:hover{display:none !important;}
 
 /* Fix #3: contrast for small text (WCAG AA) */
 .vn,.ipa,.vqipa,.vqhint{color:#5B6474;}
+
+/* === Dark mode (đồng bộ với Ôn Tập Anh Văn 2) === */
+html[data-theme="dark"] {
+  --white: #1A2221;
+  --off-white: #111716;
+  --gray-100: #2C3837;
+  --gray-300: #3A4A48;
+  --gray-400: #8FA3A0;
+  --gray-600: #D5E0DE;
+  --brand: #5B9FE0;
+  --brand-deep: #8BC0F5;
+  --brand-06: rgba(91, 159, 224, .08);
+  --brand-10: rgba(91, 159, 224, .14);
+  --brand-25: rgba(91, 159, 224, .28);
+  --brand-45: rgba(91, 159, 224, .45);
+  --glass-1-bg:rgba(26,34,33,.75);--glass-2-bg:rgba(26,34,33,.85);
+  --glass-3-bg:rgba(26,34,33,.95);
+  --glass-1-br:rgba(60,80,78,.70);--glass-2-br:rgba(60,80,78,.85);
+  --glass-3-br:rgba(60,80,78,1);
+  --text:#D5E0DE;--text-strong:#8BC0F5;--text-muted:#8FA3A0;--text-faint:#6E8481;
+  --safe-green:#5FC98A; --safe-green-bg:#162D22;
+  --alert-red:#F07A76; --alert-red-bg:#2D1A1A;
+  --amber:#F0C36A; --amber-bg:#2A2416;
+  color-scheme: dark;
+}
+html[data-theme="dark"] body { background: var(--off-white) !important; color: var(--gray-600) !important; }
+html[data-theme="dark"] .unit-header { background: #161D1C !important; border-bottom-color: var(--gray-100) !important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .panel, html[data-theme="dark"] .q-card,
+html[data-theme="dark"] .passage-card, html[data-theme="dark"] .section-card, html[data-theme="dark"] .box,
+html[data-theme="dark"] .exercise, html[data-theme="dark"] .dialogue, html[data-theme="dark"] .note {
+  background: var(--white) !important; color: var(--gray-600) !important; border-color: var(--gray-100) !important;
+}
+html[data-theme="dark"] .opt, html[data-theme="dark"] .option, html[data-theme="dark"] .choice,
+html[data-theme="dark"] label.opt, html[data-theme="dark"] .answer-option, html[data-theme="dark"] .pill {
+  background: #1E2827; color: var(--gray-600); border-color: var(--gray-100);
+}
+html[data-theme="dark"] input[type="text"], html[data-theme="dark"] textarea, html[data-theme="dark"] select {
+  background: #1E2827 !important; color: var(--gray-600) !important; border-color: var(--gray-300) !important;
+}
+html[data-theme="dark"] .passage, html[data-theme="dark"] .reading-box, html[data-theme="dark"] .text-box,
+html[data-theme="dark"] .word-bank, html[data-theme="dark"] .bank, html[data-theme="dark"] .example {
+  background: #182221 !important; color: var(--gray-600) !important; border-color: var(--gray-100) !important;
+}
+html[data-theme="dark"] table, html[data-theme="dark"] th, html[data-theme="dark"] td { border-color: var(--gray-100) !important; color: var(--gray-600) !important; }
+html[data-theme="dark"] th { background: #1E2827 !important; }
+html[data-theme="dark"] .explain, html[data-theme="dark"] .explanation, html[data-theme="dark"] .hint,
+html[data-theme="dark"] .vi, html[data-theme="dark"] .translation { color: var(--gray-400) !important; }
+.theme-toggle-btn {
+  margin-left: auto;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--gray-100);
+  background: var(--white);
+  color: var(--gray-600);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: 0 0 auto;
+}
+.theme-toggle-btn:hover { border-color: var(--brand); color: var(--brand); }
+html[data-theme="dark"] .theme-toggle-btn { background: #1E2827; }
+.unit-header .wrap { position: relative; }
+.unit-header .head-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
 </style>
 <!-- PWA: cài trang như app + học offline -->
 <link rel="manifest" href="../manifest.json">
@@ -400,10 +461,10 @@ body.vbi .vcard.zero:hover{display:none !important;}
 
 <header class="unit-header">
   <div class="wrap">
-    <a href="index.html" class="unit-back">
+    <div class="head-top"><a href="index.html" class="unit-back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Về Anh văn 2
-    </a>
+    </a><button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Đổi giao diện" title="Đổi giao diện"></button></div>
     <div class="eyebrow">Unit 9</div>
     <h1>Healthy lifestyles</h1>
     <p><em>too, too much/many, (not) enough</em> &middot; first conditional &middot; adverbs of manner &middot; food &amp; sports vocabulary &middot; warnings and promises</p>
@@ -3562,8 +3623,9 @@ body.vbi .vcard.zero:hover{display:none !important;}
 })();
 </script>
 
+
 <script>
-/* đồng bộ theme-color theo giao diện hệ thống / lựa chọn đã lưu */
+/* đồng bộ theme-color + dark mode theo giao diện hệ thống / lựa chọn đã lưu */
 (function(){
   var THEME_KEY='anhvan2_home_theme';
   var CHOSEN_KEY='anhvan2_theme_chosen';
@@ -3579,17 +3641,35 @@ body.vbi .vcard.zero:hover{display:none !important;}
   }
   function apply(){
     var t = readTheme();
+    document.documentElement.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement('meta'); meta.name='theme-color'; document.head.appendChild(meta); }
     meta.setAttribute('content', t === 'dark' ? '#111716' : '#FAF7F2');
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.innerHTML = t === 'dark'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"/></svg>';
+      btn.title = t === 'dark' ? 'Chuyển giao diện Sáng' : 'Chuyển giao diện Tối';
+      btn.setAttribute('aria-label', btn.title);
+    }
   }
   apply();
   if (window.matchMedia) {
     try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ apply(); }); } catch(e) {}
   }
   window.addEventListener('storage', function(e){ if(e.key===THEME_KEY || e.key===CHOSEN_KEY) apply(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('#themeToggleBtn');
+    if (!b) return;
+    var cur = readTheme();
+    var next = cur === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(CHOSEN_KEY,'1'); localStorage.setItem(THEME_KEY,next); } catch(e) {}
+    apply();
+  });
 })();
 </script>
+
 
 <script>
 if ("serviceWorker" in navigator) {
