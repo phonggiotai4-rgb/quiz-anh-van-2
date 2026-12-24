@@ -957,6 +957,21 @@
     }
   }
 
+
+  /* Extra materials section */
+  .extra-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .extra-group { padding: 16px; }
+  .extra-group-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .extra-group-head strong { display: block; font-size: 15px; color: var(--ink); line-height: 1.3; }
+  .extra-group-head span { font-size: 12px; color: var(--ink-muted); }
+  .extra-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex: 0 0 auto; }
+  .extra-links { display: grid; gap: 8px; }
+  .extra-link { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit; background: var(--bg); transition: border-color .15s, transform .15s, background .15s; }
+  .extra-link:hover { border-color: #BBD5D1; background: var(--primary-soft); transform: translateY(-1px); }
+  .extra-link-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .extra-link-sub { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+  @media (max-width: 800px) { .extra-groups { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .extra-link { flex-direction: column; align-items: flex-start; gap: 2px; } }
 </style>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0F5C52" />
@@ -1221,6 +1236,60 @@
       </div>
       <span class="exam-cta-go">Làm đề →</span>
     </a>
+
+    <div class="section-head" style="margin-top:26px;">
+      <div>
+        <div class="eyebrow">Tài liệu thêm</div>
+        <h2 class="section-title">Đề luyện &amp; tài liệu bổ sung</h2>
+        <p class="section-sub">Bộ tài liệu được gộp thêm (đang đồng bộ giao diện dần): đề giữa kỳ, extra activities, luyện tập từng unit và trang đối chiếu SGK/Workbook.</p>
+      </div>
+    </div>
+
+    <div class="extra-groups">
+      <div class="card extra-group">
+        <div class="extra-group-head"><span class="extra-dot" style="background:#C06A3A"></span><div><strong>Đề giữa kỳ</strong><span>2 đề</span></div></div>
+        <div class="extra-links">
+          <a class="extra-link" href="Luyentap-Mid-term-Units7-9.html"><span class="extra-link-title">Mid-term Units 7–9</span><span class="extra-link-sub">Luyện tập giữa kỳ</span></a>
+          <a class="extra-link" href="Luyentap-Mid-term-Units10-12.html"><span class="extra-link-title">Mid-term Units 10–12</span><span class="extra-link-sub">Luyện tập giữa kỳ</span></a>
+        </div>
+      </div>
+
+      <div class="card extra-group">
+        <div class="extra-group-head"><span class="extra-dot" style="background:#0F5C52"></span><div><strong>Extra Activities (luyện thêm)</strong><span>6 unit</span></div></div>
+        <div class="extra-links">
+          <a class="extra-link" href="Luyentap-Extra-Activities-Unit_07.html"><span class="extra-link-title">Extra Activities – Unit 7</span><span class="extra-link-sub">Homelife</span></a>
+          <a class="extra-link" href="Luyentap-Extra-Activities-Unit_08.html"><span class="extra-link-title">Extra Activities – Unit 8</span><span class="extra-link-sub">Technology</span></a>
+          <a class="extra-link" href="Luyentap-Extra-Activities-Unit_09.html"><span class="extra-link-title">Extra Activities – Unit 9</span><span class="extra-link-sub">Healthy Lifestyles</span></a>
+          <a class="extra-link" href="Luyentap-Extra-Activities-Unit_10.html"><span class="extra-link-title">Extra Activities – Unit 10</span><span class="extra-link-sub">Money and Shopping</span></a>
+          <a class="extra-link" href="Luyentap-Extra-Activities-Unit_11.html"><span class="extra-link-title">Extra Activities – Unit 11</span><span class="extra-link-sub">A Global Market</span></a>
+          <a class="extra-link" href="Luyentap-Extra-Activities-Unit_12.html"><span class="extra-link-title">Extra Activities – Unit 12</span><span class="extra-link-sub">Entertain Me!</span></a>
+        </div>
+      </div>
+
+      <div class="card extra-group">
+        <div class="extra-group-head"><span class="extra-dot" style="background:#4A7C8F"></span><div><strong>Luyện tập Unit (bộ đề luyện)</strong><span>6 unit</span></div></div>
+        <div class="extra-links">
+          <a class="extra-link" href="Luyentap-Unit%2007.html"><span class="extra-link-title">Luyện tập – Unit 7</span><span class="extra-link-sub">Homelife</span></a>
+          <a class="extra-link" href="Luyentap-Unit_8.html"><span class="extra-link-title">Luyện tập – Unit 8</span><span class="extra-link-sub">Technology</span></a>
+          <a class="extra-link" href="Luyentap-Unit_9.html"><span class="extra-link-title">Luyện tập – Unit 9</span><span class="extra-link-sub">Healthy Lifestyles</span></a>
+          <a class="extra-link" href="Luyentap-Unit_10.html"><span class="extra-link-title">Luyện tập – Unit 10</span><span class="extra-link-sub">Money and Shopping</span></a>
+          <a class="extra-link" href="Luyentap-Unit_11.html"><span class="extra-link-title">Luyện tập – Unit 11</span><span class="extra-link-sub">A Global Market</span></a>
+          <a class="extra-link" href="Luyentap-Unit_12.html"><span class="extra-link-title">Luyện tập – Unit 12</span><span class="extra-link-sub">Entertain Me!</span></a>
+        </div>
+      </div>
+
+      <div class="card extra-group">
+        <div class="extra-group-head"><span class="extra-dot" style="background:#7A6A9A"></span><div><strong>Bài giải SGK &amp; Workbook (tham khảo)</strong><span>6 unit</span></div></div>
+        <div class="extra-links">
+          <a class="extra-link" href="UNIT%207%20HOMELIFE.html"><span class="extra-link-title">Unit 7 – Homelife</span><span class="extra-link-sub">Student’s Book &amp; Workbook</span></a>
+          <a class="extra-link" href="UNIT%208%20TECHNOLOGY.html"><span class="extra-link-title">Unit 8 – Technology</span><span class="extra-link-sub">Student’s Book &amp; Workbook</span></a>
+          <a class="extra-link" href="UNIT%209%20HEALTHY%20LIFESTYLES.html"><span class="extra-link-title">Unit 9 – Healthy Lifestyles</span><span class="extra-link-sub">Student’s Book &amp; Workbook</span></a>
+          <a class="extra-link" href="UNIT%2010%20MONEY%20AND%20SHOPPING.html"><span class="extra-link-title">Unit 10 – Money and Shopping</span><span class="extra-link-sub">Student’s Book &amp; Workbook</span></a>
+          <a class="extra-link" href="UNIT%2011%20A%20GLOBAL%20MARKET.html"><span class="extra-link-title">Unit 11 – A Global Market</span><span class="extra-link-sub">Student’s Book &amp; Workbook</span></a>
+          <a class="extra-link" href="UNIT%2012%20ENTERTAIN%20ME!.html"><span class="extra-link-title">Unit 12 – Entertain Me!</span><span class="extra-link-sub">Student’s Book &amp; Workbook</span></a>
+        </div>
+      </div>
+    </div>
     <noscript>
       <div class="callout-info" style="margin-top:14px;">Trang cần bật JavaScript để hiển thị danh sách Unit và tiến độ học tập.</div>
     </noscript>

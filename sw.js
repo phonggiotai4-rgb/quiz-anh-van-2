@@ -1,6 +1,6 @@
 ﻿/* Service worker – Ôn Tập Anh Văn 2
    Chiến lược: cache-first (học offline), cập nhật ngầm bản mới khi có mạng. */
-const CACHE = 'anhvan2-v15';
+const CACHE = 'anhvan2-v16';
 const ASSETS = [
   'index.html',
   'manifest.json',
@@ -13,7 +13,27 @@ const ASSETS = [
   'Anh văn 2 - Unit 9 Healthy Lifestyles.html',
   'Anh văn 2 – Unit 10 Money and Shopping.html',
   'Anh văn 2 – Unit 11 A Global Market.html',
-  'Anh văn 2 – Unit 12 Entertain Me!.html'
+  'Anh văn 2 – Unit 12 Entertain Me!.html',
+  'Luyentap-Mid-term-Units7-9.html',
+  'Luyentap-Mid-term-Units10-12.html',
+  'Luyentap-Extra-Activities-Unit_07.html',
+  'Luyentap-Extra-Activities-Unit_08.html',
+  'Luyentap-Extra-Activities-Unit_09.html',
+  'Luyentap-Extra-Activities-Unit_10.html',
+  'Luyentap-Extra-Activities-Unit_11.html',
+  'Luyentap-Extra-Activities-Unit_12.html',
+  'Luyentap-Unit 07.html',
+  'Luyentap-Unit_8.html',
+  'Luyentap-Unit_9.html',
+  'Luyentap-Unit_10.html',
+  'Luyentap-Unit_11.html',
+  'Luyentap-Unit_12.html',
+  'UNIT 7 HOMELIFE.html',
+  'UNIT 8 TECHNOLOGY.html',
+  'UNIT 9 HEALTHY LIFESTYLES.html',
+  'UNIT 10 MONEY AND SHOPPING.html',
+  'UNIT 11 A GLOBAL MARKET.html',
+  'UNIT 12 ENTERTAIN ME!.html'
 ];
 
 self.addEventListener('install', event => {
