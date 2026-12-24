@@ -972,6 +972,24 @@
   .extra-link-sub { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
   @media (max-width: 800px) { .extra-groups { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .extra-link { flex-direction: column; align-items: flex-start; gap: 2px; } }
+
+  /* Section divider */
+  .section-divider {
+    border: 0;
+    border-top: 2px solid var(--border);
+    margin: 28px 0 4px;
+    position: relative;
+  }
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 72px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+  }
 </style>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0F5C52" />
@@ -1172,6 +1190,7 @@
     <div class="streak-bar" id="streak-bar" aria-label="Chuỗi ngày học"></div>
     <div class="kpi-grid" id="kpi-grid"></div>
 
+    <div class="section-divider" aria-hidden="true"></div>
     <div class="card secstats-card" aria-labelledby="secstats-title">
       <div class="secstats-head">
         <div>
@@ -1183,6 +1202,7 @@
       <div class="secstats-grid" id="secstats-rows"></div>
     </div>
 
+    <div class="section-divider" aria-hidden="true"></div>
     <div class="card backup-card" aria-labelledby="backup-title">
       <div class="backup-head">
         <div>
@@ -1205,6 +1225,8 @@
       <div class="backup-reset" id="backup-reset"></div>
     </div>
   </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
 
   <!-- ================= UNITS ================= -->
   <section class="home-section" id="units" aria-labelledby="units-title">
@@ -1237,6 +1259,7 @@
       <span class="exam-cta-go">Làm đề →</span>
     </a>
 
+    <div class="section-divider" aria-hidden="true"></div>
     <div class="section-head" style="margin-top:26px;">
       <div>
         <div class="eyebrow">Tài liệu thêm</div>
@@ -1295,6 +1318,8 @@
     </noscript>
   </section>
 
+  <div class="section-divider" aria-hidden="true"></div>
+
   <!-- ================= HOW TO STUDY ================= -->
   <section class="home-section" id="how" aria-labelledby="how-title">
     <div class="section-head">
@@ -1324,6 +1349,8 @@
       <strong>Mẹo:</strong> nút công tắc Sáng / Tối được ghi nhớ giữa các trang. Tiến độ học lưu trên chính trình duyệt bạn dùng, nên mỗi thiết bị sẽ có tiến độ riêng.
     </div>
   </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
 
   <!-- ================= USE AS APP ================= -->
   <section class="home-section" id="app" aria-labelledby="app-title">
