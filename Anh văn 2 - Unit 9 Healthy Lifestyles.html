@@ -248,10 +248,22 @@ th{background:var(--sof)}
 }
 
   /* Ngữ pháp Unit 9: mục lục + nút luyện tập */
-  .g-toc { position: sticky; top: 60px; z-index: 25; display: flex; gap: 6px; flex-wrap: wrap; padding: 7px 9px; margin-bottom: 14px; background: var(--hdr); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--bd); border-radius: 14px; box-shadow: var(--sh); }
-  .g-toc .chip { font-size: 12px; padding: 5px 10px; }
+  .g-toc { position: sticky; top: 60px; z-index: 25; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 8px 10px; margin-bottom: 14px; background: var(--hdr); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--bd); border-radius: 14px; box-shadow: var(--sh); scrollbar-width: none; }
+  .g-toc::-webkit-scrollbar { display: none; }
+  .g-toc-label { font-size: 11px; font-weight: 700; color: var(--mu); white-space: nowrap; padding-right: 4px; flex: 0 0 auto; text-transform: uppercase; letter-spacing: .04em; }
+  .g-toc .chip { font-size: 12px; padding: 6px 12px; white-space: nowrap; flex: 0 0 auto; }
+  .g-toc .chip.on { background: var(--pri); color: #fff; border-color: var(--pri); box-shadow: 0 2px 8px rgba(15,92,82,.25); }
   .g-practice { margin-top: 14px; display: flex; justify-content: flex-end; }
-  #g91, #g92, #g93, #g94, #gskills { scroll-margin-top: 120px; }
+  .g-practice .btn { min-width: 180px; }
+  #g91, #g92, #g93, #g94, #gskills { scroll-margin-top: 130px; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; border-radius: 10px; }
+  .tbl-scroll table { margin: 0; min-width: 480px; }
+  @media (max-width: 600px) {
+    .g-toc { top: 56px; padding: 7px 8px; gap: 5px; }
+    .g-toc-label { display: none; }
+    .g-practice { justify-content: stretch; }
+    .g-practice .btn { width: 100%; justify-content: center; }
+  }
 </style>
 <link rel="icon" href="icon-192.png" type="image/png" />
 <link rel="manifest" href="manifest.json" />
@@ -978,25 +990,53 @@ render();enter();
 /* nâng cấp trang Ngữ pháp: mục lục + nút luyện tập */
 (function(){
   const toc = '<div id="g-toc" class="g-toc" aria-label="Mục lục ngữ pháp">' +
-    '<button class="chip" type="button" data-goto="g91">9.1 too / enough</button>' +
+    '<span class="g-toc-label">Mục lục</span>' +
+    '<button class="chip on" type="button" data-goto="g91">9.1 too / enough</button>' +
     '<button class="chip" type="button" data-goto="g92">9.2 Điều kiện loại 1</button>' +
     '<button class="chip" type="button" data-goto="g93">9.3 Trạng từ</button>' +
     '<button class="chip" type="button" data-goto="g94">9.4 Cảnh báo &amp; hứa</button>' +
     '<button class="chip" type="button" data-goto="gskills">Kỹ năng</button>' +
   '</div>';
+  const ids = ['g91','g92','g93','g94','gskills'];
   const render0 = render;
   render = function(){
     render0();
     if (S.tab === 'grammar') {
       const v = document.getElementById('view');
-      if (v && !document.getElementById('g-toc')) v.insertAdjacentHTML('afterbegin', toc);
+      if (v && !document.getElementById('g-toc')) {
+        v.insertAdjacentHTML('afterbegin', toc);
+        v.querySelectorAll('.card table').forEach(t => {
+          if (t.parentElement && t.parentElement.classList.contains('tbl-scroll')) return;
+          const w = document.createElement('div'); w.className = 'tbl-scroll';
+          t.parentNode.insertBefore(w, t); w.appendChild(t);
+        });
+      }
     }
   };
+  function setActive(id) {
+    document.querySelectorAll('#g-toc [data-goto]').forEach(b => b.classList.toggle('on', b.dataset.goto === id));
+    const active = document.querySelector('#g-toc [data-goto].on');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  let ticking = false;
+  window.addEventListener('scroll', function() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function() {
+      ticking = false;
+      if (typeof S === 'undefined' || S.tab !== 'grammar' || !document.getElementById('g-toc')) return;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 150) current = id;
+      }
+      setActive(current);
+    });
+  }, { passive: true });
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-goto]');
     if (a) {
       const el = document.getElementById(a.dataset.goto);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setActive(a.dataset.goto); }
       return;
     }
     const b = e.target.closest('[data-act="practice-sec"]');

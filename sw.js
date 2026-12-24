@@ -1,18 +1,19 @@
-﻿/* Service worker â€“ Ã”n Táº­p Anh VÄƒn 2
-   Chiáº¿n lÆ°á»£c: cache-first (há»c offline), cáº­p nháº­t ngáº§m báº£n má»›i khi cÃ³ máº¡ng. */
-const CACHE = 'anhvan2-v13';
+/* Service worker – Ôn Tập Anh Văn 2
+   Chiến lược: cache-first (học offline), cập nhật ngầm bản mới khi có mạng. */
+const CACHE = 'anhvan2-v14';
 const ASSETS = [
   'index.html',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
   'Anh Văn 2 - Thi Tổng Hợp.html',
-  'Anh VÄƒn 2 - Unit 7 Homelife.html',
-  'Anh vÄƒn 2 - Unit 8 Technology.html',
-  'Anh vÄƒn 2 - Unit 9 Healthy Lifestyles.html',
-  'Anh vÄƒn 2 â€“ Unit 10 Money and Shopping.html',
-  'Anh vÄƒn 2 â€“ Unit 11 A Global Market.html',
-  'Anh vÄƒn 2 â€“ Unit 12 Entertain Me!.html'
+  'Anh Văn 2 - Review Vocab 2.html',
+  'Anh Văn 2 - Unit 7 Homelife.html',
+  'Anh văn 2 - Unit 8 Technology.html',
+  'Anh văn 2 - Unit 9 Healthy Lifestyles.html',
+  'Anh văn 2 – Unit 10 Money and Shopping.html',
+  'Anh văn 2 – Unit 11 A Global Market.html',
+  'Anh văn 2 – Unit 12 Entertain Me!.html'
 ];
 
 self.addEventListener('install', event => {
