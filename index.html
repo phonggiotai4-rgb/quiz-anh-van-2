@@ -1422,61 +1422,69 @@
 
   <!-- ================= USE AS APP ================= -->
   <section class="home-section" id="app" aria-labelledby="app-title">
-    <div class="section-head">
+    <div class="section-head section-head-toggle">
       <div>
         <h2 class="section-title" id="app-title">Cài như app trên điện thoại &amp; máy tính</h2>
         <p class="section-sub">Mở trang một lần khi có mạng, sau đó cài để học offline như một ứng dụng thật.</p>
       </div>
-      <button class="btn btn-primary" id="install-btn" type="button" hidden>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-        Cài đặt ứng dụng
-      </button>
-    </div>
-    <div class="steps-grid">
-      <div class="card step-card app-card">
-        <div class="app-card-head">
-          <div class="app-ico" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
-          </div>
-          <div><strong>Android</strong><small>Chrome</small></div>
-        </div>
-        <ol>
-          <li>Mở link trang bằng <span class="kbd">Chrome</span>.</li>
-          <li>Nhấn nút <span class="kbd">⋮</span> ở góc phải trên.</li>
-          <li>Chọn <span class="kbd">Thêm vào Màn hình chính</span> hoặc <span class="kbd">Cài đặt ứng dụng</span>.</li>
-          <li>Nhấn <span class="kbd">Cài đặt</span> / <span class="kbd">Thêm</span> để xác nhận.</li>
-        </ol>
-      </div>
-      <div class="card step-card app-card">
-        <div class="app-card-head">
-          <div class="app-ico" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
-          </div>
-          <div><strong>iPhone / iPad</strong><small>Safari</small></div>
-        </div>
-        <ol>
-          <li>Mở link bằng <span class="kbd">Safari</span>.</li>
-          <li>Nhấn nút <span class="kbd">Chia sẻ</span> (khung vuông có mũi tên).</li>
-          <li>Chọn <span class="kbd">Thêm vào Màn hình chính</span>.</li>
-          <li>Nhấn <span class="kbd">Thêm</span> ở góc phải.</li>
-        </ol>
-      </div>
-      <div class="card step-card app-card">
-        <div class="app-card-head">
-          <div class="app-ico" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
-          </div>
-          <div><strong>Máy tính</strong><small>Chrome / Edge</small></div>
-        </div>
-        <ol>
-          <li>Mở link trên <span class="kbd">Chrome</span> hoặc <span class="kbd">Edge</span>.</li>
-          <li>Nhấn biểu tượng cài đặt trên thanh địa chỉ, hoặc menu <span class="kbd">⋮</span> → <span class="kbd">Cài đặt</span>.</li>
-          <li>Nhấn <span class="kbd">Cài đặt</span> để mở như app riêng.</li>
-        </ol>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-primary" id="install-btn" type="button" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          Cài đặt ứng dụng
+        </button>
+        <button class="btn btn-ghost collapse-btn" id="app-toggle" type="button" aria-expanded="false" aria-controls="app-body">
+          <span class="collapse-btn-text">Xem hướng dẫn</span>
+          <svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
       </div>
     </div>
-    <div class="callout-info">
-      <strong>Lưu ý:</strong> cần mở trang online ít nhất một lần trước khi cài. Sau đó app chạy được cả khi mất mạng, và tiến độ học vẫn lưu riêng trên từng thiết bị.
+    <div id="app-body" class="collapsible-body" hidden>
+      <div class="steps-grid">
+        <div class="card step-card app-card">
+          <div class="app-card-head">
+            <div class="app-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+            </div>
+            <div><strong>Android</strong><small>Chrome</small></div>
+          </div>
+          <ol>
+            <li>Mở link trang bằng <span class="kbd">Chrome</span>.</li>
+            <li>Nhấn nút <span class="kbd">⋮</span> ở góc phải trên.</li>
+            <li>Chọn <span class="kbd">Thêm vào Màn hình chính</span> hoặc <span class="kbd">Cài đặt ứng dụng</span>.</li>
+            <li>Nhấn <span class="kbd">Cài đặt</span> / <span class="kbd">Thêm</span> để xác nhận.</li>
+          </ol>
+        </div>
+        <div class="card step-card app-card">
+          <div class="app-card-head">
+            <div class="app-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+            </div>
+            <div><strong>iPhone / iPad</strong><small>Safari</small></div>
+          </div>
+          <ol>
+            <li>Mở link bằng <span class="kbd">Safari</span>.</li>
+            <li>Nhấn nút <span class="kbd">Chia sẻ</span> (khung vuông có mũi tên).</li>
+            <li>Chọn <span class="kbd">Thêm vào Màn hình chính</span>.</li>
+            <li>Nhấn <span class="kbd">Thêm</span> ở góc phải.</li>
+          </ol>
+        </div>
+        <div class="card step-card app-card">
+          <div class="app-card-head">
+            <div class="app-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+            </div>
+            <div><strong>Máy tính</strong><small>Chrome / Edge</small></div>
+          </div>
+          <ol>
+            <li>Mở link trên <span class="kbd">Chrome</span> hoặc <span class="kbd">Edge</span>.</li>
+            <li>Nhấn biểu tượng cài đặt trên thanh địa chỉ, hoặc menu <span class="kbd">⋮</span> → <span class="kbd">Cài đặt</span>.</li>
+            <li>Nhấn <span class="kbd">Cài đặt</span> để mở như app riêng.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="callout-info">
+        <strong>Lưu ý:</strong> cần mở trang online ít nhất một lần trước khi cài. Sau đó app chạy được cả khi mất mạng, và tiến độ học vẫn lưu riêng trên từng thiết bị.
+      </div>
     </div>
   </section>
   <footer class="home-footer">Ôn Tập <span>Anh Văn 2</span> · Học mỗi ngày một chút</footer>
@@ -2302,6 +2310,22 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 (function(){
   var btn = document.getElementById('how-toggle');
   var body = document.getElementById('how-body');
+  if(!btn || !body) return;
+  btn.addEventListener('click', function(){
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    body.hidden = open;
+    var t = btn.querySelector('.collapse-btn-text');
+    if(t) t.textContent = open ? 'Xem hướng dẫn' : 'Thu gọn';
+  });
+})();
+</script>
+
+<script>
+/* app-toggle handler */
+(function(){
+  var btn = document.getElementById('app-toggle');
+  var body = document.getElementById('app-body');
   if(!btn || !body) return;
   btn.addEventListener('click', function(){
     var open = btn.getAttribute('aria-expanded') === 'true';
