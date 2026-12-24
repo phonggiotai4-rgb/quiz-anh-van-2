@@ -263,6 +263,50 @@ html[data-theme="dark"] .vi, html[data-theme="dark"] .translation { color: var(-
 html[data-theme="dark"] .theme-toggle-btn { background: #1E2827; }
 .unit-header .wrap { position: relative; }
 .unit-header .head-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+
+/* === Batch 4: dark-mode polish for hardcoded surfaces === */
+html[data-theme="dark"] .page, html[data-theme="dark"] .page-head, html[data-theme="dark"] .page-num,
+html[data-theme="dark"] .article, html[data-theme="dark"] .word-list, html[data-theme="dark"] .vcard,
+html[data-theme="dark"] .panel, html[data-theme="dark"] .box, html[data-theme="dark"] .exercise,
+html[data-theme="dark"] .ex, html[data-theme="dark"] .sol, html[data-theme="dark"] .solution,
+html[data-theme="dark"] .dialogue, html[data-theme="dark"] .script, html[data-theme="dark"] .script-body,
+html[data-theme="dark"] .track, html[data-theme="dark"] .vgrp, html[data-theme="dark"] .vchip,
+html[data-theme="dark"] .note, html[data-theme="dark"] .goal, html[data-theme="dark"] .example,
+html[data-theme="dark"] .rule, html[data-theme="dark"] .grammar-box, html[data-theme="dark"] .callout,
+html[data-theme="dark"] .tip, html[data-theme="dark"] .warn, html[data-theme="dark"] .intro,
+html[data-theme="dark"] .summary, html[data-theme="dark"] .review, html[data-theme="dark"] .container-card,
+html[data-theme="dark"] .question-card, html[data-theme="dark"] .answer-card, html[data-theme="dark"] .result-card,
+html[data-theme="dark"] .item, html[data-theme="dark"] .row-item, html[data-theme="dark"] .list-item {
+  background-color: var(--white) !important;
+  color: var(--gray-600) !important;
+  border-color: var(--gray-100) !important;
+}
+html[data-theme="dark"] .page-head, html[data-theme="dark"] .page-num, html[data-theme="dark"] .hd,
+html[data-theme="dark"] .sub, html[data-theme="dark"] .tag, html[data-theme="dark"] .lbl, html[data-theme="dark"] .badge {
+  color: var(--gray-400) !important;
+}
+html[data-theme="dark"] .sol, html[data-theme="dark"] .solution, html[data-theme="dark"] .answer,
+html[data-theme="dark"] .correct-answer {
+  background-color: #162D22 !important;
+  border-color: rgba(95,201,138,.25) !important;
+}
+html[data-theme="dark"] .warn, html[data-theme="dark"] .warning {
+  background-color: #2A2416 !important;
+  border-color: rgba(240,195,106,.25) !important;
+}
+html[data-theme="dark"] .error, html[data-theme="dark"] .wrong {
+  background-color: #2D1A1A !important;
+  border-color: rgba(240,122,118,.25) !important;
+}
+html[data-theme="dark"] hr { border-color: var(--gray-100) !important; }
+html[data-theme="dark"] .bar, html[data-theme="dark"] .unit-header {
+  background: #161D1C !important;
+}
+html[data-theme="dark"] .unit-back, html[data-theme="dark"] .bar-back { color: var(--brand) !important; }
+html[data-theme="dark"] .deco span { background: var(--brand) !important; opacity: .35; }
+html[data-theme="dark"] code, html[data-theme="dark"] pre {
+  background: #182221 !important; color: #D5E0DE !important; border-color: var(--gray-100) !important;
+}
 </style>
 <!-- PWA: cài trang như app + học offline -->
 <link rel="manifest" href="../manifest.json">
