@@ -79,8 +79,11 @@
     font-family: var(--font);
     color: var(--ink);
     background-color: var(--bg);
-    background-image: radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px);
-    background-size: 20px 20px;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(15,92,82,0.06), transparent 26%),
+      radial-gradient(circle at 88% 10%, rgba(217,119,87,0.06), transparent 22%),
+      radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px);
+    background-size: auto, auto, 20px 20px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
@@ -246,11 +249,11 @@
     margin-bottom: 14px;
   }
   .section-title {
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    line-height: 1.3;
-    margin: 0 0 3px;
+    line-height: 1.25;
+    margin: 0 0 4px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -284,18 +287,34 @@
   .hero {
     position: relative;
     overflow: hidden;
-    border-radius: var(--r-xl);
-    background: linear-gradient(125deg, #0D4F47 0%, #0F5C52 46%, #1B7E70 100%);
+    border-radius: 24px;
+    background: linear-gradient(125deg, #0B433C 0%, #0F5C52 42%, #1A7A6C 100%);
     color: #fff;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 18px 50px rgba(15, 92, 82, 0.28);
     display: grid;
     grid-template-columns: 1.05fr 1fr;
     gap: 12px;
     align-items: stretch;
     margin-bottom: 26px;
   }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 420px; height: 420px;
+    right: -80px; top: -120px;
+    background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    left: 8%; bottom: -120px;
+    background: radial-gradient(circle, rgba(217,119,87,0.28) 0%, rgba(217,119,87,0) 72%);
+    pointer-events: none;
+  }
   .hero-content {
-    padding: 28px 28px 28px 30px;
+    padding: 34px 30px 34px 34px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -304,38 +323,44 @@
   .hero-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     align-self: flex-start;
-    padding: 4px 11px;
+    padding: 6px 14px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(6px);
   }
+  .hero-kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #8FE0C8; box-shadow: 0 0 0 4px rgba(143,224,200,0.15); }
   .hero h1 {
-    margin: 0 0 10px;
-    font-size: clamp(24px, 3vw, 33px);
-    line-height: 1.16;
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    margin: 0 0 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   .hero h1 span {
     display: block;
-    margin-top: 5px;
-    font-weight: 600;
-    font-size: 0.68em;
-    opacity: 0.92;
-    letter-spacing: -0.01em;
+    margin-top: 6px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.52em;
+    opacity: 0.9;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
   }
   .hero p {
-    margin: 0 0 18px;
-    font-size: 14px;
+    margin: 0 0 22px;
+    font-size: 14.5px;
     color: rgba(255, 255, 255, 0.88);
-    max-width: 50ch;
+    max-width: 52ch;
+    line-height: 1.75;
   }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 9px; }
   .hero-btn-main {
@@ -418,8 +443,8 @@
     font-weight: 800;
     color: var(--ink);
   }
-  .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
-  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .kpi-val { font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
 
   /* ================= BACKUP / RESTORE ================= */
   .backup-card { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
@@ -991,6 +1016,34 @@
     border-radius: 3px;
   }
   html[data-theme="dark"] .section-divider { border-top-color: #3A4A48; }
+
+  /* Homepage beautify */
+  .card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  a.card:hover, .unit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: #CFE2DC; }
+  .ring-card, .kpi-card {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .ring-card { min-height: 96px; }
+  .hero-content { position: relative; }
+  .section-head { margin-bottom: 16px; }
+  .section-sub { max-width: 62ch; }
+  .exam-cta { border-radius: 20px; }
+  .extra-group { transition: transform .18s ease, box-shadow .18s ease; }
+  .extra-group:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .home-footer { margin: 10px 0 8px; padding: 18px 0 6px; color: var(--muted); font-size: 12.5px; text-align: center; }
+  .home-footer span { color: var(--primary); font-weight: 700; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { animation: fadeUp .55s ease both; }
+    .kpi-grid > * { animation: fadeUp .55s ease both; }
+    .kpi-grid > *:nth-child(2) { animation-delay: .05s; }
+    .kpi-grid > *:nth-child(3) { animation-delay: .1s; }
+    .kpi-grid > *:nth-child(4) { animation-delay: .15s; }
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0F5C52" />
@@ -1412,6 +1465,7 @@
       <strong>Lưu ý:</strong> cần mở trang online ít nhất một lần trước khi cài. Sau đó app chạy được cả khi mất mạng, và tiến độ học vẫn lưu riêng trên từng thiết bị.
     </div>
   </section>
+  <footer class="home-footer">Ôn Tập <span>Anh Văn 2</span> · Học mỗi ngày một chút</footer>
 </main>
 
 <footer class="site-footer">
