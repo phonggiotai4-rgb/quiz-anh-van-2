@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Bài Kiểm Tra Tiếng Anh – Extra Activities - Unit 09</title>
+<title>Bài Kiểm Tra Tiếng Anh – Unit 08</title>
 <link rel="stylesheet" href="../assets/fonts/988a43a7e4.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -604,7 +604,7 @@
 .test-section.active.anim-in > .match-wrap .match-row:nth-child(4) { animation-delay: 190ms; }
 .test-section.active.anim-in > .g-list .g-row:nth-child(n+5),
 .test-section.active.anim-in > .match-wrap .match-row:nth-child(n+5) { animation-delay: 240ms; }
-/* Hai cột lệch pha */
+/* Phần 8: hai cột lệch pha */
 .test-section.active.anim-in .read-wrap > *:nth-child(2) { animation-delay: 90ms; }
 
 /* --- 2. Danh sách đáp án: mở ra + từng lựa chọn lệch pha --- */
@@ -797,7 +797,7 @@ main { scroll-behavior: smooth; }
     .test-section { display: none; }
     .test-section.active { display: block; }
 
-    /* ---------- Câu hỏi dạng card (dạng thẻ) ---------- */
+    /* ---------- Câu hỏi dạng card (Part 1 & Part 8) ---------- */
     .q-card {
         border-radius: var(--r-lg);
         margin-bottom: 14px;
@@ -840,7 +840,7 @@ main { scroll-behavior: smooth; }
         text-decoration: none;
     }
 
-    /* ---------- Nút chọn đáp án ---------- */
+    /* ---------- Phần 1: bấm chọn đáp án bằng nút ---------- */
     .opt-toggle {
         flex: 0 0 auto;
         display: flex;
@@ -942,7 +942,7 @@ main { scroll-behavior: smooth; }
     .transcript p { margin: 4px 0; }
     .speaker { font-weight: 700; color: var(--brand-deep); }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 2: household chores (kéo - thả) ---------- */
     .match-wrap { max-width: 660px; }
     .match-bank {
         display: flex;
@@ -964,7 +964,7 @@ main { scroll-behavior: smooth; }
         align-items: stretch;
         border-radius: var(--r-md);
         margin-bottom: 14px;
-        min-height: 64px;
+        height: 64px;
         overflow: hidden;
     }
     .match-row.ok { border-color: var(--brand); background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
@@ -1035,7 +1035,7 @@ main { scroll-behavior: smooth; }
     .ph-card.ok::after { content: "\2713"; color: var(--brand); }
     .ph-card.no::after { content: "\2715"; color: var(--muted); }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 3: city features ---------- */
     .city-card {
         display: flex;
         gap: 34px;
@@ -1098,7 +1098,7 @@ main { scroll-behavior: smooth; }
     .mark.no { color: var(--text); }
     .mark.no::before { content: "\2715"; background: rgba(255,255,255,.7); color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 4: present perfect / simple past ---------- */
     .g-list { max-width: 720px; margin: 0 auto; }
     .g-row {
         display: flex;
@@ -1121,7 +1121,7 @@ main { scroll-behavior: smooth; }
         background: rgba(255,255,255,.55);
     }
 
-    /* ---------- Hộp từ ---------- */
+    /* ---------- Word box (Part 5 & 6) ---------- */
     .split-wrap {
         display: flex;
         gap: 36px;
@@ -1167,7 +1167,7 @@ main { scroll-behavior: smooth; }
     }
     .wb-close:hover { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); color: #fff; }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 5: for / since ---------- */
     .fs-col { flex: 1; display: flex; flex-direction: column; gap: 30px; padding-top: 10px; }
     .fs-row { display: flex; align-items: center; gap: 14px; }
     .fs-label { font-weight: 700; width: 46px; color: var(--brand-deep); }
@@ -1195,7 +1195,7 @@ main { scroll-behavior: smooth; }
     .slot.ok::after { content: "\2713"; color: var(--brand); }
     .slot.no::after { content: "\2715"; color: var(--muted); }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 6: linkers ---------- */
     .link-rows { flex: 1; display: flex; flex-direction: column; gap: 24px; }
     .link-line { font-size: 15px; line-height: 2.4; color: var(--text); }
     .link-select {
@@ -1216,7 +1216,7 @@ main { scroll-behavior: smooth; }
     .link-select.ok { border-color: var(--brand); background-color: var(--brand-10); box-shadow: inset 0 0 0 1px var(--brand); }
     .link-select.no { border-color: var(--brand); background-color: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1.5px var(--brand-45); color: var(--text); }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 7: telephone ---------- */
     .tel-list { max-width: 660px; margin: 0 auto; }
     .tel-row {
         display: flex;
@@ -1243,7 +1243,7 @@ main { scroll-behavior: smooth; }
     .tel-row .line { font-size: 15px; color: var(--text); }
     .tel-given { margin-bottom: 26px; font-size: 15px; color: var(--text); }
 
-    /* ---------- Khối giao diện dùng chung ---------- */
+    /* ---------- Part 8: reading ---------- */
     .read-wrap { display: flex; gap: 34px; align-items: flex-start; }
     .read-passage {
         flex: 0 0 44%;
@@ -1537,41 +1537,17 @@ flex-shrink: 0;
     .summary-panel .summary-actions { margin-top: 8px; }
 
 
-    /* ---------- Extra Activities - Unit 09: bổ sung ---------- */
+    /* ---------- Unit 08: bổ sung ---------- */
     .g-post { font-size: 15px; color: var(--text); }
     .mc-list { max-width: 760px; margin: 0 auto; }
     .hdr-right { display: flex; align-items: center; gap: 8px; }
     #testApp .bar-more { display: inline-flex; width: 34px; height: 34px; margin: 0; }
     .more-menu { top: 52px; }
     .link-rows .link-line .link-select { margin: 0 6px; }
+    #part4 .link-select, #part7 .link-select { min-width: 230px; }
+    #part6 .link-select { min-width: 90px; }
     .summary-panel:not(.open) .sum-handle { visibility: hidden; }
-
-
-    /* ---------- Bổ sung ---------- */
-    .g-list .g-row { display: block; max-width: 900px; margin: 0 auto 18px; }
-    .g-inline { font-size: 15.5px; line-height: 2.6; color: var(--text); }
-    .g-inline input {
-        width: 210px; max-width: 100%;
-        margin: 0 4px;
-        border: 1px solid var(--brand-25);
-        border-radius: var(--r-md);
-        padding: 5px 10px;
-        font-family: inherit; font-size: 15px; font-weight: 700;
-        color: var(--brand-deep);
-        background: rgba(255,255,255,.55);
-        vertical-align: middle;
-    }
-    .g-inline .mark { vertical-align: middle; margin-left: 4px; }
-    .g-inline .mark.no { display: block; margin: -6px 0 0 0; line-height: 1.6; font-size: 13px; }
-    .sum-circles { display: grid; grid-template-columns: repeat(5, 42px); gap: 12px 12px; }
-    .ph-card { max-width: 100%; white-space: normal; line-height: 1.35; }
-    .match-drop { padding-top: 8px; padding-bottom: 8px; }
-    .match-row.no .match-drop { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
-    .match-word { padding-top: 8px; padding-bottom: 8px; }
-    .g-quote { font-size: 15.5px; color: var(--text); margin-bottom: 2px; }
-    .g-quote b { color: var(--text-strong, var(--text)); }
-    .g-row.has-quote { margin-bottom: 26px; }
-    .g-inline i { font-style: italic; }
+    #part6 .link-rows { max-width: 720px; margin: 0 auto; }
 
     /* ---------- Modal ---------- */
 .overlay {
@@ -1713,98 +1689,6 @@ flex-shrink: 0;
         .q-card, .check-row, .match-row, .opt-btn, .read-passage { background: rgba(255,255,255,.90) !important; }
     }
 
-    /* ---------- Extra Activities - Unit 09: sắp xếp từ, ô gõ chữ, ô chọn ---------- */
-    .ro-list { max-width: 900px; margin: 0 auto; }
-    .ro-item {
-        border-radius: var(--r-lg);
-        padding: 14px 16px;
-        margin-bottom: 14px;
-        background: var(--glass-1-bg);
-        border: 1px solid var(--glass-1-br);
-        box-shadow:
-          inset 0 1px 0 rgba(255,255,255,.95),
-          0 1px 2px rgba(3,78,162,.04),
-          0 8px 24px rgba(3,78,162,.08);
-    }
-    .ro-line {
-        min-height: 54px;
-        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-        padding: 8px 10px;
-        border: 1.5px dashed var(--brand-25);
-        border-radius: var(--r-md);
-        background: rgba(255,255,255,.55);
-    }
-    .ro-line:empty::before {
-        content: attr(data-ph);
-        color: var(--text-faint);
-        font-size: 14px; font-weight: 600;
-    }
-    .ro-line.over, .ro-bank.over { border-color: var(--brand); background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
-    .ro-line.ok { border: 1.5px solid var(--brand); background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
-    .ro-line.no { border: 1.5px solid var(--brand-45); background: rgba(255,255,255,.5); }
-    .ro-bank {
-        display: flex; flex-wrap: wrap; gap: 8px;
-        margin-top: 12px; min-height: 42px;
-        padding: 2px;
-        border-radius: var(--r-md);
-        border: 1.5px solid transparent;
-    }
-    .rt {
-        display: inline-block;
-        padding: 7px 14px;
-        border: 1px solid var(--brand-25);
-        border-radius: var(--r-md);
-        background: rgba(255,255,255,.75);
-        color: var(--brand-deep);
-        font-size: 15px; font-weight: 700; line-height: 1.35;
-        cursor: pointer;
-        user-select: none; -webkit-user-select: none;
-        box-shadow: var(--sh-xs);
-        transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
-    }
-    .rt:hover { border-color: var(--brand); }
-    .rt.dragging { opacity: .4; }
-    .ro-line .rt { background: #fff; }
-    .ro-line.ok .rt { border-color: var(--brand); }
-    main.locked .rt { cursor: default; }
-    .ro-item .mark { margin-left: 0; }
-    .ro-item .mark.no { display: block; margin: 10px 0 0; line-height: 1.6; }
-    .ro-item .mark.ok { display: block; margin: 8px 0 0; }
-    .ro-item .mark:not(.ok):not(.no) { display: none; }
-    main.marked .ro-line.ok, main.marked .ro-line.no { animation: popIn 320ms var(--ease-out) both; }
-    main.marked .ro-line.no { animation: shakeX 400ms var(--ease-out) both; }
-
-    .g-hint { font-weight: 700; color: var(--text); }
-    #part3 .g-list { flex: 1; min-width: 0; max-width: none; margin: 0; }
-    #part3 .g-list .g-row { margin: 0 0 14px; max-width: none; }
-    #part3 .g-inline input { width: 160px; }
-    .wordbox .wb-item { cursor: default; }
-    .wordbox .wb-item:hover { background: transparent; }
-    #part4 .link-select { min-width: 130px; }
-    #part4 .link-rows { max-width: 900px; margin: 0 auto; }
-    .g-inline input:disabled, .link-select:disabled { opacity: 1; color: var(--brand-deep); -webkit-text-fill-color: var(--brand-deep); }
-    .g-inline input.ok { border-color: var(--brand); background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
-    .g-inline input.no { border-color: var(--brand); background: rgba(255,255,255,.5); }
-
-    @media (max-width: 520px) {
-        main { padding: 16px 58px 28px 12px; }
-        .wordbox { padding-right: 40px; }
-        #progText { white-space: nowrap; font-size: 12.5px; }
-        .prog-bg { width: 70px; }
-        footer { gap: 8px; }
-        .nav { gap: 8px; }
-        .ro-item { padding: 12px; }
-        .rt { padding: 7px 12px; font-size: 14.5px; }
-        .g-inline input { width: 150px; }
-        .match-row { flex-direction: column; }
-        .match-div { flex: 0 0 3px; width: 100%; }
-        .match-div::before { display: none; }
-        .match-word { padding: 12px 16px 10px; }
-        .match-drop { padding: 10px 14px 12px; flex-wrap: wrap; }
-        .link-select { max-width: 100%; }
-        .bar .deco { display: none; }
-    }
-
     /* ---------- Áp dụng từ Unit 07: tab SUMMARY BOARD + nút footer (ghi đè bản cũ) ---------- */
     #testApp header { position: relative; }
     .sidebar-tab {
@@ -1820,8 +1704,8 @@ flex-shrink: 0;
     .sidebar-tab .tab-badge { background: #fff; color: var(--brand-deep); }
     .nav-btn { background: transparent; border: 1.5px solid rgba(255, 255, 255, .85); }
     #testApp footer .nav #sec-name { font-weight: 700; color: #fff; }
-
-    /* ---------- Nút Instructions thu gọn thanh hướng dẫn (áp từ Unit 07) ---------- */
+    /* ---------- Part 1 Listening: bố cục giống ảnh mẫu, màu giữ palette cũ ---------- */
+    /* Thanh Instructions thu gọn + trạng thái audio (Paused/Playing) trên header */
     .instr-toggle {
         display: inline-flex; align-items: center; gap: 7px;
         background: transparent; border: 0; border-radius: var(--r-md);
@@ -1838,10 +1722,177 @@ flex-shrink: 0;
     }
     .instr-toggle.collapsed .instr-caret { transform: rotate(45deg); margin-bottom: 3px; }
     .instruction-bar.collapsed { display: none; }
+    .audio-status {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    /* Cột câu hỏi ở giữa, card phẳng viền mảnh như ảnh mẫu (chỉ Part 1) */
+    @media (max-width: 1200px) { #part1 { padding-right: 64px; } } /* màn hẹp: chừa chỗ cho tab SUMMARY BOARD, khỏi che chevron */
+    #part1 .transcript { max-width: 920px; margin: 0 auto 18px; border-radius: 8px; }
+    #part1 .q-card {
+        max-width: 920px; margin: 0 auto 18px;
+        background: rgba(255, 255, 255, .92);
+        border: 1px solid var(--brand-25);
+        border-radius: 8px;
+        box-shadow: var(--sh-xs);
+    }
+    #part1 .q-line { align-items: flex-start; gap: 12px; padding: 16px 18px 8px 20px; }
+    #part1 .q-line .sentence { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.5; }
+    #part1 .q-line .blank { min-width: 110px; border-bottom: 1.5px solid var(--gray-400); }
+    #part1 .opt-toggle { padding: 4px 2px 8px 8px; margin-left: auto; }
+    #part1 .opt-chev { width: 12px; height: 12px; border-right-width: 2.5px; border-bottom-width: 2.5px; border-color: var(--gray-600); }
+    #part1 .opt-box { margin: 0 20px 16px; border-radius: 8px; }
+    /* Chỉ hiện dòng đáp án khi đã chọn / đã chấm — "Correct Answer: …" như ảnh mẫu */
+    #part1 .q-answer { display: none; padding: 0 20px 16px; font-size: 15px; }
+    #part1 .q-answer.has-answer, #part1 .q-answer.ok, #part1 .q-answer.no { display: block; }
+    #part1 .q-answer::before { display: none; }
+    /* Tab SUMMARY BOARD: nền brand đặc như ảnh mẫu (giữ màu cũ), badge trắng trên nền brand */
+    .sidebar-tab .tab-badge { background: #fff; color: var(--brand-deep); }
+    /* Footer: tên phần đậm + nút mũi tên vòng trong suốt như ảnh mẫu */
+    #testApp footer .nav #sec-name { font-weight: 700; color: #fff; }
+    @media (max-width: 760px) {
+        #part1 .q-line { flex-direction: row; align-items: flex-start; }
+        #part1 .q-line .sentence { font-size: 15px; }
+        #part1 .q-line .blank { min-width: 72px; }
+        .audio-status { display: none; }
+    }
 
-    /* Phần 1: căn cột giữa 920px như ảnh mẫu (chỉ căn cột, không đổi chấm điểm) */
-    #part1 .link-rows, #part1 .g-list, #part1 .mc-list, #part1 .ro-list { max-width: 920px; margin-left: auto; margin-right: auto; }
-    #part1 .q-card { max-width: 920px; margin-left: auto; margin-right: auto; }
+
+    /* Phần 1 dạng điền từ (gõ vào): card câu như ảnh mẫu, đáp án hiện dưới câu */
+    #part1 .g-list { max-width: 920px; margin: 0 auto; }
+    #part1 .g-row {
+        display: block;
+        background: rgba(255, 255, 255, .92);
+        border: 1px solid var(--brand-25);
+        border-radius: 8px;
+        padding: 16px 20px; margin-bottom: 18px;
+        box-shadow: var(--sh-xs);
+    }
+    #part1 .g-prompt { width: auto; text-align: left; font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 8px; }
+    #part1 .g-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #part1 .g-box input { width: min(300px, 100%); min-width: 0; }
+    #part1 .mark:empty { display: none; }
+    #part1 .mark { display: block; margin-top: 8px; font-size: 15px; }
+    #part1 .mark::before { display: none; }
+    #part1 .mark.ok { color: var(--brand-deep); }
+    /* ---------- Popup player khi bấm loa: bố cục như ảnh mẫu, màu giữ brand cũ ---------- */
+    #testApp header { position: relative; }
+    .audio-pop {
+        position: absolute; top: calc(100% + 8px); left: 12px;
+        width: 368px; max-width: calc(100vw - 24px);
+        background: var(--white);
+        border: 1px solid var(--glass-3-br);
+        border-radius: 18px;
+        box-shadow: 0 14px 36px rgba(3, 78, 162, .24);
+        padding: 14px 18px 10px;
+        z-index: 120;
+        animation: riseIn 180ms var(--ease-out) both;
+    }
+    .audio-pop-row { display: flex; align-items: center; gap: 10px; }
+    .pop-play {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: var(--sh-sm);
+        transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    }
+    .pop-play:hover { background: var(--brand-deep); }
+    .pop-play:active { transform: scale(.94); }
+    .pop-play svg { width: 19px; height: 19px; display: block; }
+    .audio-time { font-size: 14px; color: var(--text); min-width: 36px; font-variant-numeric: tabular-nums; }
+    .audio-pop-sep { flex: 0 0 auto; width: 1px; height: 20px; background: var(--gray-100); margin: 0 2px; }
+    .vol-icon { flex: 0 0 auto; color: var(--brand); display: inline-flex; }
+    .vol-icon svg { width: 21px; height: 21px; display: block; }
+    .vol-step {
+        flex: 0 0 auto; width: 24px; height: 28px; padding: 0;
+        border: 0; background: transparent; cursor: pointer;
+        color: var(--brand); font-size: 19px; line-height: 1; font-family: inherit;
+        border-radius: var(--r-sm);
+    }
+    .vol-step:hover { background: var(--brand-06); }
+    .vol-slider {
+        -webkit-appearance: none; appearance: none;
+        flex: 1 1 auto; min-width: 72px; height: 5px; border-radius: var(--r-full);
+        background: var(--brand); outline: none; cursor: pointer; margin: 0;
+    }
+    .vol-slider::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 16px; height: 16px; border-radius: 50%;
+        background: var(--brand); border: 2px solid #fff;
+        box-shadow: 0 1px 4px rgba(3, 78, 162, .35); cursor: pointer;
+    }
+    .vol-slider::-moz-range-thumb {
+        width: 12px; height: 12px; border-radius: 50%;
+        background: var(--brand); border: 2px solid #fff; cursor: pointer;
+    }
+    .vol-slider::-moz-range-track { height: 5px; border-radius: var(--r-full); background: var(--gray-100); }
+    .vol-slider::-moz-range-progress { height: 5px; border-radius: var(--r-full); background: var(--brand); }
+    .tapescript-link {
+        display: flex; align-items: center; justify-content: center; gap: 7px;
+        margin: 8px auto 2px; padding: 4px 8px;
+        border: 0; background: transparent; cursor: pointer;
+        color: var(--brand); font-family: inherit; font-size: 14.5px; font-weight: 600;
+        text-decoration: underline; text-underline-offset: 3px;
+        border-radius: var(--r-sm);
+    }
+    .tapescript-link:hover { color: var(--brand-deep); }
+    .tapescript-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+    /* ---------- Modal Tapescript: như ảnh mẫu (nền mờ cả trang, hộp xám cuộn bên trong) ---------- */
+    .tape-backdrop {
+        position: fixed; inset: 0; z-index: 250;
+        background: var(--brand-45);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 20px;
+    }
+    .tape-modal {
+        width: min(660px, 100%);
+        max-height: calc(100vh - 40px);
+        display: flex; flex-direction: column;
+        background: var(--white);
+        border: 1px solid var(--glass-3-br);
+        border-radius: 10px;
+        box-shadow: 0 24px 56px rgba(3, 78, 162, .20);
+        overflow: hidden;
+        animation: riseIn 180ms var(--ease-out) both;
+    }
+    .tape-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 15px 18px 2px;
+    }
+    .tape-title {
+        display: inline-flex; align-items: center; gap: 8px;
+        color: var(--brand); font-size: 17px; font-weight: 700;
+    }
+    .tape-title svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .tape-close {
+        flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+        border: 1.5px solid var(--gray-300); background: #fff; color: var(--gray-400);
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; padding: 0;
+        transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    .tape-close svg { width: 11px; height: 11px; display: block; }
+    .tape-close:hover { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); border-color: var(--brand); color: #fff; }
+    .tape-body {
+        position: relative;
+        margin: 12px 18px 18px;
+        background: var(--off-white);
+        border-radius: 8px;
+        padding: 16px 18px;
+        max-height: min(380px, calc(100vh - 165px));
+        overflow-y: auto;
+        font-size: 15.5px; line-height: 1.55; color: var(--text);
+    }
+    .tape-body p { margin: 0 0 3px; padding: 2px 7px; border-radius: 6px; }
+    .tape-body p.speaking { background: var(--brand-06); box-shadow: inset 0 0 0 1px var(--brand-25); }
+    @media (max-width: 560px) {
+        .tape-backdrop { padding: 12px; }
+        .tape-body { margin: 10px 12px 12px; font-size: 14.5px; }
+    }
 
 
 /* === Batch 3: đồng bộ giao diện với Ôn Tập Anh Văn 2 === */
@@ -2012,7 +2063,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="page">
 
 <header class="bar">
-    <a class="bar-back" href="index.html" title="Quay lại trang Anh văn 2">
+    <a class="bar-back" href="../index.html" title="Quay lại trang Anh văn 2">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Anh văn 2</span>
     </a>
@@ -2042,7 +2093,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
           </g>
         </svg>
 
-        <h1 class="title">Extra Activities - Unit 09</h1>
+        <h1 class="title">Luyện tập - Unit 08</h1>
         <p class="subtitle">Thời gian làm bài: 45 phút</p>
 
         <div class="notice" role="note">
@@ -2098,7 +2149,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
         </g>
       </svg>
 
-      <h1 class="title">Extra Activities - Unit 09</h1>
+      <h1 class="title">Luyện tập - Unit 08</h1>
       <p class="subtitle">Thời gian làm bài: 45 phút</p>
 
       <div class="checks">
@@ -2165,9 +2216,11 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="app" id="testApp" hidden>
 <header>
     <div class="hdr-left">
-        <a class="back-btn" href="index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
+        <a class="back-btn" href="../index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+        <button class="speaker-btn" id="audioBtn" onclick="toggleAudio()" title="Nghe đoạn hội thoại"><span id="audioIcon"></span></button>
+        <span class="audio-status" aria-live="polite"><span id="audioStatusText">Paused</span></span>
         <button class="instr-toggle" id="instrToggle" type="button" aria-expanded="true" aria-controls="instruction-text" title="Ẩn/hiện hướng dẫn">Instructions<span class="instr-caret" aria-hidden="true"></span></button>
     </div>
     <div class="timer" id="timer">45:00</div>
@@ -2177,7 +2230,22 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
         </button>
     </div>
-</header>
+<div class="audio-pop" id="audioPop" hidden role="dialog" aria-label="Trình phát âm thanh" aria-hidden="true">
+        <div class="audio-pop-row">
+            <button class="pop-play" id="popPlayBtn" type="button" title="Phát / tạm dừng" aria-label="Phát hoặc tạm dừng đoạn hội thoại"><span id="popPlayIcon"></span></button>
+            <span class="audio-time" id="audioTime">--:--</span>
+            <span class="audio-pop-sep" aria-hidden="true"></span>
+            <span class="vol-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <button class="vol-step" id="volDown" type="button" aria-label="Giảm âm lượng">&minus;</button>
+            <input class="vol-slider" id="volSlider" type="range" min="0" max="100" step="1" value="100" aria-label="Âm lượng">
+            <button class="vol-step" id="volUp" type="button" aria-label="Tăng âm lượng">+</button>
+        </div>
+        <button class="tapescript-link" id="viewTapeBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8L19 7v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-16A1.5 1.5 0 0 1 6 2.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 2.8V8H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>View tapescript</span>
+        </button>
+    </div>
+    </header>
   <div class="more-menu" id="moreMenu" role="menu">
     <button class="more-item" type="button" role="menuitem" onclick="exitTest()">
       <span class="x"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
@@ -2185,7 +2253,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     </button>
   </div>
 
-<div class="instruction-bar" id="instruction-text">Put the words in the correct order to make sentences.</div>
+<div class="instruction-bar" id="instruction-text">Listen and complete the sentences with the correct words.</div>
 
 <div class="lock-banner" id="lockBanner">
     <div class="lock-wrap">
@@ -2198,31 +2266,75 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
   <div class="wrap">
 
     <div id="part1" class="test-section active">
-        <div class="ro-list" id="rows1"></div>
+        <details class="transcript">
+            <summary>Xem lại nội dung bài nghe (transcript)</summary>
+            <div class="box">
+                <p><span class="speaker">Host:</span> Welcome back to Hobby Hour. Today we&#39;re talking about the most popular hobbies around the world. Joining me is researcher Dan Miller. Dan, thanks for coming in.</p>
+                <p><span class="speaker">Guest:</span> Thanks for having me. We asked ten thousand people about their free time, and the results were really interesting.</p>
+                <p><span class="speaker">Host:</span> Let&#39;s start the countdown. What&#39;s number five on the list?</p>
+                <p><span class="speaker">Guest:</span> Number five on the list is playing video games. More and more adults are doing it, not just kids.</p>
+                <p><span class="speaker">Host:</span> I&#39;m not surprised. What about collecting things? Do people still do that?</p>
+                <p><span class="speaker">Guest:</span> Yes, they do. Some people collect stamps and coins, but the most popular things to collect are records.</p>
+                <p><span class="speaker">Host:</span> Records, wow! And what about cooking? I hear baking is popular.</p>
+                <p><span class="speaker">Guest:</span> It is. The most popular things to bake are cakes, and then bread and cookies.</p>
+                <p><span class="speaker">Host:</span> What about music? Do many people play an instrument?</p>
+                <p><span class="speaker">Guest:</span> Many people play the guitar. It&#39;s much more popular than the piano or the drums.</p>
+                <p><span class="speaker">Host:</span> So, what&#39;s the number one hobby?</p>
+                <p><span class="speaker">Guest:</span> The most popular hobby is reading. Almost half of the people we asked read every day.</p>
+                <p><span class="speaker">Host:</span> Reading. Great. Thank you, Dan. That&#39;s all we have time for today.</p>
+            </div>
+        </details>
+        <div class="g-list" id="p1List"></div>
     </div>
 
     <div id="part2" class="test-section">
-        <div class="g-list" id="rows2"></div>
+        <div class="mc-list" id="p2Questions"></div>
     </div>
 
     <div id="part3" class="test-section">
-        <div class="split-wrap">
-            <div class="wordbox">
-                <div class="wb-items" id="wb3"></div>
-                <button class="wb-close" title="Xoá tất cả" onclick="clearInputs('data-q')">&#10005;</button>
-            </div>
-            <div class="g-list" id="rows3"></div>
+        <div class="match-wrap">
+            <div class="match-bank" id="matchBank"></div>
+            <div class="match-list" id="matchList"></div>
         </div>
     </div>
 
     <div id="part4" class="test-section">
-        <div class="link-rows" id="rows4"></div>
+        <div class="split-wrap">
+            <div class="wordbox">
+                <div class="wb-items" id="wb4"></div>
+                <button class="wb-close" title="Xoá tất cả" onclick="clearSelects(4)">&#10005;</button>
+            </div>
+            <div class="link-rows" id="rows4"></div>
+        </div>
     </div>
 
     <div id="part5" class="test-section">
-        <div class="match-wrap">
-            <div class="match-bank" id="matchBank"></div>
-            <div class="match-list" id="matchList"></div>
+        <div class="g-list" id="p5List"></div>
+    </div>
+
+    <div id="part6" class="test-section">
+        <div class="link-rows" id="rows6"></div>
+    </div>
+
+    <div id="part7" class="test-section">
+        <div class="split-wrap">
+            <div class="wordbox">
+                <div class="wb-items" id="wb7"></div>
+                <button class="wb-close" title="Xoá tất cả" onclick="clearSelects(7)">&#10005;</button>
+            </div>
+            <div class="link-rows" id="rows7"></div>
+        </div>
+    </div>
+
+    <div id="part8" class="test-section">
+        <div class="read-wrap">
+            <div class="read-passage">
+                <h3>The future of transportation</h3>
+                <p>As the number of people living in large cities continues to grow, countries need to think about how to provide public transportation for the cities of the future.</p>
+                <p>One problem is that there are too many cars in cities. This creates traffic jams, pollution, and accidents. Another problem is that many people need cars because they have a lot of things to carry or because they are unable to walk far. So how is it possible to solve both of these problems at the same time?</p>
+                <p>The solution may be MaaS (Mobility as a Service) – a service that allows users to find and pay for lots of forms of transportation through one app. For example, a passenger can find a taxi to go to the station, a train to go across the city, and a bus to go from the station to a destination. Supporters of this idea believe that because it is easy to do all of these things through one app, fewer people will choose to own cars. As a result, the amount of traffic in the city will decrease, and trip times will become quicker for everyone. Some people worry that public transportation is already too crowded, but the money made through increased ticket sales will be used to improve trains and buses and provide more services. </p>
+            </div>
+            <div class="read-questions" id="readQuestions"></div>
         </div>
     </div>
 
@@ -2231,13 +2343,37 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 
 <div class="sidebar-tab" id="sidebarTab" onclick="toggleSummary()" title="Xem bảng tổng hợp kết quả">BẢNG TỔNG HỢP</div>
 
+<div class="tape-backdrop" id="tapeBackdrop" hidden>
+    <div class="tape-modal" role="dialog" aria-modal="true" aria-labelledby="tapeTitle">
+        <div class="tape-head">
+            <span class="tape-title" id="tapeTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8L19 7v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-16A1.5 1.5 0 0 1 6 2.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 2.8V8H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Tapescript</span>
+            <button class="tape-close" id="tapeClose" type="button" title="Đóng" aria-label="Đóng tapescript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="tape-body" id="tapeBody">
+            <p class="tape-line">Host: Welcome back to Hobby Hour. Today we&#39;re talking about the most popular hobbies around the world. Joining me is researcher Dan Miller. Dan, thanks for coming in.</p>
+            <p class="tape-line">Guest: Thanks for having me. We asked ten thousand people about their free time, and the results were really interesting.</p>
+            <p class="tape-line">Host: Let&#39;s start the countdown. What&#39;s number five on the list?</p>
+            <p class="tape-line">Guest: Number five on the list is playing video games. More and more adults are doing it, not just kids.</p>
+            <p class="tape-line">Host: I&#39;m not surprised. What about collecting things? Do people still do that?</p>
+            <p class="tape-line">Guest: Yes, they do. Some people collect stamps and coins, but the most popular things to collect are records.</p>
+            <p class="tape-line">Host: Records, wow! And what about cooking? I hear baking is popular.</p>
+            <p class="tape-line">Guest: It is. The most popular things to bake are cakes, and then bread and cookies.</p>
+            <p class="tape-line">Host: What about music? Do many people play an instrument?</p>
+            <p class="tape-line">Guest: Many people play the guitar. It&#39;s much more popular than the piano or the drums.</p>
+            <p class="tape-line">Host: So, what&#39;s the number one hobby?</p>
+            <p class="tape-line">Guest: The most popular hobby is reading. Almost half of the people we asked read every day.</p>
+            <p class="tape-line">Host: Reading. Great. Thank you, Dan. That&#39;s all we have time for today.</p>
+        </div>
+    </div>
+</div>
+
 <div class="summary-backdrop" id="summaryBackdrop" onclick="closeSummary()"></div>
 
 <aside class="summary-panel" id="summaryPanel">
     <button class="sum-handle" onclick="closeSummary()" title="Thu gọn" aria-label="Thu gọn bảng tổng hợp">&#8594;</button>
     <div class="sum-top">
         <h3 class="sum-title">Bảng tổng hợp</h3>
-        <div class="sum-sub" id="sumSub">Extra Activities - Unit 09</div>
+        <div class="sum-sub" id="sumSub">Luyện tập - Unit 08</div>
     </div>
     <div class="summary-body">
         <div id="sumRows"></div>
@@ -2256,10 +2392,10 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
         <span id="progText">Đã làm 0%</span>
     </div>
     <div class="nav">
-        <span id="sec-name">GRAMMAR 1: Too, too much/many, (not) enough</span>
+        <span id="sec-name">Listening</span>
         <span class="nav-sep">|</span>
         <button class="nav-btn" id="prevBtn" onclick="prev()" title="Trước" aria-label="Câu trước">&#8592;</button>
-        <span id="q-count">Câu hỏi 1-8 của 40</span>
+        <span id="q-count">Questions 1-5 of 40</span>
         <button class="nav-btn" id="nextBtn" onclick="next()" title="Sau" aria-label="Câu sau">&#8594;</button>
     </div>
 </footer>
@@ -2380,83 +2516,99 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 /* ============================================================
    DỮ LIỆU BÀI
    ============================================================ */
-const TOTAL_ITEMS = 40; // 5 phần x 8 câu
+const TOTAL_ITEMS = 40; // 5 x 8 phần
 let isLocked = false;   // true sau khi nộp bài -> khoá, không sửa được
+let selectedWord = null;
 
-/* Phần 1 – GRAMMAR 1: sắp xếp từ thành câu (thứ tự đúng, thẻ được xáo khi dựng) */
-const REORDER = [
-    ["People", "send", "me", "too", "many", "emails", "."],
-    ["Is", "everybody", "warm", "enough", "?"],
-    ["Roger", "is", "not", "careful", "enough", "."],
-    ["It's", "too", "cold", "in", "here", "."],
-    ["Did", "they", "do", "enough", "research", "?"],
-    ["You've", "baked", "too", "much", "bread", "."],
-    ["I'm", "too", "tired", "to", "wash", "the", "dishes", "."],
-    ["There", "aren't", "enough", "bike", "lanes", "in", "this", "town", "."]
+/* Phần 1 – Listening: điền từ */
+const P1 = [
+    { pre: "Number five on the list is playing", post: ".", keys: ['video games'] },
+    { pre: "The most popular things to collect are", post: ".", keys: ['records'] },
+    { pre: "The most popular things to bake are", post: ".", keys: ['cakes'] },
+    { pre: "Many people play the", post: ".", keys: ['guitar'] },
+    { pre: "The most popular hobby is", post: ".", keys: ['reading'] }
 ];
 
-/* Phần 2 – GRAMMAR 2: gõ chữ giữa câu. keys = dạng đã chuẩn hoá (n't -> not, 'll -> will) */
-const TYPE2 = [
-    { before: "If you throw out the garbage tonight, I", hint: "load", after: "the dishwasher.", show: "will load", keys: ["will load", "am going to load"] },
-    { before: "Jack will learn a lot about photography if he", hint: "take", after: "a photography course.", show: "takes", keys: ["takes"] },
-    { before: "If it rains next weekend, we", hint: "not/have", after: "a barbecue.", show: "won't have", keys: ["will not have", "are not going to have"] },
-    { before: "", hint: "Jannie/go", after: "to college if he passes all his exams?", show: "Will Jannie go", keys: ["will jannie go", "is jannie going to go"] },
-    { before: "Your grandparents", hint: "be", after: "happy if you give them a ride.", show: "will be", keys: ["will be", "are going to be"] },
-    { before: "Which board game", hint: "you/play", after: "if you join the game club?", show: "will you play", keys: ["will you play", "are you going to play"] },
-    { before: "If you ask Lisa for help, she", hint: "not/give", after: "it to you.", show: "won't give", keys: ["will not give", "is not going to give"] },
-    { before: "I see the dentist if my tooth", hint: "not/get", after: "better.", show: "doesn't get", keys: ["does not get"] }
+/* Phần 2 – Vocabulary: free-time activities (chọn đáp án) */
+const MC2 = [
+    { num: 6,  q: 'I love to ______ window shopping with my friends.', opts: ['go', 'go to', 'see'], answer: 'go' },
+    { num: 7,  q: 'I often ______ yoga. It helps me relax.', opts: ['do', 'go', 'play'], answer: 'do' },
+    { num: 8,  q: 'Can you ______ the drums?', opts: ['do', 'go', 'play'], answer: 'play' },
+    { num: 9,  q: 'On the weekends, I like ______ time with my family.', opts: ['meeting', 'playing', 'spending'], answer: 'spending' },
+    { num: 10, q: 'Did you know that I ______ a blog?', opts: ['go on', 'surf', 'write'], answer: 'write' }
 ];
 
-/* Phần 3 – GRAMMAR 3: hộp từ (tính từ) + gõ dạng trạng từ vào câu */
-const WORDS3 = ['clear', 'easy', 'fast', 'hard', 'healthy', 'loud', 'peaceful', 'serious'];
-const TYPE3 = [
-    { before: "We eat very", hint: "", after: "at home. We make lots of salad and vegetables.", show: "healthily", keys: ["healthily"] },
-    { before: "Don't swim in the river because the water moves very", hint: "", after: ".", show: "fast", keys: ["fast"] },
-    { before: "These exams are very important. You have to take them", hint: "", after: ".", show: "seriously", keys: ["seriously"] },
-    { before: "The baby is in bed, and she is sleeping", hint: "", after: ".", show: "peacefully", keys: ["peacefully"] },
-    { before: "Take a big umbrella because it's raining", hint: "", after: "today.", show: "hard", keys: ["hard"] },
-    { before: "Shh! You're talking too", hint: "", after: ". Everyone can hear you.", show: "loudly", keys: ["loudly"] },
-    { before: "Beth passed her driving test", hint: "", after: ". She's a very good driver.", show: "easily", keys: ["easily"] },
-    { before: "I can only see", hint: "", after: "if I wear my glasses.", show: "clearly", keys: ["clearly"] }
-];
-
-/* Phần 5 – VOCABULARY 2: kéo thả ghép nửa câu */
+/* Phần 3 – Vocabulary: uncountable nouns (kéo thả ghép nghĩa) */
+const MEANINGS = ['planes, buses, trains, etc.', 'suitcases and bags', 'places to stay or live in', 'animals or plants', 'jobs or work'];
 const MATCH = [
-    { word: "The game was for people under 16, but the other team had 18-year-old players, so", answer: "they were cheating." },
-    { word: "The New York marathon is not just for professional athletes -", answer: "the general public takes part in it, too." },
-    { word: "They played well, but the other team was better, so", answer: "they lost 5-4." },
-    { word: "The game ended 0-0, so", answer: "it was a tie." },
-    { word: "They were the worst team because", answer: "all the other teams beat them." },
-    { word: "The game ended 2-0, and", answer: "I scored both times." },
-    { word: "They went to the gym every day for months -", answer: "they trained hard." },
-    { word: "The players didn't want to get hurt, so", answer: "they warmed up for ten minutes before the game." }
+    { word: 'transportation', answer: 'planes, buses, trains, etc.', options: MEANINGS },
+    { word: 'luggage',        answer: 'suitcases and bags',          options: MEANINGS },
+    { word: 'housing',        answer: 'places to stay or live in',   options: MEANINGS },
+    { word: 'wildlife',       answer: 'animals or plants',           options: MEANINGS },
+    { word: 'employment',     answer: 'jobs or work',                options: MEANINGS }
 ];
-const MATCH_ENDINGS = MATCH.map(m => m.answer);
-MATCH.forEach(m => { m.options = MATCH_ENDINGS; });
 
-/* Phần 4 – VOCABULARY 1: ô chọn (select) trong câu, mỗi câu có danh sách riêng */
+/* Phần 4, 6, 7 – chọn đáp án trong ô chọn (select) */
 const SEL = {
     4: {
-        words: [],
+        words: ['got off', 'got on', 'line up', 'public transportation', 'round-trip ticket', 'rush hour', 'season ticket'],
         items: [
-            { before: "The chili is very hot because we used a lot of", after: ".", opts: ['spices', 'lettuce', 'cod'], answer: 'spices' },
-            { before: "It's a good idea to put some", after: "on meat when you roast it.", opts: ['herbs', 'lettuce', 'salmon'], answer: 'herbs' },
-            { before: "I think my favorite fish is", after: ".", opts: ['cod', 'lamb', 'peas'], answer: 'cod' },
-            { before: "Don't cook", after: ". Anushka is a vegeterian, and she doesn't eat meat.", opts: ['lamb', 'lettuce', 'peas'], answer: 'lamb' },
-            { before: "Sarah hates all green vegetable, especially", after: ".", opts: ['peas', 'cod', 'lamb'], answer: 'peas' },
-            { before: "We can't make a salad because there isn't any", after: ".", opts: ['lettuce', 'cod', 'lamb'], answer: 'lettuce' },
-            { before: "Dad caught this", after: "in the river himself!", opts: ['salmon', 'lamb', 'peppers'], answer: 'salmon' },
-            { before: "I'm going to use red, green, and yellow", after: "to make this dish nice and colorful.", opts: ['peppers', 'peas', 'herbs'], answer: 'peppers' }
+            { before: "I don't use", after: "often. I usually ride my bike.", answer: 'public transportation' },
+            { before: "I had to", after: "to buy a ticket at the machine this morning.", answer: 'line up' },
+            { before: "I bought a", after: "because I wanted to take the train home, too.", answer: 'round-trip ticket' },
+            { before: "The station was crowded because it was", after: ".", answer: 'rush hour' },
+            { before: "I waited on the platform, and when the train came, I", after: ".", answer: 'got on' }
+        ]
+    },
+    6: {
+        words: ['C', 'I'],
+        items: [
+            { before: "We took some photos of the mountain.", after: "", answer: 'C' },
+            { before: "At the park, we saw a little animals.", after: "", answer: 'I' },
+            { before: "How many traffic is there?", after: "", answer: 'I' },
+            { before: "There were very few informations about it online.", after: "", answer: 'I' },
+            { before: "There's no news about the project.", after: "", answer: 'C' }
+        ]
+    },
+    7: {
+        words: ['feel', 'honest', 'how', 'opinion', 'point', 'think', 'what'],
+        items: [
+            { before: "", after: "do you think of video games?", answer: 'what' },
+            { before: "How do you", after: "about social media?", answer: 'feel' },
+            { before: "To be", after: ", I don't really like it.", answer: 'honest' },
+            { before: "What's your", after: "of view?", answer: 'point' },
+            { before: "It's a waste of time in my", after: ".", answer: 'opinion' }
         ]
     }
 };
 
+/* Phần 5 – Grammar: -ing form and infinitive (gõ đáp án) */
+const P5 = [
+    { pre: "I enjoy", post: "(collect) T-shirts from places that I visit.", keys: ['collecting'] },
+    { pre: "My father would like", post: "(learn) Spanish, but he's too busy.", keys: ['to learn'] },
+    { pre: "I've decided", post: "(join) a photography club.", keys: ['to join'] },
+    { pre: "She just wants", post: "(play) video games all day!", keys: ['to play'] },
+    { pre: "I recommend", post: "(go) to the gym twice a week.", keys: ['going'] }
+];
+
+/* Phần 8 – Reading */
+const READ = [
+    { num: 36, q: 'Cities need new transportation because of changes in ______.', opts: ['pollution', 'the population', 'employment'], answer: 'the population' },
+    { num: 37, q: 'The writer believes that cars are ______ for cities.', opts: ['bad', 'good', 'good and bad'], answer: 'bad' },
+    { num: 38, q: 'MaaS uses ______.', opts: ['an app', 'a special car', 'a new station'], answer: 'an app' },
+    { num: 39, q: 'The writer says that MaaS will ______ the number of cars in cities.', opts: ['decrease', 'increase', 'not affect'], answer: 'decrease' },
+    { num: 40, q: 'Some people think that buses and trains are too ______.', opts: ['expensive', 'busy', 'slow'], answer: 'busy' }
+];
+
 const PART_INFO = {
-    1: { name: 'GRAMMAR 1: Too, too much/many, (not) enough', count: 'Câu hỏi 1-8 của 40', ins: 'Put the words in the correct order to make sentences.' },
-    2: { name: 'GRAMMAR 2: First conditional', count: 'Câu hỏi 9-16 của 40', ins: 'Complete the sentences with the correct form of the verbs in parentheses.' },
-    3: { name: 'GRAMMAR 3: Adverbs of manner', count: 'Câu hỏi 17-24 của 40', ins: 'Use the correct form of the words in the box to complete the sentences.' },
-    4: { name: 'VOCABULARY 1: Food', count: 'Câu hỏi 25-32 của 40', ins: 'Choose the correct words to complete the sentences.' },
-    5: { name: 'VOCABULARY 2: Sports', count: 'Câu hỏi 33-40 của 40', ins: 'Match the parts of the sentence.' }
+    1: { name:'Listening', count:'Questions 1-5 of 40', ins:'Listen to a radio show about the most popular hobbies. Complete the sentences with the correct words.' },
+    2: { name:'Vocabulary: free-time activities', count:'Câu hỏi 6-10 của 40', ins:'Choose the correct options to complete the sentences.' },
+    3: { name:'Vocabulary: uncountable nouns', count:'Câu hỏi 11-15 của 40', ins:'Match the words with the meanings.' },
+    4: { name:'Vocabulary: transportation phrases', count:'Câu hỏi 16-20 của 40', ins:'Complete the sentences with the words and phrases in the box. There are two extra ones.' },
+    5: { name:'Grammar: -ing form and infinitive', count:'Câu hỏi 21-25 của 40', ins:'Complete the sentences with the -ing form or infinitive of the verbs in parentheses.' },
+    6: { name:'Grammar: quantifiers', count:'Câu hỏi 26-30 của 40', ins:'Are the sentences grammatically correct or incorrect? Write C for Correct or I for Incorrect.' },
+    7: { name:'Functional language: asking for and giving opinions', count:'Câu hỏi 31-35 của 40', ins:'Complete the sentences with the words in the box. There are two extra words.' },
+    8: { name:'Reading', count:'Câu hỏi 36-40 của 40', ins:'Read the article and complete the sentences with the correct words.' }
 };
 
 /* ============================================================
@@ -2471,52 +2623,6 @@ function shuffleArr(arr) {
     return a;
 }
 
-/* Xáo nhưng không để ra đúng thứ tự đáp án */
-function shuffleDifferent(arr) {
-    let a, tries = 0;
-    do { a = shuffleArr(arr); tries++; }
-    while (arr.length > 1 && a.every((v, i) => v === arr[i]) && tries < 50);
-    return a;
-}
-
-function roSentence(words) {
-    return words.join(' ').replace(/\s+([.?!,])/g, '$1');
-}
-
-/* ---- Phần 1: sắp xếp từ ---- */
-function buildReorder() {
-    document.getElementById('rows1').innerHTML = REORDER.map((words, i) => {
-        const idx = shuffleDifferent(words.map((_, k) => k));
-        const tiles = idx.map((k, s) =>
-            '<span class="rt" role="button" tabindex="0" draggable="true" data-w="' + words[k] +
-            '" data-k="' + k + '" data-s="' + s + '">' + words[k] + '</span>').join('');
-        return '<div class="ro-item" data-ro="' + i + '">' +
-            '<div class="ro-line" data-ph="Bấm hoặc kéo các từ vào đây"></div>' +
-            '<div class="ro-bank">' + tiles + '</div>' +
-            '<div class="mark" id="romark-' + i + '"></div>' +
-        '</div>';
-    }).join('');
-}
-
-/* ---- Phần 2, 3: ô gõ chữ giữa câu ---- */
-function buildInputs(rowsId, items, attr, markPrefix) {
-    document.getElementById(rowsId).innerHTML = items.map((it, i) => {
-        const n = i + 1;
-        return '<div class="g-row"><div class="g-inline">' +
-            (it.before ? it.before + ' ' : '') +
-            '<input type="text" ' + attr + '="' + n + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ' + n + '">' +
-            (it.hint ? ' <b class="g-hint">(' + it.hint + ')</b>' : '') +
-            ' ' + it.after +
-            ' <span class="mark" id="' + markPrefix + '-' + n + '"></span>' +
-        '</div></div>';
-    }).join('');
-}
-
-function buildWordBox3() {
-    document.getElementById('wb3').innerHTML = WORDS3.map(w => '<span class="wb-item">' + w + '</span>').join('');
-}
-
-/* ---- Phần 5: kéo thả ---- */
 function matchPhrases() {
     return [...new Set(MATCH.reduce((acc, it) => acc.concat(it.options), []))];
 }
@@ -2524,37 +2630,69 @@ function matchPhrases() {
 function buildMatch() {
     const bank = document.getElementById('matchBank');
     bank.innerHTML = shuffleArr(matchPhrases())
-        .map(p => '<div class="ph-card" draggable="true" data-ph="' + p + '" title="Kéo thẻ này sang ô bên phải">' + p + '</div>')
+        .map(p => `<div class="ph-card" draggable="true" data-ph="${p}" title="Kéo thẻ này sang ô bên phải">${p}</div>`)
         .join('') + '<span class="bank-empty" id="bankEmpty">Kéo thẻ vào ô bên phải</span>';
 
-    document.getElementById('matchList').innerHTML = MATCH.map((item, i) =>
-        '<div class="match-row" data-answer="' + item.answer + '">' +
-            '<div class="match-word">' + item.word + '</div>' +
-            '<div class="match-div"></div>' +
-            '<div class="match-drop" data-drop="' + i + '"><span class="hint">Kéo thẻ vào đây</span></div>' +
-        '</div>').join('');
+    document.getElementById('matchList').innerHTML = MATCH.map((item, i) => `
+        <div class="match-row" data-answer="${item.answer}">
+            <div class="match-word">${item.word}</div>
+            <div class="match-div"></div>
+            <div class="match-drop" data-drop="${i}"><span class="hint">Kéo thẻ vào đây</span></div>
+        </div>`).join('');
 }
 
-/* ---- Phần 4: ô chọn (select) ---- */
+/* Danh sách ô nhập chữ (Phần 1 và Phần 5) */
+function buildInputs(listId, items, attr, markPrefix) {
+    document.getElementById(listId).innerHTML = items.map((item, i) => `
+        <div class="g-row">
+            <div class="g-prompt">${item.pre}</div>
+            <div class="g-box">
+                <input type="text" ${attr}="${i + 1}" placeholder="Nhập câu trả lời..." autocomplete="off" spellcheck="false">
+                <span class="mark" id="${markPrefix}-${i + 1}"></span>
+                <span class="g-post">${item.post}</span>
+            </div>
+        </div>`).join('');
+}
+
+/* Danh sách câu có ô chọn (Phần 4, 6, 7) */
 function buildSelects(part) {
     const set = SEL[part];
-    document.getElementById('rows' + part).innerHTML = set.items.map((item, i) => {
-        const opts = item.opts || set.words;
-        return '<div class="link-line">' + item.before + ' ' +
-            '<select class="link-select" data-sp="' + part + '" data-si="' + (i + 1) + '">' +
-                '<option value="">Chọn</option>' +
-                opts.map(w => '<option value="' + w + '">' + w + '</option>').join('') +
-            '</select> ' + item.after +
-        '</div>';
-    }).join('');
+    const box = document.getElementById('wb' + part);
+    if (box) box.innerHTML = set.words.map(w => `<span class="wb-item" data-w="${w}">${w}</span>`).join('');
+    document.getElementById('rows' + part).innerHTML = set.items.map((item, i) => `
+        <div class="link-line">
+            ${item.before}
+            <select class="link-select" data-sp="${part}" data-si="${i + 1}">
+                <option value="">Chọn</option>
+                ${set.words.map(w => `<option value="${w}">${w}</option>`).join('')}
+            </select>
+            ${item.after}
+        </div>`).join('');
 }
 
-buildReorder();
-buildInputs('rows2', TYPE2, 'data-g', 'gmark');
-buildWordBox3();
-buildInputs('rows3', TYPE3, 'data-q', 'qmark');
-buildSelects(4);
+/* Danh sách câu chọn đáp án bằng nút (Phần 2 và Phần 8) */
+function buildMC(containerId, items) {
+    document.getElementById(containerId).innerHTML = items.map(item => `
+        <div class="q-card">
+            <div class="q-line">
+                <div class="sentence">${item.q}</div>
+                <button class="opt-toggle" type="button" data-read="${item.num}" aria-expanded="false" title="Xem các lựa chọn"><span class="opt-chev"></span></button>
+            </div>
+            <div class="opt-box" data-read="${item.num}">
+                ${item.opts.map(o => `<button class="opt-btn" type="button" data-value="${o}"><span class="opt-dot"></span><span class="opt-text">${o}</span></button>`).join('')}
+            </div>
+            <div class="q-answer" id="r-${item.num}">Đáp án của bạn: &mdash;</div>
+        </div>`).join('');
+}
+
+buildInputs('p1List', P1, 'data-l', 'lmark');
+buildMC('p2Questions', MC2);
 buildMatch();
+buildSelects(4);
+buildInputs('p5List', P5, 'data-g', 'gmark');
+buildSelects(6);
+buildSelects(7);
+buildMC('readQuestions', READ);
 
 /* ============================================================
    CHUẨN HOÁ CÂU TRẢ LỜI
@@ -2563,8 +2701,6 @@ function normalizeAnswer(s) {
     if (!s) return '';
     s = s.toLowerCase().trim();
     s = s.replace(/[\u2018\u2019]/g, "'");
-    s = s.replace(/\bwon'?t\b/g, 'will not');
-    s = s.replace(/\b(does|do|did|is|are|was|were|has|have|had|could|would|should)nt\b/g, '$1 not');
     s = s.replace(/n't\b/g, ' not');
     s = s.replace(/'ve\b/g, ' have');
     s = s.replace(/'s\b/g, ' has');
@@ -2578,106 +2714,50 @@ function normalizeAnswer(s) {
 }
 
 /* ============================================================
-   PHẦN 1 – sắp xếp từ (bấm thẻ / kéo thả)
+   PART 1 & PART 8 – chọn đáp án bằng nút bấm
    ============================================================ */
-let roDrag = null;
-const rows1El = document.getElementById('rows1');
 
-function roBankInsert(tile, bank) {
-    const s = Number(tile.dataset.s);
-    const ref = Array.from(bank.querySelectorAll('.rt')).find(t => Number(t.dataset.s) > s);
-    bank.insertBefore(tile, ref || null);
-}
-
-function roLineInsert(line, tile, x, y) {
-    let ref = null;
-    const tiles = Array.from(line.querySelectorAll('.rt'));
-    for (let i = 0; i < tiles.length; i++) {
-        const t = tiles[i];
-        if (t === tile) continue;
-        const r = t.getBoundingClientRect();
-        if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) { ref = t; break; }
-    }
-    line.insertBefore(tile, ref);
-}
-
-rows1El.addEventListener('click', e => {
-    if (isLocked) return;
-    const t = e.target.closest('.rt');
-    if (!t) return;
-    const item = t.closest('.ro-item');
-    const line = item.querySelector('.ro-line');
-    const bank = item.querySelector('.ro-bank');
-    if (t.parentNode === bank) line.appendChild(t);   // thẻ trong hộp -> xuống dòng đáp án
-    else roBankInsert(t, bank);                        // thẻ đã đặt -> trả về hộp
-    replayAnim(t, 'pop');
-    try { t.focus({ preventScroll: true }); } catch (err) { /* bỏ qua */ }
-    updateProgress();
+/* Mũi tên thu gọn / mở rộng danh sách đáp án */
+document.querySelectorAll('.opt-toggle').forEach(tg => {
+    tg.addEventListener('click', function () {
+        if (isLocked) return;
+        const key = this.dataset.p1 || this.dataset.read;
+        const box = document.querySelector(`.opt-box[data-p1="${key}"], .opt-box[data-read="${key}"]`);
+        const open = box.classList.toggle('open');
+        this.classList.toggle('open', open);
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
 });
 
-document.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('rt')) {
-        e.preventDefault();
-        e.target.click();
-    }
+/* Nút Instructions trên header: ẩn/hiện thanh hướng dẫn */
+const instrToggle = document.getElementById('instrToggle');
+if (instrToggle) instrToggle.addEventListener('click', function () {
+    const bar = document.getElementById('instruction-text');
+    const collapsed = bar.classList.toggle('collapsed');
+    this.classList.toggle('collapsed', collapsed);
+    this.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
 });
 
-document.addEventListener('dragstart', e => {
-    const t = e.target.closest && e.target.closest('.rt');
-    if (!t) return;
-    if (isLocked) { e.preventDefault(); return; }
-    roDrag = t;
-    t.classList.add('dragging');
-    if (e.dataTransfer) {
-        e.dataTransfer.effectAllowed = 'move';
-        try { e.dataTransfer.setData('text/plain', t.dataset.w); } catch (err) { /* trình duyệt cũ */ }
-    }
+/* Bấm nút để chọn / bỏ chọn */
+document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        if (isLocked) return;
+        const box = this.closest('.opt-box');
+        const wasSel = this.classList.contains('sel');
+        box.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel', 'ok', 'no'));
+        if (!wasSel) this.classList.add('sel');
+
+        const el = document.getElementById((box.dataset.p1 ? 'ans-' : 'r-') + (box.dataset.p1 || box.dataset.read));
+        el.className = 'q-answer';
+        el.classList.toggle('has-answer', !wasSel);
+        el.textContent = 'Đáp án của bạn: ' +
+            (wasSel ? '—' : this.querySelector('.opt-text').textContent);
+        updateProgress();
+    });
 });
-
-document.addEventListener('dragend', () => {
-    if (roDrag) roDrag.classList.remove('dragging');
-    roDrag = null;
-    document.querySelectorAll('.ro-line.over, .ro-bank.over').forEach(z => z.classList.remove('over'));
-});
-
-function roZone(e) {
-    if (!roDrag || isLocked) return null;
-    const z = e.target.closest('.ro-line, .ro-bank');
-    if (!z || z.closest('.ro-item') !== roDrag.closest('.ro-item')) return null;
-    return z;
-}
-
-rows1El.addEventListener('dragover', e => {
-    const z = roZone(e);
-    if (!z) return;
-    e.preventDefault();
-    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-    z.classList.add('over');
-});
-
-rows1El.addEventListener('dragleave', e => {
-    const z = e.target.closest && e.target.closest('.ro-line, .ro-bank');
-    if (z) z.classList.remove('over');
-});
-
-rows1El.addEventListener('drop', e => {
-    const z = roZone(e);
-    if (!z) return;
-    e.preventDefault();
-    z.classList.remove('over');
-    if (z.classList.contains('ro-line')) roLineInsert(z, roDrag, e.clientX, e.clientY);
-    else roBankInsert(roDrag, z);
-    roDrag.classList.remove('dragging');
-    updateProgress();
-});
-
-function getReorder(i) {
-    const item = document.querySelector('.ro-item[data-ro="' + i + '"]');
-    return item ? Array.from(item.querySelectorAll('.ro-line .rt')).map(t => t.dataset.w) : [];
-}
 
 /* ============================================================
-   PHẦN 5 – kéo thả thẻ (có thêm cách bấm–bấm cho cảm ứng)
+   PART 2 – kéo thả thẻ (có thêm cách bấm–bấm cho cảm ứng)
    ============================================================ */
 let dragCard = null;   // thẻ đang được kéo bằng chuột
 let pickCard = null;   // thẻ đã bấm chọn (dùng cho màn hình cảm ứng)
@@ -2689,7 +2769,7 @@ function syncBankHint() {
     const empty = !bankEl.querySelector('.ph-card');
     let hint = document.getElementById('bankEmpty');
     if (empty) {
-        if (hint) hint.remove();
+        if (hint) hint.remove();          // hết thẻ thì không cần nhắc nữa
     } else if (!hint) {
         hint = document.createElement('span');
         hint.id = 'bankEmpty';
@@ -2710,17 +2790,10 @@ function placeCard(card, drop) {
     if (from && from !== drop) card.remove();
     const old = drop.querySelector('.ph-card:not(.ghost)');
     if (old && old !== card) sendToBank(old);
-    drop.querySelector('.hint')?.remove();
+drop.querySelector('.hint')?.remove();
     drop.appendChild(card);
     card.classList.remove('sel', 'ok', 'no', 'right', 'ghost', 'dragging');
     if (pickCard === card) pickCard = null;
-    /* ô cũ của thẻ vừa chuyển đi thì hiện lại dòng gợi ý */
-    if (from && from !== drop && !from.querySelector('.ph-card') && !from.querySelector('.hint')) {
-        const h = document.createElement('span');
-        h.className = 'hint';
-        h.textContent = 'Kéo thẻ vào đây';
-        from.appendChild(h);
-    }
     replayAnim(card, 'pop');
     syncBankHint();
     updateProgress();
@@ -2730,6 +2803,7 @@ function placeCard(card, drop) {
 function resetMatch() {
     dragCard = null;
     pickCard = null;
+    document.querySelectorAll('.ph-card.dragging,.ph-card.sel').forEach(c => c.classList.remove('dragging', 'sel'));
     buildMatch();
     updateProgress();
 }
@@ -2755,7 +2829,7 @@ document.addEventListener('dragend', () => {
 
 listEl.addEventListener('dragover', e => {
     const drop = e.target.closest('.match-drop');
-    if (!drop || isLocked || !dragCard) return;
+    if (!drop || isLocked) return;
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
     drop.classList.add('over');
@@ -2774,28 +2848,6 @@ listEl.addEventListener('drop', e => {
     if (dragCard) placeCard(dragCard, drop);
 });
 
-/* Thả thẻ đã ghép trở lại hộp từ */
-bankEl.addEventListener('dragover', e => {
-    if (isLocked || !dragCard) return;
-    e.preventDefault();
-    bankEl.classList.add('over');
-});
-bankEl.addEventListener('dragleave', () => bankEl.classList.remove('over'));
-bankEl.addEventListener('drop', e => {
-    if (isLocked || !dragCard) return;
-    e.preventDefault();
-    bankEl.classList.remove('over');
-    const from = dragCard.closest('.match-drop');
-    if (from) {
-        sendToBank(dragCard);
-        const h = document.createElement('span');
-        h.className = 'hint';
-        h.textContent = 'Kéo thẻ vào đây';
-        from.appendChild(h);
-        updateProgress();
-    }
-});
-
 bankEl.addEventListener('click', e => {
     const c = e.target.closest('.ph-card');
     if (!c || isLocked) return;
@@ -2810,10 +2862,6 @@ listEl.addEventListener('click', e => {
     const drop = e.target.closest('.match-drop');
     if (!drop) return;
     const c = e.target.closest('.ph-card:not(.ghost)');
-    if (c && pickCard && pickCard !== c) {     // đang chọn một thẻ khác -> thay vào ô này
-        placeCard(pickCard, drop);
-        return;
-    }
     if (c) {                                  // bấm thẻ đã đặt -> trả về hộp từ
         sendToBank(c);
         const h = document.createElement('span');
@@ -2834,24 +2882,21 @@ function getMatch(i) {
 }
 
 /* ============================================================
-   Ô GÕ CHỮ (Phần 2, 3)  |  Ô CHỌN (Phần 4)
+   PHẦN 1, 5 – ô nhập chữ  |  PHẦN 4, 6, 7 – ô chọn
    ============================================================ */
 document.querySelector('main').addEventListener('input', function (e) {
-    if (e.target.matches('input[data-g], input[data-q]')) updateProgress();
+    if (e.target.matches('input[data-l], input[data-g]')) updateProgress();
 });
 document.querySelector('main').addEventListener('change', function (e) {
     if (e.target.matches('.link-select')) updateProgress();
 });
 
-function clearInputs(attr) {
-    document.querySelectorAll('input[' + attr + ']').forEach(inp => {
-        inp.value = '';
-        inp.classList.remove('ok', 'no');
-        const m = document.getElementById((attr === 'data-g' ? 'gmark-' : 'qmark-') + inp.getAttribute(attr));
-        if (m) { m.textContent = ''; m.className = 'mark'; }
-    });
+function clearSelects(part) {
+    document.querySelectorAll('select[data-sp="' + part + '"]').forEach(s => { s.value = ''; s.classList.remove('ok', 'no'); });
     updateProgress();
 }
+
+function refreshUsedWords() { /* không còn dùng ở bài này */ }
 
 /* ============================================================
    TIẾN ĐỘ
@@ -2870,6 +2915,7 @@ function countAnswered() {
 }
 
 function updateProgress() {
+    refreshUsedWords();
     const pct = Math.round(countAnswered() / TOTAL_ITEMS * 100);
     document.getElementById('progFill').style.width = pct + '%';
     document.querySelector('.prog-bg').classList.toggle('full', pct === 100);
@@ -2881,7 +2927,7 @@ function updateProgress() {
    ĐIỀU HƯỚNG
    ============================================================ */
 let currentPart = 1;
-const totalParts = 5;
+const totalParts = 8;
 
 function updateUI() {
     document.querySelectorAll('.test-section').forEach(s => s.classList.remove('active'));
@@ -2889,11 +2935,14 @@ function updateUI() {
     section.classList.add('active');
     replayAnim(section, 'anim-in');
 
-    const info = PART_INFO[currentPart];
+const info = PART_INFO[currentPart];
     document.getElementById('sec-name').innerText = info.name;
-    document.getElementById('q-count').innerText = info.count;
+    document.getElementById('q-count').innerText =
+        info.count;
     document.getElementById('instruction-text').innerText = info.ins;
 
+    /* Ảnh đầu / ảnh cuối của Phần 3 KHÔNG khoá nút điều hướng: bấm "→" ở ảnh cuối vẫn
+       sang Phần 4, bấm "←" ở ảnh đầu vẫn quay về Phần 2. */
     document.getElementById('prevBtn').disabled = (currentPart === 1);
     document.getElementById('nextBtn').disabled = (currentPart === totalParts);
 
@@ -2915,45 +2964,284 @@ function prev() {
 }
 
 /* ============================================================
+   AUDIO (Text-to-Speech)
+   ============================================================ */
+/* ============================================================
+   AUDIO (Text-to-Speech) – bật / tắt
+   ============================================================ */
+const DIALOGUE = [
+    "Welcome back to Hobby Hour. Today we're talking about the most popular hobbies around the world. Joining me is researcher Dan Miller. Dan, thanks for coming in.",
+    "Thanks for having me. We asked ten thousand people about their free time, and the results were really interesting.",
+    "Let's start the countdown. What's number five on the list?",
+    "Number five on the list is playing video games. More and more adults are doing it, not just kids.",
+    "I'm not surprised. What about collecting things? Do people still do that?",
+    "Yes, they do. Some people collect stamps and coins, but the most popular things to collect are records.",
+    "Records, wow! And what about cooking? I hear baking is popular.",
+    "It is. The most popular things to bake are cakes, and then bread and cookies.",
+    "What about music? Do many people play an instrument?",
+    "Many people play the guitar. It's much more popular than the piano or the drums.",
+    "So, what's the number one hobby?",
+    "The most popular hobby is reading. Almost half of the people we asked read every day.",
+    "Reading. Great. Thank you, Dan. That's all we have time for today."
+];
+
+const hasTTS = ('speechSynthesis' in window);
+let audioOn = false;      // đang phát hay không
+let audioLine = 0;        // dòng đang đọc
+let audioToken = 0;       // chống lỗi khi bấm nhanh liên tiếp
+
+/* Icon dùng currentColor nên tự đổi theo trạng thái của nút (design.md: 1 màu nhấn) */
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="3" fill="currentColor"/></svg>';
+const ICON_POP_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+const ICON_POP_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="#fff"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="#fff"/></svg>';
+
+/* --- Popup player (bấm loa): tạm dừng / tiếp tục, âm lượng, thời gian --- */
+let audioPaused = false;          // đang tạm dừng giữa hội thoại (popup)
+let audioVolume = 1;              // âm lượng 0..1, áp dụng từ câu TTS tiếp theo
+let audioStartedAt = 0;           // mốc bắt đầu đoạn đang phát (đồng hồ)
+let audioElapsedBefore = 0;       // số giây đã tích lũy trước đoạn đang phát
+let audioTimer = null;
+const AUDIO_TOTAL_SEC = Math.max(1, Math.round(DIALOGUE.join(' ').split(/\s+/).filter(Boolean).length / (150 * 0.92) * 60));
+
+function fmtAudioTime(s) {
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function audioElapsed() {
+    return audioElapsedBefore + ((audioOn && !audioPaused && audioStartedAt) ? (Date.now() - audioStartedAt) / 1000 : 0);
+}
+function refreshAudioTime() {
+    const el = document.getElementById('audioTime');
+    if (!el) return;
+    const elapsed = audioElapsed();
+    /* Chưa phát / đã phát xong: hiện tổng thời lượng như ảnh mẫu; đang phát/dừng giữa chừng: giờ đã trôi */
+    el.textContent = fmtAudioTime((!audioOn && !audioPaused && elapsed < 0.5) ? AUDIO_TOTAL_SEC : Math.min(elapsed, AUDIO_TOTAL_SEC));
+}
+function refreshAudioPop() {
+    const icon = document.getElementById('popPlayIcon');
+    if (icon) icon.innerHTML = (audioOn && !audioPaused) ? ICON_POP_PAUSE : ICON_POP_PLAY;
+    refreshAudioTime();
+}
+function startAudioClock() {
+    stopAudioClock();
+    audioTimer = setInterval(refreshAudioTime, 250);
+}
+function stopAudioClock() {
+    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+}
+function setVolume(v) {
+    audioVolume = Math.round(Math.min(1, Math.max(0, v)) * 100) / 100;
+    const slider = document.getElementById('volSlider');
+    if (slider) {
+        slider.value = String(Math.round(audioVolume * 100));
+        const pct = Math.round(audioVolume * 100);
+        slider.style.background = 'linear-gradient(90deg, var(--brand) ' + pct + '%, var(--gray-100) ' + pct + '%)';
+    }
+}
+function closeAudioPop() {
+    const pop = document.getElementById('audioPop');
+    if (pop) { pop.hidden = true; pop.setAttribute('aria-hidden', 'true'); }
+}
+function openTapescript() {
+    closeAudioPop();
+    const bd = document.getElementById('tapeBackdrop');
+    const body = document.getElementById('tapeBody');
+    if (!bd) return;
+    bd.hidden = false;
+    if (body) {
+        const speaking = body.querySelector('.tape-line.speaking');
+        body.scrollTop = (audioOn && speaking) ? Math.max(0, speaking.offsetTop - 10) : 0;
+    }
+    const closeBtn = document.getElementById('tapeClose');
+    if (closeBtn) closeBtn.focus();
+}
+function closeTapescript() {
+    const bd = document.getElementById('tapeBackdrop');
+    if (bd) bd.hidden = true;
+}
+
+function setAudioUI(playing) {
+    const btn = document.getElementById('audioBtn');
+    const icon = document.getElementById('audioIcon');
+    if (btn) {
+        btn.classList.toggle('playing', playing);
+        btn.title = playing ? 'Dừng đoạn hội thoại' : 'Phát đoạn hội thoại';
+        btn.setAttribute('aria-label', btn.title);
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    if (icon) icon.innerHTML = playing ? ICON_STOP : ICON_PLAY;
+    const st = document.getElementById('audioStatusText');
+    if (st) st.textContent = playing ? 'Playing' : 'Paused';
+    refreshAudioPop();
+}
+
+function highlightLine(i) {
+    const lines = document.querySelectorAll('.transcript .box p');
+    lines.forEach((p, k) => p.classList.toggle('speaking', k === i));
+    const tr = document.querySelector('.transcript');
+    if (tr && tr.open && lines[i] && lines[i].scrollIntoView) lines[i].scrollIntoView({ block: 'nearest' });
+    /* Đồng bộ highlight trong modal Tapescript (cuộn riêng khung xám, không cuộn trang nền) */
+    const tapeLines = document.querySelectorAll('.tape-line');
+    tapeLines.forEach((p, k) => p.classList.toggle('speaking', k === i));
+    const bd = document.getElementById('tapeBackdrop');
+    const tapeBody = document.getElementById('tapeBody');
+    if (bd && !bd.hidden && tapeBody && tapeLines[i]) {
+        tapeBody.scrollTop = Math.max(0, tapeLines[i].offsetTop - tapeBody.clientHeight / 2 + tapeLines[i].clientHeight / 2);
+    }
+}
+
+function clearHighlight() {
+    document.querySelectorAll('.transcript .box p.speaking, .tape-line.speaking').forEach(p => p.classList.remove('speaking'));
+}
+
+/* Bấm loa trên header: mở/đóng popup player; mở lần đầu (hoặc khi đã dừng hẳn) thì phát hội thoại */
+function toggleAudio() {
+    const pop = document.getElementById('audioPop');
+    if (!pop) { if (audioOn) stopAudio(); else startAudio(); return; }
+    const willOpen = pop.hidden;
+    pop.hidden = !willOpen;
+    pop.setAttribute('aria-hidden', String(!willOpen));
+    refreshAudioPop();
+    if (willOpen && !audioOn) startAudio();
+}
+
+/* Nút tròn trong popup: phát / tạm dừng tại chỗ */
+function togglePauseAudio() {
+    if (!audioOn) { startAudio(); return; }
+    if (audioPaused) {
+        audioPaused = false;
+        audioStartedAt = Date.now();
+        if (hasTTS) window.speechSynthesis.resume();
+        setAudioUI(true);
+        startAudioClock();
+    } else {
+        audioElapsedBefore = audioElapsed();
+        audioStartedAt = 0;
+        audioPaused = true;
+        if (hasTTS) window.speechSynthesis.pause();
+        setAudioUI(false);
+        stopAudioClock();
+    }
+    refreshAudioPop();
+}
+
+function startAudio() {
+    if (!hasTTS) {
+        alert('Trình duyệt của bạn không hỗ trợ phát audio. Hãy mở mục "Xem lại nội dung hội thoại".');
+        return;
+    }
+    stopAudio();
+    /* Không tự mở transcript nữa — người dùng bấm "View tapescript" trong popup khi muốn xem */
+    audioToken++;
+    audioOn = true;
+    audioPaused = false;
+    audioElapsedBefore = 0;
+    audioStartedAt = Date.now();
+    audioLine = 0;
+    setAudioUI(true);
+    startAudioClock();
+    speakLine();
+}
+
+function speakLine() {
+    if (!audioOn) return;
+    const token = audioToken;
+    if (audioLine >= DIALOGUE.length) { stopAudio(); return; }
+
+    const u = new SpeechSynthesisUtterance(DIALOGUE[audioLine]);
+    u.lang = 'en-US';
+    u.volume = audioVolume;
+    u.rate = 0.92;
+    u.pitch = (audioLine % 2 === 0) ? 1.15 : 0.9;
+    u.onend = function () {
+        if (token !== audioToken) return;
+        // Chrome đôi khi tự dừng sau ~15 giây (trừ khi người dùng đang tạm dừng ở popup)
+        if (window.speechSynthesis.paused && !audioPaused) window.speechSynthesis.resume();
+        audioLine++;
+        speakLine();
+    };
+    u.onerror = function () {
+        if (token !== audioToken) return;
+        audioLine++;
+        speakLine();
+    };
+    highlightLine(audioLine);
+    window.speechSynthesis.speak(u);
+}
+
+function stopAudio() {
+    audioOn = false;
+    audioPaused = false;
+    audioElapsedBefore = 0;
+    audioStartedAt = 0;
+    stopAudioClock();
+    audioToken++;
+    if (hasTTS) window.speechSynthesis.cancel();
+    clearHighlight();
+    setAudioUI(false);
+}
+
+/* Khởi tạo trạng thái nút */
+(function initAudioBtn() {
+    const btn = document.getElementById('audioBtn');
+    if (!hasTTS && btn) {
+        btn.disabled = true;
+        btn.title = 'Trình duyệt của bạn không hỗ trợ phát audio';
+    }
+    setAudioUI(false);
+    setVolume(1);
+})();
+
+/* --- Gắn sự kiện cho popup player --- */
+(function initAudioPop() {
+    const playBtn = document.getElementById('popPlayBtn');
+    if (playBtn) playBtn.addEventListener('click', togglePauseAudio);
+
+    const slider = document.getElementById('volSlider');
+    if (slider) slider.addEventListener('input', function () { setVolume(Number(this.value) / 100); });
+    const volDown = document.getElementById('volDown');
+    if (volDown) volDown.addEventListener('click', function () { setVolume(audioVolume - 0.1); });
+    const volUp = document.getElementById('volUp');
+    if (volUp) volUp.addEventListener('click', function () { setVolume(audioVolume + 0.1); });
+
+    const tapeBtn = document.getElementById('viewTapeBtn');
+    if (tapeBtn) tapeBtn.addEventListener('click', openTapescript);
+
+    const tapeClose = document.getElementById('tapeClose');
+    if (tapeClose) tapeClose.addEventListener('click', closeTapescript);
+    const tapeBackdrop = document.getElementById('tapeBackdrop');
+    if (tapeBackdrop) tapeBackdrop.addEventListener('click', function (e) {
+        if (e.target === tapeBackdrop) closeTapescript();
+    });
+
+    /* Bấm ra ngoài popup / nút loa thì đóng (audio vẫn tiếp tục nếu đang phát) */
+    document.addEventListener('click', function (e) {
+        const pop = document.getElementById('audioPop');
+        if (!pop || pop.hidden) return;
+        if (e.target.closest('#audioPop') || e.target.closest('#audioBtn')) return;
+        closeAudioPop();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeAudioPop(); closeTapescript(); }
+    });
+})();
+
+/* ============================================================
    BẢNG TỔNG HỢP – chấm điểm toàn bài & thống kê
    ============================================================ */
 const SUMMARY_ROWS = [
-    { name: 'GRAMMAR 1: Too, too much/many, (not) enough', range: '1–8' },
-    { name: 'GRAMMAR 2: First conditional', range: '9–16' },
-    { name: 'GRAMMAR 3: Adverbs of manner', range: '17–24' },
-    { name: 'VOCABULARY 1: Food', range: '25–32' },
-    { name: 'VOCABULARY 2: Sports', range: '33–40' }
+    { name: 'Listening', range: '1–5' },
+    { name: 'Vocabulary: free-time activities', range: '6–10' },
+    { name: 'Vocabulary: uncountable nouns', range: '11–15' },
+    { name: 'Vocabulary: transportation phrases', range: '16–20' },
+    { name: 'Grammar: -ing form and infinitive', range: '21–25' },
+    { name: 'Grammar: quantifiers', range: '26–30' },
+    { name: 'Functional language: asking for and giving opinions', range: '31–35' },
+    { name: 'Reading', range: '36–40' }
 ];
 
-/* ----- chấm phần sắp xếp từ (Phần 1) ----- */
-function gradeReorder(mark) {
-    let done = 0, answered = 0;
-    REORDER.forEach((words, i) => {
-        const mine = getReorder(i);
-        const full = mine.length === words.length;
-        const ok = full && mine.join(' ').toLowerCase() === words.join(' ').toLowerCase();
-        if (full) answered++;
-        if (ok) done++;
-        if (mark) {
-            const line = document.querySelector('.ro-item[data-ro="' + i + '"] .ro-line');
-            const el = document.getElementById('romark-' + i);
-            line.classList.remove('ok', 'no');
-            line.classList.add(ok ? 'ok' : 'no');
-            el.className = 'mark';
-            if (ok) {
-                el.textContent = '';
-                el.classList.add('ok');
-            } else {
-                el.textContent = (mine.length ? 'Đáp án của bạn: ' + roSentence(mine) : 'Chưa trả lời') +
-                    '  ·  Đáp án đúng: ' + roSentence(words);
-                el.classList.add('no');
-            }
-        }
-    });
-    return { done: done, answered: answered, total: REORDER.length };
-}
-
-/* ----- chấm các ô gõ chữ (Phần 2, 3) ----- */
+/* ----- chấm các ô nhập chữ (Phần 1, 5) ----- */
 function gradeInputs(attr, items, markPrefix, mark) {
     let done = 0, answered = 0;
     document.querySelectorAll('input[' + attr + ']').forEach(inp => {
@@ -2964,20 +3252,54 @@ function gradeInputs(attr, items, markPrefix, mark) {
         if (ok) done++;
         if (mark) {
             const el = document.getElementById(markPrefix + '-' + i);
-            const right = items[i - 1].show;
-            const typed = inp.value.trim();
+            const right = items[i - 1].keys[0];
             el.className = 'mark';
-            inp.classList.remove('ok', 'no');
-            inp.classList.add(ok ? 'ok' : 'no');
             if (!ok) inp.value = right;
-            if (ok) { el.textContent = ''; el.classList.add('ok'); }
-            else { el.textContent = (typed ? typed + '  ·  ' : '') + 'Đáp án đúng: ' + right; el.classList.add('no'); }
+            const isListeningInput = (typeof P1 !== 'undefined' && items === P1);
+            if (ok) { el.textContent = (isListeningInput ? 'Correct Answer: ' + right : ''); el.classList.add('ok'); }
+            else { el.textContent = isListeningInput ? ((val ? 'Your answer: ' + val + '  ·  ' : '') + 'Correct Answer: ' + right) : ((val ? val + '  ·  ' : '') + 'Đáp án đúng: ' + right); el.classList.add('no'); }
         }
     });
     return { done: done, answered: answered, total: items.length };
 }
 
-/* ----- chấm các ô chọn (Phần 4) ----- */
+/* ----- chấm các câu chọn đáp án bằng nút (Phần 2, 8) ----- */
+function gradeMC(list, mark) {
+    let done = 0, answered = 0;
+    list.forEach(item => {
+        const box = document.querySelector('.opt-box[data-read="' + item.num + '"]');
+        const selBtn = box.querySelector('.opt-btn.sel');
+        const val = selBtn ? selBtn.dataset.value : '';
+        const ok = val === item.answer;
+        if (val) answered++;
+        if (ok) done++;
+        if (mark) {
+            const chosen = selBtn ? selBtn.querySelector('.opt-text').textContent : '';
+            const right = box.querySelector('.opt-btn[data-value="' + item.answer + '"] .opt-text');
+            const el = document.getElementById('r-' + item.num);
+            el.className = 'q-answer';
+            const isListening = (typeof MC1 !== 'undefined' && list === MC1);
+            if (ok) {
+                el.textContent = isListening ? 'Correct Answer: ' + right.textContent : '✔ Đáp án của bạn: ' + chosen;
+                el.classList.add('ok');
+            } else if (val) {
+                el.textContent = isListening ? 'Your answer: ' + chosen + '  ·  Correct Answer: ' + right.textContent : '✘ Đáp án của bạn: ' + chosen + '  ·  Đáp án đúng: ' + right.textContent;
+                el.classList.add('no');
+            } else {
+                el.textContent = isListening ? 'Correct Answer: ' + right.textContent : '→ Đáp án đúng: ' + right.textContent;
+                el.classList.add('ok');
+            }
+            box.querySelectorAll('.opt-btn').forEach(b => {
+                b.classList.remove('ok', 'no');
+                if (b.dataset.value === item.answer) b.classList.add('ok');
+                else if (b.dataset.value === val) b.classList.add('no');
+            });
+        }
+    });
+    return { done: done, answered: answered, total: list.length };
+}
+
+/* ----- chấm các ô chọn (Phần 4, 6, 7) ----- */
 function gradeSelects(part, mark) {
     let done = 0, answered = 0;
     const set = SEL[part];
@@ -2995,7 +3317,7 @@ function gradeSelects(part, mark) {
     return { done: done, answered: answered, total: set.items.length };
 }
 
-/* ----- chấm phần kéo thả (Phần 5) ----- */
+/* ----- chấm phần kéo thả (Phần 3) ----- */
 function gradeMatch(mark) {
     let done = 0, answered = 0;
     MATCH.forEach((item, i) => {
@@ -3027,15 +3349,18 @@ function gradeMatch(mark) {
 }
 
 /* Chấm toàn bài.
-   mark = true  -> tô màu ngay trên đề (dùng khi nộp bài)
+   mark = true  -> tô xanh/đỏ ngay trên đề (dùng khi nộp bài)
    mark = false -> chỉ tính, không thay đổi hiển thị (dùng cho bảng tổng hợp) */
 function collectResults(mark) {
     return [
-        gradeReorder(mark),                          // Phần 1
-        gradeInputs('data-g', TYPE2, 'gmark', mark), // Phần 2
-        gradeInputs('data-q', TYPE3, 'qmark', mark), // Phần 3
+        gradeInputs('data-l', P1, 'lmark', mark),   // Phần 1
+        gradeMC(MC2, mark),                          // Phần 2
+        gradeMatch(mark),                            // Phần 3
         gradeSelects(4, mark),                       // Phần 4
-        gradeMatch(mark)                             // Phần 5
+        gradeInputs('data-g', P5, 'gmark', mark),   // Phần 5
+        gradeSelects(6, mark),                       // Phần 6
+        gradeSelects(7, mark),                       // Phần 7
+        gradeMC(READ, mark)                          // Phần 8
     ];
 }
 
@@ -3054,12 +3379,16 @@ function questionStates() {
         const el = document.querySelector('input[' + attr + '="' + (i + 1) + '"]');
         return !!(el && el.value.trim());
     });
+    const mc = list => list.map(it => !!document.querySelector('.opt-box[data-read="' + it.num + '"] .opt-btn.sel'));
     return [
-        REORDER.map((w, i) => getReorder(i).length === w.length),
-        inp('data-g', TYPE2.length),
-        inp('data-q', TYPE3.length),
+        inp('data-l', P1.length),
+        mc(MC2),
+        MATCH.map((_, i) => !!getMatch(i)),
         sel(4),
-        MATCH.map((_, i) => !!getMatch(i))
+        inp('data-g', P5.length),
+        sel(6),
+        sel(7),
+        mc(READ)
     ];
 }
 
@@ -3126,7 +3455,7 @@ function closeMoreMenu() {
 function exitTest() {
     closeMoreMenu();
     if (confirm('Bạn có chắc muốn thoát khỏi bài thi? Kết quả làm bài sẽ không được lưu.')) {
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
     }
 }
 document.addEventListener('click', function (e) {
@@ -3152,12 +3481,8 @@ document.addEventListener('keydown', function (e) {
 function setLocked(on) {
     isLocked = on;
     document.getElementById('lockBanner').classList.toggle('show', on);
-    document.querySelectorAll('main input, main select, main button')
+ document.querySelectorAll('main input, main select, main button')
         .forEach(el => { el.disabled = on; });
-    document.querySelectorAll('main .rt').forEach(el => {
-        el.setAttribute('draggable', on ? 'false' : 'true');
-        el.setAttribute('aria-disabled', on ? 'true' : 'false');
-    });
     const main = document.querySelector('main');
     main.classList.toggle('locked', on);
     main.classList.toggle('marked', on);
@@ -3171,25 +3496,36 @@ function setLocked(on) {
 
 function resetTest() {
     setLocked(false);
+    stopAudio();
 
-    /* Phần 1 – dựng lại thẻ, xoá dấu chấm */
-    buildReorder();
+    /* Phần 2 & 8 – bỏ chọn, đóng khung, xoá kết quả */
+    document.querySelectorAll('.opt-box').forEach(box => {
+        box.classList.remove('open');
+        box.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel', 'ok', 'no'));
+    });
+    document.querySelectorAll('.opt-toggle').forEach(tg => {
+        tg.classList.remove('open');
+        tg.setAttribute('aria-expanded', 'false');
+    });
+    document.querySelectorAll('.q-answer').forEach(el => {
+        el.className = 'q-answer';
+        el.textContent = 'Đáp án của bạn: —';
+    });
 
-    /* Phần 5 – kéo thả */
+    /* Phần 3 */
     resetMatch();
 
-    /* Phần 2 & 3 – ô gõ chữ */
-    document.querySelectorAll('input[data-g], input[data-q]').forEach(inp => {
+    /* Phần 1 & 5 – ô nhập chữ */
+    document.querySelectorAll('input[data-l], input[data-g]').forEach(inp => {
         inp.value = '';
-        inp.classList.remove('ok', 'no');
-        const m = document.getElementById(inp.dataset.g ? 'gmark-' + inp.dataset.g : 'qmark-' + inp.dataset.q);
+        const m = document.getElementById(inp.dataset.l ? 'lmark-' + inp.dataset.l : 'gmark-' + inp.dataset.g);
         if (m) { m.textContent = ''; m.className = 'mark'; }
     });
 
-    /* Phần 4 – ô chọn */
+    /* Phần 4, 6, 7 – ô chọn */
     document.querySelectorAll('.link-select').forEach(sel => { sel.value = ''; sel.classList.remove('ok', 'no'); });
 
-    /* Đặt lại đồng hồ */
+/* Đặt lại đồng hồ */
     testStarted = true;
     timeLeft = 45 * 60;
     timerEl.innerText = '45:00';
@@ -3197,6 +3533,7 @@ function resetTest() {
 
     /* Về lại phần 1 */
     currentPart = 1;
+    selectedWord = null;
     updateUI();
     updateProgress();
     document.getElementById('overlay').classList.remove('show');
@@ -3224,7 +3561,7 @@ function submitTest() {
     else msg.textContent = 'Cần luyện tập thêm. Đáp án đúng được đánh dấu trên đề.';
 
     try { CK.recordHistory({ total: TOTAL_ITEMS, correct: score }, {
-      slug: 'anh-van-2', part: 'extra-unit-09', partName: 'Extra Activities Unit 9',
+      slug: 'anh-van-2', part: 'unit-08', partName: 'Unit 8',
       subject: 'ANH VĂN 2', cat: 'ANH VĂN', catName: 'Anh văn'
     }); } catch(e) {}
     renderSummary(stats);
@@ -3241,9 +3578,10 @@ function animateNumber(el, target, total) {
         const eased = 1 - Math.pow(1 - p, 3);
         el.innerText = Math.round(target * eased) + '/' + total;
         if (p < 1) requestAnimationFrame(step);
-        else el.innerText = target + '/' + total;
     })(t0);
 }
+
+
 
 function closeModal() {
     document.getElementById('overlay').classList.remove('show');
@@ -3281,17 +3619,7 @@ setInterval(() => {
    KHỞI ĐỘNG
    ============================================================ */
 updateUI();
-updateProgress();
-
-</script>
-<script>
-/* Nút Instructions trên header: ẩn/hiện thanh hướng dẫn */
-const instrToggle = document.getElementById('instrToggle');
-if (instrToggle) instrToggle.addEventListener('click', function () {
-    const bar = document.getElementById('instruction-text');
-    const collapsed = bar.classList.toggle('collapsed');
-    this.classList.toggle('collapsed', collapsed);
-    this.setAttribute('aria-expanded', collapsed ? 'false' : 'tru
+updatePro
 <script>
 /* nút lên đầu trang */
 (function(){
@@ -3362,14 +3690,13 @@ if (instrToggle) instrToggle.addEventListener('click', function () {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    navigator.serviceWorker.register("../sw.js").catch((err) => {
       console.warn("Service worker registration failed:", err);
     });
   });
 }
 </script>
-e');
-});
+gress();
 
 </script>
 </body>

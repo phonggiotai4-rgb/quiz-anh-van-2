@@ -1920,7 +1920,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="page">
 
 <header class="bar">
-    <a class="bar-back" href="index.html" title="Quay lại trang Anh văn 2">
+    <a class="bar-back" href="../index.html" title="Quay lại trang Anh văn 2">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Anh văn 2</span>
     </a>
@@ -2073,7 +2073,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="app" id="testApp" hidden>
 <header>
     <div class="hdr-left">
-        <a class="back-btn" href="index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
+        <a class="back-btn" href="../index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <button class="instr-toggle" id="instrToggle" type="button" aria-expanded="true" aria-controls="instruction-text" title="Ẩn/hiện hướng dẫn">Instructions<span class="instr-caret" aria-hidden="true"></span></button>
@@ -2765,7 +2765,7 @@ function closeMoreMenu() {
 function exitTest() {
     closeMoreMenu();
     if (confirm('Bạn có chắc muốn thoát khỏi bài thi? Kết quả làm bài sẽ không được lưu.')) {
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
     }
 }
 document.addEventListener('click', function (e) {
@@ -2997,7 +2997,7 @@ updatePro
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    navigator.serviceWorker.register("../sw.js").catch((err) => {
       console.warn("Service worker registration failed:", err);
     });
   });

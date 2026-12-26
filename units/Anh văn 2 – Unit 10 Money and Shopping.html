@@ -247,17 +247,17 @@ th{background:var(--sof)}
   .hero .ov{position:static;background:#0F5C52}
 }
 </style>
-<link rel="icon" href="icon-192.png" type="image/png" />
-<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="../icon-192.png" type="image/png" />
+<link rel="manifest" href="../manifest.json" />
 <meta name="theme-color" content="#0F5C52" />
-<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="../icon-192.png" />
 <meta name="apple-mobile-web-app-title" content="Anh Văn 2" />
 </head>
 <body>
 <header class="top" id="hd"><div id="sp"></div><div class="wrap">
-<a class="brand" href="index.html" title="Về trang chủ" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21C4 15 3 9 7 6.5c2.5-1.5 4.5 0 5 1.5.5-1.5 2.5-3 5-1.5 4 2.5 3 8.5-5 14.5z"/></svg><span>Unit 10 <small>Money and Shopping</small></span></a>
+<a class="brand" href="../index.html" title="Về trang chủ" style="text-decoration:none;color:inherit"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21C4 15 3 9 7 6.5c2.5-1.5 4.5 0 5 1.5.5-1.5 2.5-3 5-1.5 4 2.5 3 8.5-5 14.5z"/></svg><span>Unit 10 <small>Money and Shopping</small></span></a>
 <nav class="pill" id="pill"></nav>
-<a class="tbtn" href="index.html" aria-label="Về trang chủ" title="Trang chủ" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+<a class="tbtn" href="../index.html" aria-label="Về trang chủ" title="Trang chủ" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
 <button class="tbtn" data-act="theme" aria-label="Đổi giao diện sáng/tối" id="thm"></button>
 </div></header>
 <main class="wrap" id="view"></main>
@@ -885,7 +885,7 @@ try {
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
   });
 }
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Bài Kiểm Tra Tiếng Anh – Extra Activities - Unit 10</title>
+<title>Bài Kiểm Tra Tiếng Anh – Extra Activities - Unit 11</title>
 <link rel="stylesheet" href="../assets/fonts/988a43a7e4.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1537,7 +1537,7 @@ flex-shrink: 0;
     .summary-panel .summary-actions { margin-top: 8px; }
 
 
-    /* ---------- Extra Activities - Unit 10: bổ sung ---------- */
+    /* ---------- Extra Activities - Unit 11: bổ sung ---------- */
     .g-post { font-size: 15px; color: var(--text); }
     .mc-list { max-width: 760px; margin: 0 auto; }
     .hdr-right { display: flex; align-items: center; gap: 8px; }
@@ -1713,14 +1713,17 @@ flex-shrink: 0;
         .q-card, .check-row, .match-row, .opt-btn, .read-passage { background: rgba(255,255,255,.90) !important; }
     }
 
-    /* ---------- Extra Activities - Unit 10: ô gõ chữ, ô chọn ---------- */
+    /* ---------- Extra Activities - Unit 11: ô gõ chữ, ô chọn ---------- */
     .g-hint { font-weight: 700; color: var(--text); }
     #part1 .g-list { max-width: 900px; margin: 0 auto; }
-    #part1 .g-inline input { width: 170px; }
+    #part1 .g-inline input { width: 280px; max-width: 100%; }
+    #part2 .g-list { flex: 1; min-width: 0; max-width: none; margin: 0; }
+    #part2 .g-list .g-row { margin: 0 0 14px; max-width: none; }
+    #part2 .g-inline input { width: 210px; max-width: 100%; }
     .wordbox .wb-item { cursor: default; }
     .wordbox .wb-item:hover { background: transparent; }
-    #part2 .link-select, #part3 .link-select, #part4 .link-select { min-width: 130px; }
-    #part2 .link-rows, #part3 .link-rows { max-width: 900px; margin: 0 auto; }
+    #part4 .link-select, #part5 .link-select { min-width: 130px; }
+    #part5 .link-rows { max-width: 900px; margin: 0 auto; }
     #part4 .link-rows { flex: 1; min-width: 0; max-width: none; margin: 0; }
     .g-inline input:disabled, .link-select:disabled { opacity: 1; color: var(--brand-deep); -webkit-text-fill-color: var(--brand-deep); }
     .g-inline input.ok { border-color: var(--brand); background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
@@ -1950,7 +1953,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="page">
 
 <header class="bar">
-    <a class="bar-back" href="index.html" title="Quay lại trang Anh văn 2">
+    <a class="bar-back" href="../index.html" title="Quay lại trang Anh văn 2">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Anh văn 2</span>
     </a>
@@ -1980,7 +1983,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
           </g>
         </svg>
 
-        <h1 class="title">Extra Activities - Unit 10</h1>
+        <h1 class="title">Extra Activities - Unit 11</h1>
         <p class="subtitle">Thời gian làm bài: 45 phút</p>
 
         <div class="notice" role="note">
@@ -2036,7 +2039,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
         </g>
       </svg>
 
-      <h1 class="title">Extra Activities - Unit 10</h1>
+      <h1 class="title">Extra Activities - Unit 11</h1>
       <p class="subtitle">Thời gian làm bài: 45 phút</p>
 
       <div class="checks">
@@ -2103,7 +2106,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="app" id="testApp" hidden>
 <header>
     <div class="hdr-left">
-        <a class="back-btn" href="index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
+        <a class="back-btn" href="../index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <button class="instr-toggle" id="instrToggle" type="button" aria-expanded="true" aria-controls="instruction-text" title="Ẩn/hiện hướng dẫn">Instructions<span class="instr-caret" aria-hidden="true"></span></button>
@@ -2123,7 +2126,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     </button>
   </div>
 
-<div class="instruction-bar" id="instruction-text">Complete the sentences with the correct form of the verbs in parentheses.</div>
+<div class="instruction-bar" id="instruction-text">Complete the sentences with the active or passive form of the verbs in parentheses.</div>
 
 <div class="lock-banner" id="lockBanner">
     <div class="lock-wrap">
@@ -2140,11 +2143,20 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     </div>
 
     <div id="part2" class="test-section">
-        <div class="link-rows" id="rows2"></div>
+        <div class="split-wrap">
+            <div class="wordbox">
+                <div class="wb-items" id="wb2"></div>
+                <button class="wb-close" title="Xoá tất cả" onclick="clearInputs('data-q')">&#10005;</button>
+            </div>
+            <div class="g-list" id="rows2"></div>
+        </div>
     </div>
 
     <div id="part3" class="test-section">
-        <div class="link-rows" id="rows3"></div>
+        <div class="match-wrap">
+            <div class="match-bank" id="matchBank"></div>
+            <div class="match-list" id="matchList"></div>
+        </div>
     </div>
 
     <div id="part4" class="test-section">
@@ -2158,10 +2170,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     </div>
 
     <div id="part5" class="test-section">
-        <div class="match-wrap">
-            <div class="match-bank" id="matchBank"></div>
-            <div class="match-list" id="matchList"></div>
-        </div>
+        <div class="link-rows" id="rows5"></div>
     </div>
 
   </div>
@@ -2175,7 +2184,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     <button class="sum-handle" onclick="closeSummary()" title="Thu gọn" aria-label="Thu gọn bảng tổng hợp">&#8594;</button>
     <div class="sum-top">
         <h3 class="sum-title">Bảng tổng hợp</h3>
-        <div class="sum-sub" id="sumSub">Extra Activities - Unit 10</div>
+        <div class="sum-sub" id="sumSub">Extra Activities - Unit 11</div>
     </div>
     <div class="summary-body">
         <div id="sumRows"></div>
@@ -2194,7 +2203,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
         <span id="progText">Đã làm 0%</span>
     </div>
     <div class="nav">
-        <span id="sec-name">GRAMMAR 1: Second conditional</span>
+        <span id="sec-name">GRAMMAR 1: Passives</span>
         <span class="nav-sep">|</span>
         <button class="nav-btn" id="prevBtn" onclick="prev()" title="Trước" aria-label="Câu trước">&#8592;</button>
         <span id="q-count">Câu hỏi 1-8 của 40</span>
@@ -2323,80 +2332,79 @@ let isLocked = false;   // true sau khi nộp bài -> khoá, không sửa đư�
 
 /* Phần 1 – GRAMMAR 1: gõ chữ giữa câu. keys = dạng đã chuẩn hoá (n't -> not, 'd -> would). hintEnd: gợi ý nằm cuối câu như trong đề */
 const TYPE1 = [
-    { before: "If I", hint: "be", hintEnd: true, after: "you, I'd tell the truth.", show: "were", keys: ["were", "was"] },
-    { before: "How", hint: "you / feel", after: "if you did an interview on TV?", show: "would you feel", keys: ["would you feel"] },
-    { before: "If we", hint: "not / have", hintEnd: true, after: "rush hour, my trip to work would take just 20 minutes.", show: "didn't have", keys: ["did not have"] },
-    { before: "If I trained more at tennis, I", hint: "not / lose", hintEnd: true, after: "so many games.", show: "wouldn't lose", keys: ["would not lose"] },
-    { before: "The road would be safer for everyone if they", hint: "build", hintEnd: true, after: "a bike lane here.", show: "built", keys: ["built"] },
-    { before: "If I got stuck in an elevator, I", hint: "not / worry", hintEnd: true, after: ". They usually rescue you quickly.", show: "wouldn't worry", keys: ["would not worry"] },
-    { before: "If you", hint: "win", hintEnd: true, after: "a trip to go anywhere in the world, where would you go?", show: "won", keys: ["won"] },
-    { before: "If David lived here, they", hint: "invite", hintEnd: true, after: "him to the party tomorrow night.", show: "would invite", keys: ["would invite"] }
+    { before: "Thanks for looking after my cat next week. She", hint: "feed", hintEnd: true, after: "twice a day, in the morning and in the afternoon.", show: "needs to be fed", keys: ["needs to be fed"] },
+    { before: "My back often", hint: "hurt", hintEnd: true, after: "after I work on the computer.", show: "hurts", keys: ["hurts"] },
+    { before: "What time", hint: "the mail usually / deliver", after: "here? Morning or afternoon?", show: "is the mail usually delivered", keys: ["is the mail usually delivered"] },
+    { before: "I'm very sorry, but refunds", hint: "not / accept", hintEnd: true, after: "at this store.", show: "are not accepted", keys: ["are not accepted"] },
+    { before: "I", hint: "teach", hintEnd: true, after: "to play chess when I was in elementary school.", show: "was taught", keys: ["was taught"] },
+    { before: "Who", hint: "this photo / take", after: "by?", show: "was this photo taken", keys: ["was this photo taken"] },
+    { before: "Charlie", hint: "lend", hintEnd: true, after: "me $15 last week.", show: "lent", keys: ["lent"] },
+    { before: "The announcement", hint: "make", hintEnd: true, after: "two days ago.", show: "was made", keys: ["was made"] }
 ];
 
-/* Phần 5 – VOCABULARY 2: kéo thả ghép nửa câu */
+/* Phần 2 – GRAMMAR 2: hộp từ + gõ chữ giữa câu ('used to' + từ trong hộp) */
+const WORDS2 = ['bake', 'be', 'earn', 'go', 'play', 'study', 'send', 'watch'];
+const TYPE2 = [
+    { before: "We", hint: "", after: "that TV show, but it became really silly, and we stopped. (+)", show: "used to watch", keys: ["used to watch"] },
+    { before: "They", hint: "", after: "board games, but they love them now. (-)", show: "didn't use to play", keys: ["did not use to play"] },
+    { before: "How much", hint: "you", after: "on your old job? (?)", show: "did you use to earn", keys: ["did you use to earn"] },
+    { before: "When she was in college, Dolores", hint: "", after: "for her exams all night. (+)", show: "used to study", keys: ["used to study"] },
+    { before: "I", hint: "", after: "afraid of flying, but then I had a very bad flight, and now I hate it. (-)", show: "didn't use to be", keys: ["did not use to be"] },
+    { before: "Dad,", hint: "you", after: "letters to your friends when you were a teenager? (?)", show: "did you use to send", keys: ["did you use to send"] },
+    { before: "Georgia", hint: "", after: "hiking, but now she spends every weekend in the moutains. (-)", show: "didn't use to go", keys: ["did not use to go"] },
+    { before: "My grandma was a great cook. She always", hint: "", after: "me a cake for my birthday. (+)", show: "used to bake", keys: ["used to bake"] }
+];
+
+/* Phần 3 – GRAMMAR 3: kéo thả ghép nửa câu */
 const MATCH = [
-    { word: "This job has a low salary.", answer: "You won't earn very much." },
-    { word: "Don't buy your own ski boots", answer: "You're wasting your money because you can rent them." },
-    { word: "Be careful if you use a foreign credit card.", answer: "They may charge you a fee." },
-    { word: "Good job! You've bought an apartment.", answer: "You finally own your own home." },
-    { word: "You shouldn't spend all your money.", answer: "It's a good idea to save some." },
-    { word: "This furniture isn't very valuable.", answer: "It isn't worth much." },
-    { word: "I know you love that car.", answer: "However, you really can't afford it." },
-    { word: "Can I borrow $10?", answer: "I'll pay you back tomorrow." }
+    { word: "All the plants died, so", answer: "we went to the plant store to buy new ones." },
+    { word: "All the plants died because", answer: "we hadn't watered them." },
+    { word: "I had breakfast on my own because", answer: "my roommates had gone to work." },
+    { word: "I had breakfast, and then", answer: "I went to work with my roommate." },
+    { word: "Carlos didn't take any money out at the bank, so", answer: "he paid with his credit card." },
+    { word: "We were very tired, so", answer: "we took a nap." },
+    { word: "We were extremely tired because", answer: "we hadn't slept all night." },
+    { word: "Carlos couldn't take any money out at the bank because", answer: "the cash machine was broken." }
 ];
 const MATCH_ENDINGS = MATCH.map(m => m.answer);
 MATCH.forEach(m => { m.options = MATCH_ENDINGS; });
 
-/* Phần 2, 3, 4 – ô chọn (select). Mỗi câu có danh sách lựa chọn riêng (opts) */
-const SO_SUCH = ['so', 'such', 'such a', 'such an'];
+/* Phần 4, 5 – ô chọn (select). Mỗi câu có danh sách lựa chọn riêng (opts) */
 const SEL = {
-    2: {
-        words: SO_SUCH,
+    4: {
+        words: ['loose', 'leather', 'casual', 'synthetic', 'tight', 'plain', 'wool', 'stylish'],
         items: [
-            { before: "Hiro is", after: "careless person! He makes lots of silly mistakes.", answer: 'such a' },
-            { before: "The kitchen is", after: "dirty. We have to clean it today!", answer: 'so' },
-            { before: "Wow! These are", after: "delicious olives. Would you like to try them?", answer: 'such' },
-            { before: "It was", after: "nice day yesterday!", answer: 'such a' },
-            { before: "Don't be", after: "selfish. You only think of yourself.", answer: 'so' },
-            { before: "I have", after: "exciting news! Sit down, and I'll tell you.", answer: 'such' },
-            { before: "You look", after: "different from your sister.", answer: 'so' },
-            { before: "This is", after: "amazing book. You'll love it!", answer: 'such an' }
+            { before: "This", after: "belt is a bit old, but I still love it.", opts: ['leather', 'wool', 'loose', 'casual'], answer: 'leather' },
+            { before: "I want to make a sweater, so I need to buy some", after: ".", opts: ['wool', 'loose', 'stylish', 'tight'], answer: 'wool' },
+            { before: "I've lost a lot of weight, and now all my clothes feel very", after: ".", opts: ['loose', 'wool', 'leather', 'tight'], answer: 'loose' },
+            { before: "Andrew loves fashion, so he always wears", after: "clothes.", opts: ['stylish', 'plain', 'loose', 'wool'], answer: 'stylish' },
+            { before: "The small top is too", after: ", so I'm going to try on the medium.", opts: ['tight', 'loose', 'leather', 'wool'], answer: 'tight' },
+            { before: "We're just going to a beach party, so we can wear", after: "clothes.", opts: ['casual', 'wool', 'leather', 'synthetic'], answer: 'casual' },
+            { before: "My husband said he wanted a", after: "shirt, so I bought him a pink one. At least it has some color!", opts: ['plain', 'leather', 'wool', 'synthetic'], answer: 'plain' },
+            { before: "Our company doesn't use any natural products. All our clothes are made from", after: "materials.", opts: ['synthetic', 'wool', 'leather', 'loose'], answer: 'synthetic' }
         ]
     },
-    3: {
+    5: {
         words: [],
         items: [
-            { before: "", after: "called you, but she didn't leave a message.", opts: ['Somebody', 'Nobody', 'Anybody'], answer: 'Somebody' },
-            { before: "Kevin can't find his keys. He's looked", after: ".", opts: ['everywhere', 'everything', 'anything'], answer: 'everywhere' },
-            { before: "I want to cook my girlfriend", after: "nice for dinner. Any ideas?", opts: ['something', 'nothing', 'somewhere'], answer: 'something' },
-            { before: "Don't throw the garbage out tonight. There's", after: "in it.", opts: ['nothing', 'nowhere', 'anywhere'], answer: 'nothing' },
-            { before: "", after: "in my family helps with the housework. We all do it together.", opts: ['Everybody', 'Nobody', 'Everywhere'], answer: 'Everybody' },
-            { before: "We never go", after: "on vacation. I'm dreaming of a trip to another country!", opts: ['anywhere', 'nowhere', 'anything'], answer: 'anywhere' },
-            { before: "We didn't know", after: "at the party - not one person!", opts: ['anyone', 'no one', 'anywhere'], answer: 'anyone' },
-            { before: "There is", after: "for visitors to stay in my hometown. There's not one hotel.", opts: ['nowhere', 'everywhere', 'anywhere'], answer: 'nowhere' }
-        ]
-    },
-    4: {
-        words: ['bargain', 'loan', 'rent', 'account', 'tax', 'receipt', 'salary', 'currency'],
-        items: [
-            { before: "Stuart gets a", after: "in his new job, so he gets the same pay every month.", opts: ['salary', 'receipt', 'currency', 'account'], answer: 'salary' },
-            { before: "The", after: "on our apartment is too high. It's because we live downtown.", opts: ['rent', 'receipt', 'currency', 'bargain'], answer: 'rent' },
-            { before: "We're asking the bank for a", after: "to buy a new car.", opts: ['loan', 'salary', 'receipt', 'currency'], answer: 'loan' },
-            { before: "The", after: "of Canada is the Canadian dollar.", opts: ['currency', 'rent', 'receipt', 'loan'], answer: 'currency' },
-            { before: "It cost $2,000 to repair our bathroom, plus 8%", after: "!", opts: ['tax', 'salary', 'receipt', 'currency'], answer: 'tax' },
-            { before: "I want to return these boots to the store, but I've lost the", after: "!", opts: ['receipt', 'rent', 'salary', 'loan'], answer: 'receipt' },
-            { before: "This bike's $500 online, but it's in my local bike shop for $250 - what a", after: "!", opts: ['bargain', 'loan', 'tax', 'rent'], answer: 'bargain' },
-            { before: "I only have $3.50 in my bank", after: ". I need to earn some money fast!", opts: ['account', 'tax', 'receipt', 'currency'], answer: 'account' }
+            { before: "Eva is a professor. She specializes", after: "the history of Peru.", opts: ['in', 'for', 'about', 'with'], answer: 'in' },
+            { before: "They're hoping", after: "nice weather for their wedding day.", opts: ['for', 'in', 'with', 'about'], answer: 'for' },
+            { before: "When are you going to apply", after: "that job?", opts: ['for', 'in', 'with', 'about'], answer: 'for' },
+            { before: "You can't compare your life", after: "your parents' lives.", opts: ['with', 'for', 'in', 'about'], answer: 'with' },
+            { before: "Poor Cesar has stuffered", after: "headaches for years.", opts: ['from', 'for', 'in', 'about'], answer: 'from' },
+            { before: "I'm worried", after: "my brother. He's very unhappy at the moment.", opts: ['about', 'from', 'in', 'with'], answer: 'about' },
+            { before: "Sven has finally succeeded", after: "getting his driving license!", opts: ['in', 'for', 'with', 'about'], answer: 'in' },
+            { before: "We've waited ages", after: "the ferry.", opts: ['for', 'in', 'with', 'about'], answer: 'for' }
         ]
     }
 };
 
 const PART_INFO = {
-    1: { name: 'GRAMMAR 1: Second conditional', count: 'Câu hỏi 1-8 của 40', ins: 'Complete the sentences with the correct form of the verbs in parentheses.' },
-    2: { name: 'GRAMMAR 2: So and such', count: 'Câu hỏi 9-16 của 40', ins: "Complete the sentences with 'so', 'such', or 'such a/an'." },
-    3: { name: 'GRAMMAR 3: Indefinite pronouns', count: 'Câu hỏi 17-24 của 40', ins: 'Complete the sentences.' },
-    4: { name: 'VOCABULARY 1: Money nouns', count: 'Câu hỏi 25-32 của 40', ins: 'Use the words in the box to complete the sentences.' },
-    5: { name: 'VOCABULARY 2: Money verbs', count: 'Câu hỏi 33-40 của 40', ins: 'Match the parts of the sentence.' }
+    1: { name: 'GRAMMAR 1: Passives', count: 'Câu hỏi 1-8 của 40', ins: 'Complete the sentences with the active or passive form of the verbs in parentheses.' },
+    2: { name: 'GRAMMAR 2: Used to', count: 'Câu hỏi 9-16 của 40', ins: "Complete the sentences with the affirmative (+), negative (–), or question (?) form of 'used to' and a word in the box." },
+    3: { name: 'GRAMMAR 3: Past perfect', count: 'Câu hỏi 17-24 của 40', ins: 'Match the parts of the sentence.' },
+    4: { name: 'VOCABULARY 1: Describing clothes', count: 'Câu hỏi 25-32 của 40', ins: 'Complete the sentences with the words in the box.' },
+    5: { name: 'VOCABULARY 2: Verbs and dependent prepositions', count: 'Câu hỏi 33-40 của 40', ins: 'Choose the correct words to complete the sentences.' }
 };
 
 /* ============================================================
@@ -2463,11 +2471,16 @@ function buildSelects(part) {
     }).join('');
 }
 
+function buildWordBox2() {
+    document.getElementById('wb2').innerHTML = WORDS2.map(w => '<span class="wb-item">' + w + '</span>').join('');
+}
+
 buildInputs('rows1', TYPE1, 'data-g', 'gmark');
-buildSelects(2);
-buildSelects(3);
-buildSelects(4);
+buildWordBox2();
+buildInputs('rows2', TYPE2, 'data-q', 'qmark');
 buildMatch();
+buildSelects(4);
+buildSelects(5);
 
 /* ============================================================
    CHUẨN HOÁ CÂU TRẢ LỜI
@@ -2651,7 +2664,7 @@ function getMatch(i) {
    Ô GÕ CHỮ (Phần 2, 3)  |  Ô CHỌN (Phần 4)
    ============================================================ */
 document.querySelector('main').addEventListener('input', function (e) {
-    if (e.target.matches('input[data-g]')) updateProgress();
+    if (e.target.matches('input[data-g], input[data-q]')) updateProgress();
 });
 document.querySelector('main').addEventListener('change', function (e) {
     if (e.target.matches('.link-select')) updateProgress();
@@ -2661,7 +2674,7 @@ function clearInputs(attr) {
     document.querySelectorAll('input[' + attr + ']').forEach(inp => {
         inp.value = '';
         inp.classList.remove('ok', 'no');
-        const m = document.getElementById('gmark-' + inp.getAttribute(attr));
+        const m = document.getElementById((attr === 'data-g' ? 'gmark-' : 'qmark-') + inp.getAttribute(attr));
         if (m) { m.textContent = ''; m.className = 'mark'; }
     });
     updateProgress();
@@ -2737,11 +2750,11 @@ function prev() {
    BẢNG TỔNG HỢP – chấm điểm toàn bài & thống kê
    ============================================================ */
 const SUMMARY_ROWS = [
-    { name: 'GRAMMAR 1: Second conditional', range: '1–8' },
-    { name: 'GRAMMAR 2: So and such', range: '9–16' },
-    { name: 'GRAMMAR 3: Indefinite pronouns', range: '17–24' },
-    { name: 'VOCABULARY 1: Money nouns', range: '25–32' },
-    { name: 'VOCABULARY 2: Money verbs', range: '33–40' }
+    { name: 'GRAMMAR 1: Passives', range: '1–8' },
+    { name: 'GRAMMAR 2: Used to', range: '9–16' },
+    { name: 'GRAMMAR 3: Past perfect', range: '17–24' },
+    { name: 'VOCABULARY 1: Describing clothes', range: '25–32' },
+    { name: 'VOCABULARY 2: Verbs and dependent prepositions', range: '33–40' }
 ];
 
 /* ----- chấm các ô gõ chữ (Phần 1) ----- */
@@ -2823,10 +2836,10 @@ function gradeMatch(mark) {
 function collectResults(mark) {
     return [
         gradeInputs('data-g', TYPE1, 'gmark', mark), // Phần 1
-        gradeSelects(2, mark),                       // Phần 2
-        gradeSelects(3, mark),                       // Phần 3
+        gradeInputs('data-q', TYPE2, 'qmark', mark), // Phần 2
+        gradeMatch(mark),                            // Phần 3
         gradeSelects(4, mark),                       // Phần 4
-        gradeMatch(mark)                             // Phần 5
+        gradeSelects(5, mark)                        // Phần 5
     ];
 }
 
@@ -2847,10 +2860,10 @@ function questionStates() {
     });
     return [
         inp('data-g', TYPE1.length),
-        sel(2),
-        sel(3),
+        inp('data-q', TYPE2.length),
+        MATCH.map((_, i) => !!getMatch(i)),
         sel(4),
-        MATCH.map((_, i) => !!getMatch(i))
+        sel(5)
     ];
 }
 
@@ -2917,7 +2930,7 @@ function closeMoreMenu() {
 function exitTest() {
     closeMoreMenu();
     if (confirm('Bạn có chắc muốn thoát khỏi bài thi? Kết quả làm bài sẽ không được lưu.')) {
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
     }
 }
 document.addEventListener('click', function (e) {
@@ -2962,15 +2975,15 @@ function resetTest() {
     /* Phần 5 – kéo thả */
     resetMatch();
 
-    /* Phần 1 – ô gõ chữ */
-    document.querySelectorAll('input[data-g]').forEach(inp => {
+    /* Phần 1, 2 – ô gõ chữ */
+    document.querySelectorAll('input[data-g], input[data-q]').forEach(inp => {
         inp.value = '';
         inp.classList.remove('ok', 'no');
-        const m = document.getElementById('gmark-' + inp.dataset.g);
+        const m = document.getElementById(inp.dataset.g ? 'gmark-' + inp.dataset.g : 'qmark-' + inp.dataset.q);
         if (m) { m.textContent = ''; m.className = 'mark'; }
     });
 
-    /* Phần 2, 3, 4 – ô chọn */
+    /* Phần 4, 5 – ô chọn */
     document.querySelectorAll('.link-select').forEach(sel => { sel.value = ''; sel.classList.remove('ok', 'no'); });
 
     /* Đặt lại đồng hồ */
@@ -3008,7 +3021,7 @@ function submitTest() {
     else msg.textContent = 'Cần luyện tập thêm. Đáp án đúng được đánh dấu trên đề.';
 
     try { CK.recordHistory({ total: TOTAL_ITEMS, correct: score }, {
-      slug: 'anh-van-2', part: 'extra-unit-10', partName: 'Extra Activities Unit 10',
+      slug: 'anh-van-2', part: 'extra-unit-11', partName: 'Extra Activities Unit 11',
       subject: 'ANH VĂN 2', cat: 'ANH VĂN', catName: 'Anh văn'
     }); } catch(e) {}
     renderSummary(stats);
@@ -3146,7 +3159,7 @@ if (instrToggle) instrToggle.addEventListener('click', function () {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    navigator.serviceWorker.register("../sw.js").catch((err) => {
       console.warn("Service worker registration failed:", err);
     });
   });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Bài Kiểm Tra Tiếng Anh – Unit 08</title>
+<title>Bài Kiểm Tra Tiếng Anh – Unit 10</title>
 <link rel="stylesheet" href="../assets/fonts/988a43a7e4.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -604,7 +604,7 @@
 .test-section.active.anim-in > .match-wrap .match-row:nth-child(4) { animation-delay: 190ms; }
 .test-section.active.anim-in > .g-list .g-row:nth-child(n+5),
 .test-section.active.anim-in > .match-wrap .match-row:nth-child(n+5) { animation-delay: 240ms; }
-/* Phần 8: hai cột lệch pha */
+/* Phần đọc hiểu: hai cột lệch pha */
 .test-section.active.anim-in .read-wrap > *:nth-child(2) { animation-delay: 90ms; }
 
 /* --- 2. Danh sách đáp án: mở ra + từng lựa chọn lệch pha --- */
@@ -797,7 +797,7 @@ main { scroll-behavior: smooth; }
     .test-section { display: none; }
     .test-section.active { display: block; }
 
-    /* ---------- Câu hỏi dạng card (Part 1 & Part 8) ---------- */
+    /* ---------- Câu hỏi dạng card ---------- */
     .q-card {
         border-radius: var(--r-lg);
         margin-bottom: 14px;
@@ -840,7 +840,7 @@ main { scroll-behavior: smooth; }
         text-decoration: none;
     }
 
-    /* ---------- Phần 1: bấm chọn đáp án bằng nút ---------- */
+    /* ---------- Bấm chọn đáp án bằng nút ---------- */
     .opt-toggle {
         flex: 0 0 auto;
         display: flex;
@@ -942,7 +942,7 @@ main { scroll-behavior: smooth; }
     .transcript p { margin: 4px 0; }
     .speaker { font-weight: 700; color: var(--brand-deep); }
 
-    /* ---------- Part 2: household chores (kéo - thả) ---------- */
+    /* ---------- Thẻ kéo-thả (không dùng ở unit này) ---------- */
     .match-wrap { max-width: 660px; }
     .match-bank {
         display: flex;
@@ -1035,7 +1035,7 @@ main { scroll-behavior: smooth; }
     .ph-card.ok::after { content: "\2713"; color: var(--brand); }
     .ph-card.no::after { content: "\2715"; color: var(--muted); }
 
-    /* ---------- Part 3: city features ---------- */
+    /* ---------- Thẻ địa điểm (không dùng ở unit này) ---------- */
     .city-card {
         display: flex;
         gap: 34px;
@@ -1098,7 +1098,7 @@ main { scroll-behavior: smooth; }
     .mark.no { color: var(--text); }
     .mark.no::before { content: "\2715"; background: rgba(255,255,255,.7); color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
 
-    /* ---------- Part 4: present perfect / simple past ---------- */
+    /* ---------- Ô nhập chữ ---------- */
     .g-list { max-width: 720px; margin: 0 auto; }
     .g-row {
         display: flex;
@@ -1121,7 +1121,7 @@ main { scroll-behavior: smooth; }
         background: rgba(255,255,255,.55);
     }
 
-    /* ---------- Word box (Part 5 & 6) ---------- */
+    /* ---------- Word box ---------- */
     .split-wrap {
         display: flex;
         gap: 36px;
@@ -1167,7 +1167,7 @@ main { scroll-behavior: smooth; }
     }
     .wb-close:hover { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); color: #fff; }
 
-    /* ---------- Part 5: for / since ---------- */
+    /* ---------- Bố cục dòng nhập chữ ---------- */
     .fs-col { flex: 1; display: flex; flex-direction: column; gap: 30px; padding-top: 10px; }
     .fs-row { display: flex; align-items: center; gap: 14px; }
     .fs-label { font-weight: 700; width: 46px; color: var(--brand-deep); }
@@ -1195,7 +1195,7 @@ main { scroll-behavior: smooth; }
     .slot.ok::after { content: "\2713"; color: var(--brand); }
     .slot.no::after { content: "\2715"; color: var(--muted); }
 
-    /* ---------- Part 6: linkers ---------- */
+    /* ---------- Ô chọn trong câu ---------- */
     .link-rows { flex: 1; display: flex; flex-direction: column; gap: 24px; }
     .link-line { font-size: 15px; line-height: 2.4; color: var(--text); }
     .link-select {
@@ -1216,7 +1216,7 @@ main { scroll-behavior: smooth; }
     .link-select.ok { border-color: var(--brand); background-color: var(--brand-10); box-shadow: inset 0 0 0 1px var(--brand); }
     .link-select.no { border-color: var(--brand); background-color: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1.5px var(--brand-45); color: var(--text); }
 
-    /* ---------- Part 7: telephone ---------- */
+    /* ---------- Ô chọn dạng hàng ---------- */
     .tel-list { max-width: 660px; margin: 0 auto; }
     .tel-row {
         display: flex;
@@ -1243,7 +1243,42 @@ main { scroll-behavior: smooth; }
     .tel-row .line { font-size: 15px; color: var(--text); }
     .tel-given { margin-bottom: 26px; font-size: 15px; color: var(--text); }
 
-    /* ---------- Part 8: reading ---------- */
+    /* ---------- Phần 4: ô gõ chữ trong câu ---------- */
+    .cloze-list { max-width: 900px; margin: 0 auto; }
+    .cloze-input {
+        width: 150px;
+        border: 1px solid var(--brand-25);
+        border-radius: var(--r-md);
+        padding: 5px 10px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--brand-deep);
+        background: rgba(255,255,255,.55);
+        text-align: center;
+        margin: 0 4px;
+    }
+    .cloze-input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .cloze-input.ok { border-color: var(--brand); background-color: var(--brand-10); box-shadow: inset 0 0 0 1px var(--brand); }
+    .cloze-input.no { border-color: var(--brand); background-color: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1.5px var(--brand-45); color: var(--text); }
+    main.marked .cloze-input.ok, main.marked .cloze-input.no { animation: popIn 320ms var(--ease-out) both; }
+
+    /* ---------- Phần 8: bảng Đúng / Sai ---------- */
+    .tf-table { display: flex; flex-direction: column; }
+    .tf-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 90px; align-items: center; column-gap: 12px; padding: 18px 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+    .tf-head { padding: 0 0 12px; font-weight: 700; color: #111827; }
+    .tf-col { display: flex; justify-content: center; align-items: center; cursor: pointer; }
+    .tf-head .tf-col { cursor: default; }
+    .tf-col input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .tf-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--gray-400); background: #fff; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+    .tf-col:hover .tf-dot { border-color: var(--brand); }
+    .tf-col input:checked + .tf-dot { border-color: var(--brand); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 24px var(--brand); }
+    .tf-col input:focus-visible + .tf-dot { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .tf-row.ok .tf-q { color: var(--brand-deep); font-weight: 600; }
+    .tf-row.no .tf-q { color: var(--text); }
+    main.locked .tf-col { cursor: default; }
+
+    /* ---------- Phần đọc hiểu ---------- */
     .read-wrap { display: flex; gap: 34px; align-items: flex-start; }
     .read-passage {
         flex: 0 0 44%;
@@ -1537,7 +1572,7 @@ flex-shrink: 0;
     .summary-panel .summary-actions { margin-top: 8px; }
 
 
-    /* ---------- Unit 08: bổ sung ---------- */
+    /* ---------- Unit 10: bổ sung ---------- */
     .g-post { font-size: 15px; color: var(--text); }
     .mc-list { max-width: 760px; margin: 0 auto; }
     .hdr-right { display: flex; align-items: center; gap: 8px; }
@@ -2063,7 +2098,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="page">
 
 <header class="bar">
-    <a class="bar-back" href="index.html" title="Quay lại trang Anh văn 2">
+    <a class="bar-back" href="../index.html" title="Quay lại trang Anh văn 2">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Anh văn 2</span>
     </a>
@@ -2093,7 +2128,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
           </g>
         </svg>
 
-        <h1 class="title">Luyện tập - Unit 08</h1>
+        <h1 class="title">Luyện tập - Unit 10</h1>
         <p class="subtitle">Thời gian làm bài: 45 phút</p>
 
         <div class="notice" role="note">
@@ -2149,7 +2184,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
         </g>
       </svg>
 
-      <h1 class="title">Luyện tập - Unit 08</h1>
+      <h1 class="title">Luyện tập - Unit 10</h1>
       <p class="subtitle">Thời gian làm bài: 45 phút</p>
 
       <div class="checks">
@@ -2216,7 +2251,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 <div class="app" id="testApp" hidden>
 <header>
     <div class="hdr-left">
-        <a class="back-btn" href="index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
+        <a class="back-btn" href="../index.html" title="Quay lại trang Anh văn 2" aria-label="Quay lại trang Anh văn 2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <button class="speaker-btn" id="audioBtn" onclick="toggleAudio()" title="Nghe đoạn hội thoại"><span id="audioIcon"></span></button>
@@ -2269,51 +2304,51 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
         <details class="transcript">
             <summary>Xem lại nội dung bài nghe (transcript)</summary>
             <div class="box">
-                <p><span class="speaker">Host:</span> Welcome back to Hobby Hour. Today we&#39;re talking about the most popular hobbies around the world. Joining me is researcher Dan Miller. Dan, thanks for coming in.</p>
-                <p><span class="speaker">Guest:</span> Thanks for having me. We asked ten thousand people about their free time, and the results were really interesting.</p>
-                <p><span class="speaker">Host:</span> Let&#39;s start the countdown. What&#39;s number five on the list?</p>
-                <p><span class="speaker">Guest:</span> Number five on the list is playing video games. More and more adults are doing it, not just kids.</p>
-                <p><span class="speaker">Host:</span> I&#39;m not surprised. What about collecting things? Do people still do that?</p>
-                <p><span class="speaker">Guest:</span> Yes, they do. Some people collect stamps and coins, but the most popular things to collect are records.</p>
-                <p><span class="speaker">Host:</span> Records, wow! And what about cooking? I hear baking is popular.</p>
-                <p><span class="speaker">Guest:</span> It is. The most popular things to bake are cakes, and then bread and cookies.</p>
-                <p><span class="speaker">Host:</span> What about music? Do many people play an instrument?</p>
-                <p><span class="speaker">Guest:</span> Many people play the guitar. It&#39;s much more popular than the piano or the drums.</p>
-                <p><span class="speaker">Host:</span> So, what&#39;s the number one hobby?</p>
-                <p><span class="speaker">Guest:</span> The most popular hobby is reading. Almost half of the people we asked read every day.</p>
-                <p><span class="speaker">Host:</span> Reading. Great. Thank you, Dan. That&#39;s all we have time for today.</p>
+                <p><span class="speaker">Assistant:</span> Good morning, and welcome to Style Street. How can I help you?</p>
+                <p><span class="speaker">Adrian:</span> Hi. I bought this shirt here last week, but it&#x27;s too small. I&#x27;d like to return it.</p>
+                <p><span class="speaker">Assistant:</span> I&#x27;m sorry about that. Do you have the receipt?</p>
+                <p><span class="speaker">Adrian:</span> Yes, here it is.</p>
+                <p><span class="speaker">Assistant:</span> Thank you. Would you like to exchange it for a bigger size?</p>
+                <p><span class="speaker">Adrian:</span> No, thanks. I&#x27;d like a refund, please.</p>
+                <p><span class="speaker">Assistant:</span> No problem. That&#x27;s forty dollars back on your card. Is there anything else I can help you with?</p>
+                <p><span class="speaker">Adrian:</span> Actually, yes. I&#x27;m interested in buying a new coat for the winter.</p>
+                <p><span class="speaker">Assistant:</span> Of course. This one is very popular. It comes in black, blue, and red.</p>
+                <p><span class="speaker">Adrian:</span> I really like the red one. Do you have it in my size?</p>
+                <p><span class="speaker">Assistant:</span> I&#x27;m afraid we only have black and blue in the store, but we can order a red one for you.</p>
+                <p><span class="speaker">Adrian:</span> That would be great. Can you deliver it to my house?</p>
+                <p><span class="speaker">Assistant:</span> Yes, we can. But delivery isn&#x27;t free. It costs eight dollars.</p>
+                <p><span class="speaker">Adrian:</span> That&#x27;s fine. Thank you for your help.</p>
             </div>
         </details>
-        <div class="g-list" id="p1List"></div>
+        <div class="mc-list" id="p1Questions"></div>
     </div>
 
     <div id="part2" class="test-section">
-        <div class="mc-list" id="p2Questions"></div>
-    </div>
-
-    <div id="part3" class="test-section">
-        <div class="match-wrap">
-            <div class="match-bank" id="matchBank"></div>
-            <div class="match-list" id="matchList"></div>
+        <div class="split-wrap">
+            <div class="wordbox">
+                <div class="wb-items" id="wb2"></div>
+                <button class="wb-close" title="Xoá tất cả" onclick="clearSelects(2)">&#10005;</button>
+            </div>
+            <div class="link-rows" id="rows2"></div>
         </div>
     </div>
 
+    <div id="part3" class="test-section">
+        <div class="mc-list" id="p3Questions"></div>
+    </div>
+
     <div id="part4" class="test-section">
-        <div class="split-wrap">
-            <div class="wordbox">
-                <div class="wb-items" id="wb4"></div>
-                <button class="wb-close" title="Xoá tất cả" onclick="clearSelects(4)">&#10005;</button>
-            </div>
-            <div class="link-rows" id="rows4"></div>
+        <div class="cloze-list">
+            <div class="link-rows" id="p4Rows"></div>
         </div>
     </div>
 
     <div id="part5" class="test-section">
-        <div class="g-list" id="p5List"></div>
+        <div class="mc-list" id="p5Questions"></div>
     </div>
 
     <div id="part6" class="test-section">
-        <div class="link-rows" id="rows6"></div>
+        <div class="mc-list" id="p6Questions"></div>
     </div>
 
     <div id="part7" class="test-section">
@@ -2329,12 +2364,13 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     <div id="part8" class="test-section">
         <div class="read-wrap">
             <div class="read-passage">
-                <h3>The future of transportation</h3>
-                <p>As the number of people living in large cities continues to grow, countries need to think about how to provide public transportation for the cities of the future.</p>
-                <p>One problem is that there are too many cars in cities. This creates traffic jams, pollution, and accidents. Another problem is that many people need cars because they have a lot of things to carry or because they are unable to walk far. So how is it possible to solve both of these problems at the same time?</p>
-                <p>The solution may be MaaS (Mobility as a Service) – a service that allows users to find and pay for lots of forms of transportation through one app. For example, a passenger can find a taxi to go to the station, a train to go across the city, and a bus to go from the station to a destination. Supporters of this idea believe that because it is easy to do all of these things through one app, fewer people will choose to own cars. As a result, the amount of traffic in the city will decrease, and trip times will become quicker for everyone. Some people worry that public transportation is already too crowded, but the money made through increased ticket sales will be used to improve trains and buses and provide more services. </p>
+                <h3>How to make money from online videos</h3>
+                <p>Did you know that the top online video makers have made over $15 million? They did this by making a lot of videos and telling people about them on social media. This is not an easy thing to do. 500 hours of video are uploaded to one popular video site every minute, so you need interesting videos to get people's attention.</p>
+                <p>Luckily, people love watching videos, and companies love paying for ads with popular video makers. So how do you get popular? First, it's important to pick a popular topic for your videos, such as video games, food, or pets. Then you need to make sure your video is good quality. You need a good camera, and you need to learn how to edit your videos so that they look professional. Finally, you should upload new videos regularly and tell people about them on social media. When lots of people watch your videos, more companies will want to pay for ads, and you will make more money.</p>
             </div>
-            <div class="read-questions" id="readQuestions"></div>
+            <div class="read-questions">
+                <div class="tf-table" id="tf8"></div>
+            </div>
         </div>
     </div>
 
@@ -2350,19 +2386,20 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
             <button class="tape-close" id="tapeClose" type="button" title="Đóng" aria-label="Đóng tapescript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
         </div>
         <div class="tape-body" id="tapeBody">
-            <p class="tape-line">Host: Welcome back to Hobby Hour. Today we&#39;re talking about the most popular hobbies around the world. Joining me is researcher Dan Miller. Dan, thanks for coming in.</p>
-            <p class="tape-line">Guest: Thanks for having me. We asked ten thousand people about their free time, and the results were really interesting.</p>
-            <p class="tape-line">Host: Let&#39;s start the countdown. What&#39;s number five on the list?</p>
-            <p class="tape-line">Guest: Number five on the list is playing video games. More and more adults are doing it, not just kids.</p>
-            <p class="tape-line">Host: I&#39;m not surprised. What about collecting things? Do people still do that?</p>
-            <p class="tape-line">Guest: Yes, they do. Some people collect stamps and coins, but the most popular things to collect are records.</p>
-            <p class="tape-line">Host: Records, wow! And what about cooking? I hear baking is popular.</p>
-            <p class="tape-line">Guest: It is. The most popular things to bake are cakes, and then bread and cookies.</p>
-            <p class="tape-line">Host: What about music? Do many people play an instrument?</p>
-            <p class="tape-line">Guest: Many people play the guitar. It&#39;s much more popular than the piano or the drums.</p>
-            <p class="tape-line">Host: So, what&#39;s the number one hobby?</p>
-            <p class="tape-line">Guest: The most popular hobby is reading. Almost half of the people we asked read every day.</p>
-            <p class="tape-line">Host: Reading. Great. Thank you, Dan. That&#39;s all we have time for today.</p>
+            <p class="tape-line">Assistant: Good morning, and welcome to Style Street. How can I help you?</p>
+            <p class="tape-line">Adrian: Hi. I bought this shirt here last week, but it&#x27;s too small. I&#x27;d like to return it.</p>
+            <p class="tape-line">Assistant: I&#x27;m sorry about that. Do you have the receipt?</p>
+            <p class="tape-line">Adrian: Yes, here it is.</p>
+            <p class="tape-line">Assistant: Thank you. Would you like to exchange it for a bigger size?</p>
+            <p class="tape-line">Adrian: No, thanks. I&#x27;d like a refund, please.</p>
+            <p class="tape-line">Assistant: No problem. That&#x27;s forty dollars back on your card. Is there anything else I can help you with?</p>
+            <p class="tape-line">Adrian: Actually, yes. I&#x27;m interested in buying a new coat for the winter.</p>
+            <p class="tape-line">Assistant: Of course. This one is very popular. It comes in black, blue, and red.</p>
+            <p class="tape-line">Adrian: I really like the red one. Do you have it in my size?</p>
+            <p class="tape-line">Assistant: I&#x27;m afraid we only have black and blue in the store, but we can order a red one for you.</p>
+            <p class="tape-line">Adrian: That would be great. Can you deliver it to my house?</p>
+            <p class="tape-line">Assistant: Yes, we can. But delivery isn&#x27;t free. It costs eight dollars.</p>
+            <p class="tape-line">Adrian: That&#x27;s fine. Thank you for your help.</p>
         </div>
     </div>
 </div>
@@ -2373,7 +2410,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     <button class="sum-handle" onclick="closeSummary()" title="Thu gọn" aria-label="Thu gọn bảng tổng hợp">&#8594;</button>
     <div class="sum-top">
         <h3 class="sum-title">Bảng tổng hợp</h3>
-        <div class="sum-sub" id="sumSub">Luyện tập - Unit 08</div>
+        <div class="sum-sub" id="sumSub">Luyện tập - Unit 10</div>
     </div>
     <div class="summary-body">
         <div id="sumRows"></div>
@@ -2520,141 +2557,126 @@ const TOTAL_ITEMS = 40; // 5 x 8 phần
 let isLocked = false;   // true sau khi nộp bài -> khoá, không sửa được
 let selectedWord = null;
 
-/* Phần 1 – Listening: điền từ */
-const P1 = [
-    { pre: "Number five on the list is playing", post: ".", keys: ['video games'] },
-    { pre: "The most popular things to collect are", post: ".", keys: ['records'] },
-    { pre: "The most popular things to bake are", post: ".", keys: ['cakes'] },
-    { pre: "Many people play the", post: ".", keys: ['guitar'] },
-    { pre: "The most popular hobby is", post: ".", keys: ['reading'] }
+/* Phần 1 – Listening (chọn đáp án) */
+const MC1 = [
+    { num: 1, q: 'Adrian is returning a ______.', opts: ['sweater', 'shirt', 'dress'], answer: 'shirt' },
+    { num: 2, q: 'He would like ______.', opts: ['an exchange', 'a discount', 'a refund'], answer: 'a refund' },
+    { num: 3, q: 'He is interested in buying a new ______.', opts: ['hat', 'coat', 'scarf'], answer: 'coat' },
+    { num: 4, q: 'He wants it in ______.', opts: ['red', 'blue', 'black'], answer: 'red' },
+    { num: 5, q: 'Delivery ______.', opts: ['is free', 'costs money', 'takes a long time'], answer: 'costs money' }
 ];
 
-/* Phần 2 – Vocabulary: free-time activities (chọn đáp án) */
-const MC2 = [
-    { num: 6,  q: 'I love to ______ window shopping with my friends.', opts: ['go', 'go to', 'see'], answer: 'go' },
-    { num: 7,  q: 'I often ______ yoga. It helps me relax.', opts: ['do', 'go', 'play'], answer: 'do' },
-    { num: 8,  q: 'Can you ______ the drums?', opts: ['do', 'go', 'play'], answer: 'play' },
-    { num: 9,  q: 'On the weekends, I like ______ time with my family.', opts: ['meeting', 'playing', 'spending'], answer: 'spending' },
-    { num: 10, q: 'Did you know that I ______ a blog?', opts: ['go on', 'surf', 'write'], answer: 'write' }
+/* Phần 3 – Vocabulary: money verbs (chọn đáp án) */
+const MC3 = [
+    { num: 11, q: "I didn't have any money, so I ______ some from Charles.", opts: ['lent', 'owed', 'borrowed'], answer: 'borrowed' },
+    { num: 12, q: 'She ______ by her company on the 20th of each month.', opts: ['pays', 'gets paid', 'charges'], answer: 'gets paid' },
+    { num: 13, q: 'Jack ______ me some money.', opts: ['borrows', 'spends', 'owes'], answer: 'owes' },
+    { num: 14, q: 'The hotel ______ me for checking out after 10 a.m.', opts: ['saved', 'charged', 'wasted'], answer: 'charged' },
+    { num: 15, q: "We're not going on vacation this year because we can't ______ it.", opts: ['borrow', 'charge', 'afford'], answer: 'afford' }
 ];
 
-/* Phần 3 – Vocabulary: uncountable nouns (kéo thả ghép nghĩa) */
-const MEANINGS = ['planes, buses, trains, etc.', 'suitcases and bags', 'places to stay or live in', 'animals or plants', 'jobs or work'];
-const MATCH = [
-    { word: 'transportation', answer: 'planes, buses, trains, etc.', options: MEANINGS },
-    { word: 'luggage',        answer: 'suitcases and bags',          options: MEANINGS },
-    { word: 'housing',        answer: 'places to stay or live in',   options: MEANINGS },
-    { word: 'wildlife',       answer: 'animals or plants',           options: MEANINGS },
-    { word: 'employment',     answer: 'jobs or work',                options: MEANINGS }
+/* Phần 5 – Grammar: so and such (chọn đáp án) */
+const MC5 = [
+    { num: 21, q: 'He always wastes ______ money!', opts: ['so much', 'so many', 'such a'], answer: 'so much' },
+    { num: 22, q: 'They are ______ rich. They have five houses.', opts: ['such', 'so', 'such a'], answer: 'so' },
+    { num: 23, q: "Look at this! It's ______ expensive necklace!", opts: ['such a', 'so', 'such an'], answer: 'such an' },
+    { num: 24, q: 'There are ______ many people in the bank today!', opts: ['such', 'so', 'such a'], answer: 'so' },
+    { num: 25, q: 'They have ______ wonderful clothes.', opts: ['so', 'such a', 'such'], answer: 'such' }
 ];
 
-/* Phần 4, 6, 7 – chọn đáp án trong ô chọn (select) */
+/* Phần 6 – Grammar: indefinite pronouns (chọn đáp án) */
+const MC6 = [
+    { num: 26, q: 'Do you have ______ to wear to the party?', opts: ['someone', 'something', 'somewhere'], answer: 'something' },
+    { num: 27, q: "Let's go ______ special on the weekend.", opts: ['something', 'someone', 'somewhere'], answer: 'somewhere' },
+    { num: 28, q: "I don't know ______ at this party.", opts: ['nothing', 'anywhere', 'anyone'], answer: 'anyone' },
+    { num: 29, q: '______ is having a good time at the party.', opts: ['Nothing', 'Everyone', 'Anywhere'], answer: 'Everyone' },
+    { num: 30, q: 'The pool is empty. ______ is swimming.', opts: ['Somebody', 'Anybody', 'Nobody'], answer: 'Nobody' }
+];
+
+/* Phần 2, 7 – chọn đáp án trong ô chọn (select) */
 const SEL = {
-    4: {
-        words: ['got off', 'got on', 'line up', 'public transportation', 'round-trip ticket', 'rush hour', 'season ticket'],
+    2: {
+        words: ['bargain', 'bills', 'coins', 'discount', 'loan', 'receipt', 'salary'],
         items: [
-            { before: "I don't use", after: "often. I usually ride my bike.", answer: 'public transportation' },
-            { before: "I had to", after: "to buy a ticket at the machine this morning.", answer: 'line up' },
-            { before: "I bought a", after: "because I wanted to take the train home, too.", answer: 'round-trip ticket' },
-            { before: "The station was crowded because it was", after: ".", answer: 'rush hour' },
-            { before: "I waited on the platform, and when the train came, I", after: ".", answer: 'got on' }
-        ]
-    },
-    6: {
-        words: ['C', 'I'],
-        items: [
-            { before: "We took some photos of the mountain.", after: "", answer: 'C' },
-            { before: "At the park, we saw a little animals.", after: "", answer: 'I' },
-            { before: "How many traffic is there?", after: "", answer: 'I' },
-            { before: "There were very few informations about it online.", after: "", answer: 'I' },
-            { before: "There's no news about the project.", after: "", answer: 'C' }
+            { before: "I want to get a", after: "from the bank so I can buy a car.", answer: 'loan' },
+            { before: "This jacket was a", after: ". It was 50% off!", answer: 'bargain' },
+            { before: "My manager said that my", after: "will go up next year. I'm so happy!", answer: 'salary' },
+            { before: "Make sure you get a", after: "when you buy it, just in case it doesn't fit.", answer: 'receipt' },
+            { before: "My purse is so heavy. I have too many", after: ".", answer: 'coins' }
         ]
     },
     7: {
-        words: ['feel', 'honest', 'how', 'opinion', 'point', 'think', 'what'],
+        words: ['deliver', 'discount', 'exchange', 'order', 'receipt', 'refund', 'return'],
         items: [
-            { before: "", after: "do you think of video games?", answer: 'what' },
-            { before: "How do you", after: "about social media?", answer: 'feel' },
-            { before: "To be", after: ", I don't really like it.", answer: 'honest' },
-            { before: "What's your", after: "of view?", answer: 'point' },
-            { before: "It's a waste of time in my", after: ".", answer: 'opinion' }
+            { before: "Could you offer me a", after: "?", answer: 'discount' },
+            { before: "Can I", after: "this for a larger size?", answer: 'exchange' },
+            { before: "I'd like to", after: "this, please. It doesn't work.", answer: 'return' },
+            { before: "Do you have the", after: "?", answer: 'receipt' },
+            { before: "I'm afraid we're sold out. We can", after: "it for you, and you can come and get it next week.", answer: 'order' }
         ]
     }
 };
 
-/* Phần 5 – Grammar: -ing form and infinitive (gõ đáp án) */
-const P5 = [
-    { pre: "I enjoy", post: "(collect) T-shirts from places that I visit.", keys: ['collecting'] },
-    { pre: "My father would like", post: "(learn) Spanish, but he's too busy.", keys: ['to learn'] },
-    { pre: "I've decided", post: "(join) a photography club.", keys: ['to join'] },
-    { pre: "She just wants", post: "(play) video games all day!", keys: ['to play'] },
-    { pre: "I recommend", post: "(go) to the gym twice a week.", keys: ['going'] }
+/* Phần 8 – Reading: Đúng / Sai (nút tròn) */
+const TF8 = [
+    { q: "Most online video makers have earned more than $10 million.", answer: 'Sai' },
+    { q: "500 videos are uploaded to the Internet every day.", answer: 'Sai' },
+    { q: "People really like watching videos about animals, cooking, and gaming.", answer: 'Đúng' },
+    { q: "Most video makers get money from the people that watch their videos.", answer: 'Sai' },
+    { q: "You make more money if you have a big audience.", answer: 'Đúng' }
 ];
 
-/* Phần 8 – Reading */
-const READ = [
-    { num: 36, q: 'Cities need new transportation because of changes in ______.', opts: ['pollution', 'the population', 'employment'], answer: 'the population' },
-    { num: 37, q: 'The writer believes that cars are ______ for cities.', opts: ['bad', 'good', 'good and bad'], answer: 'bad' },
-    { num: 38, q: 'MaaS uses ______.', opts: ['an app', 'a special car', 'a new station'], answer: 'an app' },
-    { num: 39, q: 'The writer says that MaaS will ______ the number of cars in cities.', opts: ['decrease', 'increase', 'not affect'], answer: 'decrease' },
-    { num: 40, q: 'Some people think that buses and trains are too ______.', opts: ['expensive', 'busy', 'slow'], answer: 'busy' }
+/* Phần 4 – Grammar: second conditional (gõ đáp án, mỗi câu 2 chỗ trống, đúng cả 2 mới được điểm) */
+const P4 = [
+    { t: "If I {1} (find) a wallet on the street, I {2} (give) it to the police.",
+      keys: [['found'], ['would give']] },
+    { t: "If my rent {1} (is) cheaper, I {2} (save) money.",
+      keys: [['were', 'was'], ['would save', 'could save']] },
+    { t: "You {1} (buy) a house if you {2} (save) some money every month.",
+      keys: [['would buy', 'could buy'], ['saved']] },
+    { t: "What {1} (you / do) if you {2} (lose) your credit card?",
+      keys: [['would you do'], ['lost']] },
+    { t: "{1} (you / change) banks if your bank {2} (start) charging fees for using cash machines at other banks?",
+      keys: [['would you change'], ['started']] }
 ];
 
 const PART_INFO = {
-    1: { name:'Listening', count:'Questions 1-5 of 40', ins:'Listen to a radio show about the most popular hobbies. Complete the sentences with the correct words.' },
-    2: { name:'Vocabulary: free-time activities', count:'Câu hỏi 6-10 của 40', ins:'Choose the correct options to complete the sentences.' },
-    3: { name:'Vocabulary: uncountable nouns', count:'Câu hỏi 11-15 của 40', ins:'Match the words with the meanings.' },
-    4: { name:'Vocabulary: transportation phrases', count:'Câu hỏi 16-20 của 40', ins:'Complete the sentences with the words and phrases in the box. There are two extra ones.' },
-    5: { name:'Grammar: -ing form and infinitive', count:'Câu hỏi 21-25 của 40', ins:'Complete the sentences with the -ing form or infinitive of the verbs in parentheses.' },
-    6: { name:'Grammar: quantifiers', count:'Câu hỏi 26-30 của 40', ins:'Are the sentences grammatically correct or incorrect? Write C for Correct or I for Incorrect.' },
-    7: { name:'Functional language: asking for and giving opinions', count:'Câu hỏi 31-35 của 40', ins:'Complete the sentences with the words in the box. There are two extra words.' },
-    8: { name:'Reading', count:'Câu hỏi 36-40 của 40', ins:'Read the article and complete the sentences with the correct words.' }
+    1: { name:'Listening', count:'Questions 1-5 of 40', ins:'Listen and complete the sentences with the correct words.' },
+    2: { name:'Vocabulary: money nouns', count:'Câu hỏi 6-10 của 40', ins:'Complete the sentences with the words in the box. There are two extra words.' },
+    3: { name:'Vocabulary: money verbs', count:'Câu hỏi 11-15 của 40', ins:'Choose the correct words to complete the sentences.' },
+    4: { name:'Grammar: second conditional', count:'Câu hỏi 16-20 của 40', ins:'Complete the sentences with the correct form of the verbs in parentheses. Add could or would where necessary.' },
+    5: { name:'Grammar: so and such', count:'Câu hỏi 21-25 của 40', ins:'Choose the correct words to complete the sentences.' },
+    6: { name:'Grammar: indefinite pronouns', count:'Câu hỏi 26-30 của 40', ins:'Choose the correct words to complete the sentences.' },
+    7: { name:'Functional language: shopping', count:'Câu hỏi 31-35 của 40', ins:'Complete the sentences with the words in the box. There are two extra words.' },
+    8: { name:'Reading', count:'Câu hỏi 36-40 của 40', ins:'Read the article. Are the sentences true or false?' }
 };
 
 /* ============================================================
    KHỞI TẠO GIAO DIỆN CÁC PHẦN
    ============================================================ */
-function shuffleArr(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+
+/* Phần 4 – câu có 2 ô nhập chữ */
+function buildCloze() {
+    document.getElementById('p4Rows').innerHTML = P4.map((item, i) => {
+        const line = item.t.replace(/\{(\d)\}/g, (m, b) =>
+            `<input type="text" class="cloze-input" data-c="${i + 1}-${b}" autocomplete="off" spellcheck="false" aria-label="Chỗ trống ${b}">`);
+        return `<div class="link-line">${line}<span class="mark" id="cmark-${i + 1}"></span></div>`;
+    }).join('');
 }
 
-function matchPhrases() {
-    return [...new Set(MATCH.reduce((acc, it) => acc.concat(it.options), []))];
-}
-
-function buildMatch() {
-    const bank = document.getElementById('matchBank');
-    bank.innerHTML = shuffleArr(matchPhrases())
-        .map(p => `<div class="ph-card" draggable="true" data-ph="${p}" title="Kéo thẻ này sang ô bên phải">${p}</div>`)
-        .join('') + '<span class="bank-empty" id="bankEmpty">Kéo thẻ vào ô bên phải</span>';
-
-    document.getElementById('matchList').innerHTML = MATCH.map((item, i) => `
-        <div class="match-row" data-answer="${item.answer}">
-            <div class="match-word">${item.word}</div>
-            <div class="match-div"></div>
-            <div class="match-drop" data-drop="${i}"><span class="hint">Kéo thẻ vào đây</span></div>
+/* Phần 8 – bảng Đúng / Sai bằng nút tròn */
+function buildTF() {
+    document.getElementById('tf8').innerHTML =
+        '<div class="tf-row tf-head"><div></div><div class="tf-col">Đúng</div><div class="tf-col">Sai</div></div>' +
+        TF8.map((it, i) => `
+        <div class="tf-row" data-tf="${i + 1}">
+            <div class="tf-q">${it.q}<span class="mark" id="tmark-${i + 1}"></span></div>
+            <label class="tf-col"><input type="radio" name="tf${i + 1}" value="Đúng" aria-label="Đúng"><span class="tf-dot"></span></label>
+            <label class="tf-col"><input type="radio" name="tf${i + 1}" value="Sai" aria-label="Sai"><span class="tf-dot"></span></label>
         </div>`).join('');
 }
 
-/* Danh sách ô nhập chữ (Phần 1 và Phần 5) */
-function buildInputs(listId, items, attr, markPrefix) {
-    document.getElementById(listId).innerHTML = items.map((item, i) => `
-        <div class="g-row">
-            <div class="g-prompt">${item.pre}</div>
-            <div class="g-box">
-                <input type="text" ${attr}="${i + 1}" placeholder="Nhập câu trả lời..." autocomplete="off" spellcheck="false">
-                <span class="mark" id="${markPrefix}-${i + 1}"></span>
-                <span class="g-post">${item.post}</span>
-            </div>
-        </div>`).join('');
-}
-
-/* Danh sách câu có ô chọn (Phần 4, 6, 7) */
+/* Danh sách câu có ô chọn (Phần 2, 7) */
 function buildSelects(part) {
     const set = SEL[part];
     const box = document.getElementById('wb' + part);
@@ -2670,7 +2692,7 @@ function buildSelects(part) {
         </div>`).join('');
 }
 
-/* Danh sách câu chọn đáp án bằng nút (Phần 2 và Phần 8) */
+/* Danh sách câu chọn đáp án bằng nút (Phần 1, 3, 5, 6) */
 function buildMC(containerId, items) {
     document.getElementById(containerId).innerHTML = items.map(item => `
         <div class="q-card">
@@ -2685,14 +2707,14 @@ function buildMC(containerId, items) {
         </div>`).join('');
 }
 
-buildInputs('p1List', P1, 'data-l', 'lmark');
-buildMC('p2Questions', MC2);
-buildMatch();
-buildSelects(4);
-buildInputs('p5List', P5, 'data-g', 'gmark');
-buildSelects(6);
+buildMC('p1Questions', MC1);
+buildSelects(2);
+buildMC('p3Questions', MC3);
+buildCloze();
+buildMC('p5Questions', MC5);
+buildMC('p6Questions', MC6);
 buildSelects(7);
-buildMC('readQuestions', READ);
+buildTF();
 
 /* ============================================================
    CHUẨN HOÁ CÂU TRẢ LỜI
@@ -2714,7 +2736,7 @@ function normalizeAnswer(s) {
 }
 
 /* ============================================================
-   PART 1 & PART 8 – chọn đáp án bằng nút bấm
+   PHẦN 1, 3, 5, 6 – chọn đáp án bằng nút bấm
    ============================================================ */
 
 /* Mũi tên thu gọn / mở rộng danh sách đáp án */
@@ -2757,138 +2779,13 @@ document.querySelectorAll('.opt-btn').forEach(btn => {
 });
 
 /* ============================================================
-   PART 2 – kéo thả thẻ (có thêm cách bấm–bấm cho cảm ứng)
-   ============================================================ */
-let dragCard = null;   // thẻ đang được kéo bằng chuột
-let pickCard = null;   // thẻ đã bấm chọn (dùng cho màn hình cảm ứng)
-
-const bankEl = document.getElementById('matchBank');
-const listEl = document.getElementById('matchList');
-
-function syncBankHint() {
-    const empty = !bankEl.querySelector('.ph-card');
-    let hint = document.getElementById('bankEmpty');
-    if (empty) {
-        if (hint) hint.remove();          // hết thẻ thì không cần nhắc nữa
-    } else if (!hint) {
-        hint = document.createElement('span');
-        hint.id = 'bankEmpty';
-        hint.className = 'bank-empty';
-        hint.textContent = 'Kéo thẻ vào ô bên phải';
-        bankEl.appendChild(hint);
-    }
-}
-
-function sendToBank(card) {
-    bankEl.appendChild(card);
-    card.classList.remove('sel', 'ok', 'no', 'right', 'ghost', 'dragging');
-    syncBankHint();
-}
-
-function placeCard(card, drop) {
-    const from = card.closest('.match-drop');
-    if (from && from !== drop) card.remove();
-    const old = drop.querySelector('.ph-card:not(.ghost)');
-    if (old && old !== card) sendToBank(old);
-drop.querySelector('.hint')?.remove();
-    drop.appendChild(card);
-    card.classList.remove('sel', 'ok', 'no', 'right', 'ghost', 'dragging');
-    if (pickCard === card) pickCard = null;
-    replayAnim(card, 'pop');
-    syncBankHint();
-    updateProgress();
-}
-
-/* Dựng lại hộp từ và các ô trống (dùng cho nút "Làm lại bài") */
-function resetMatch() {
-    dragCard = null;
-    pickCard = null;
-    document.querySelectorAll('.ph-card.dragging,.ph-card.sel').forEach(c => c.classList.remove('dragging', 'sel'));
-    buildMatch();
-    updateProgress();
-}
-
-/* Kéo được thẻ ở cả trong hộp từ lẫn trong ô đã ghép */
-document.addEventListener('dragstart', e => {
-    const c = e.target.closest && e.target.closest('.ph-card');
-    if (!c || isLocked) return;
-    dragCard = c;
-    c.classList.add('dragging');
-    if (e.dataTransfer) {
-        e.dataTransfer.effectAllowed = 'move';
-        try { e.dataTransfer.setData('text/plain', c.dataset.ph); } catch (err) { /* trình duyệt cũ */ }
-    }
-});
-
-document.addEventListener('dragend', () => {
-    if (dragCard) dragCard.classList.remove('dragging');
-    dragCard = null;
-    document.querySelectorAll('.match-drop.over').forEach(d => d.classList.remove('over'));
-    bankEl.classList.remove('over');
-});
-
-listEl.addEventListener('dragover', e => {
-    const drop = e.target.closest('.match-drop');
-    if (!drop || isLocked) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
-    drop.classList.add('over');
-});
-
-listEl.addEventListener('dragleave', e => {
-    const drop = e.target.closest('.match-drop');
-    if (drop) drop.classList.remove('over');
-});
-
-listEl.addEventListener('drop', e => {
-    const drop = e.target.closest('.match-drop');
-    if (!drop || isLocked) return;
-    e.preventDefault();
-    drop.classList.remove('over');
-    if (dragCard) placeCard(dragCard, drop);
-});
-
-bankEl.addEventListener('click', e => {
-    const c = e.target.closest('.ph-card');
-    if (!c || isLocked) return;
-    const was = c.classList.contains('sel');
-    document.querySelectorAll('.ph-card.sel').forEach(x => x.classList.remove('sel'));
-    pickCard = was ? null : c;
-    if (pickCard) pickCard.classList.add('sel');
-});
-
-listEl.addEventListener('click', e => {
-    if (isLocked) return;
-    const drop = e.target.closest('.match-drop');
-    if (!drop) return;
-    const c = e.target.closest('.ph-card:not(.ghost)');
-    if (c) {                                  // bấm thẻ đã đặt -> trả về hộp từ
-        sendToBank(c);
-        const h = document.createElement('span');
-        h.className = 'hint';
-        h.textContent = 'Kéo thẻ vào đây';
-        drop.appendChild(h);
-        updateProgress();
-        return;
-    }
-    if (pickCard) placeCard(pickCard, drop);
-});
-
-/* Giá trị đang ghép ở ô thứ i (bỏ qua thẻ đáp án đúng do hệ thống chèn) */
-function getMatch(i) {
-    const drop = document.querySelector('.match-drop[data-drop="' + i + '"]');
-    const c = drop && drop.querySelector('.ph-card:not(.ghost)');
-    return c ? c.dataset.ph : '';
-}
-
-/* ============================================================
-   PHẦN 1, 5 – ô nhập chữ  |  PHẦN 4, 6, 7 – ô chọn
+   PHẦN 4 – ô nhập chữ  |  PHẦN 2, 7, 8 – ô chọn
    ============================================================ */
 document.querySelector('main').addEventListener('input', function (e) {
-    if (e.target.matches('input[data-l], input[data-g]')) updateProgress();
+    if (e.target.matches('input[data-c]')) updateProgress();
 });
 document.querySelector('main').addEventListener('change', function (e) {
-    if (e.target.matches('.link-select')) updateProgress();
+    if (e.target.matches('.link-select, input[type="radio"]')) updateProgress();
 });
 
 function clearSelects(part) {
@@ -2941,8 +2838,6 @@ const info = PART_INFO[currentPart];
         info.count;
     document.getElementById('instruction-text').innerText = info.ins;
 
-    /* Ảnh đầu / ảnh cuối của Phần 3 KHÔNG khoá nút điều hướng: bấm "→" ở ảnh cuối vẫn
-       sang Phần 4, bấm "←" ở ảnh đầu vẫn quay về Phần 2. */
     document.getElementById('prevBtn').disabled = (currentPart === 1);
     document.getElementById('nextBtn').disabled = (currentPart === totalParts);
 
@@ -2970,19 +2865,20 @@ function prev() {
    AUDIO (Text-to-Speech) – bật / tắt
    ============================================================ */
 const DIALOGUE = [
-    "Welcome back to Hobby Hour. Today we're talking about the most popular hobbies around the world. Joining me is researcher Dan Miller. Dan, thanks for coming in.",
-    "Thanks for having me. We asked ten thousand people about their free time, and the results were really interesting.",
-    "Let's start the countdown. What's number five on the list?",
-    "Number five on the list is playing video games. More and more adults are doing it, not just kids.",
-    "I'm not surprised. What about collecting things? Do people still do that?",
-    "Yes, they do. Some people collect stamps and coins, but the most popular things to collect are records.",
-    "Records, wow! And what about cooking? I hear baking is popular.",
-    "It is. The most popular things to bake are cakes, and then bread and cookies.",
-    "What about music? Do many people play an instrument?",
-    "Many people play the guitar. It's much more popular than the piano or the drums.",
-    "So, what's the number one hobby?",
-    "The most popular hobby is reading. Almost half of the people we asked read every day.",
-    "Reading. Great. Thank you, Dan. That's all we have time for today."
+    "Good morning, and welcome to Style Street. How can I help you?",
+    "Hi. I bought this shirt here last week, but it's too small. I'd like to return it.",
+    "I'm sorry about that. Do you have the receipt?",
+    "Yes, here it is.",
+    "Thank you. Would you like to exchange it for a bigger size?",
+    "No, thanks. I'd like a refund, please.",
+    "No problem. That's forty dollars back on your card. Is there anything else I can help you with?",
+    "Actually, yes. I'm interested in buying a new coat for the winter.",
+    "Of course. This one is very popular. It comes in black, blue, and red.",
+    "I really like the red one. Do you have it in my size?",
+    "I'm afraid we only have black and blue in the store, but we can order a red one for you.",
+    "That would be great. Can you deliver it to my house?",
+    "Yes, we can. But delivery isn't free. It costs eight dollars.",
+    "That's fine. Thank you for your help."
 ];
 
 const hasTTS = ('speechSynthesis' in window);
@@ -3232,38 +3128,41 @@ function stopAudio() {
    ============================================================ */
 const SUMMARY_ROWS = [
     { name: 'Listening', range: '1–5' },
-    { name: 'Vocabulary: free-time activities', range: '6–10' },
-    { name: 'Vocabulary: uncountable nouns', range: '11–15' },
-    { name: 'Vocabulary: transportation phrases', range: '16–20' },
-    { name: 'Grammar: -ing form and infinitive', range: '21–25' },
-    { name: 'Grammar: quantifiers', range: '26–30' },
-    { name: 'Functional language: asking for and giving opinions', range: '31–35' },
+    { name: 'Vocabulary: money nouns', range: '6–10' },
+    { name: 'Vocabulary: money verbs', range: '11–15' },
+    { name: 'Grammar: second conditional', range: '16–20' },
+    { name: 'Grammar: so and such', range: '21–25' },
+    { name: 'Grammar: indefinite pronouns', range: '26–30' },
+    { name: 'Functional language: shopping', range: '31–35' },
     { name: 'Reading', range: '36–40' }
 ];
 
-/* ----- chấm các ô nhập chữ (Phần 1, 5) ----- */
-function gradeInputs(attr, items, markPrefix, mark) {
+/* ----- chấm các câu 2 ô nhập chữ (Phần 4): đúng cả 2 ô mới được 1 điểm ----- */
+function gradeCloze(mark) {
     let done = 0, answered = 0;
-    document.querySelectorAll('input[' + attr + ']').forEach(inp => {
-        const i = Number(inp.getAttribute(attr));
-        const val = normalizeAnswer(inp.value);
-        const ok = !!val && items[i - 1].keys.includes(val);
-        if (val) answered++;
+    P4.forEach((item, i) => {
+        const ins = [1, 2].map(b => document.querySelector('input[data-c="' + (i + 1) + '-' + b + '"]'));
+        const vals = ins.map(x => normalizeAnswer(x.value));
+        const oks = vals.map((v, k) => !!v && item.keys[k].map(normalizeAnswer).includes(v));
+        const ok = oks.every(Boolean);
+        if (vals.every(Boolean)) answered++;
         if (ok) done++;
         if (mark) {
-            const el = document.getElementById(markPrefix + '-' + i);
-            const right = items[i - 1].keys[0];
+            ins.forEach((inp, k) => {
+                inp.classList.remove('ok', 'no');
+                if (!oks[k]) inp.value = item.keys[k][0];
+                inp.classList.add(oks[k] ? 'ok' : 'no');
+            });
+            const el = document.getElementById('cmark-' + (i + 1));
             el.className = 'mark';
-            if (!ok) inp.value = right;
-            const isListeningInput = (typeof P1 !== 'undefined' && items === P1);
-            if (ok) { el.textContent = (isListeningInput ? 'Correct Answer: ' + right : ''); el.classList.add('ok'); }
-            else { el.textContent = isListeningInput ? ((val ? 'Your answer: ' + val + '  ·  ' : '') + 'Correct Answer: ' + right) : ((val ? val + '  ·  ' : '') + 'Đáp án đúng: ' + right); el.classList.add('no'); }
+            if (ok) { el.textContent = ''; el.classList.add('ok'); }
+            else { el.textContent = 'Đáp án đúng: ' + item.keys.map(k => k[0]).join('  ·  '); el.classList.add('no'); }
         }
     });
-    return { done: done, answered: answered, total: items.length };
+    return { done: done, answered: answered, total: P4.length };
 }
 
-/* ----- chấm các câu chọn đáp án bằng nút (Phần 2, 8) ----- */
+/* ----- chấm các câu chọn đáp án bằng nút (Phần 1, 3, 5, 6) ----- */
 function gradeMC(list, mark) {
     let done = 0, answered = 0;
     list.forEach(item => {
@@ -3299,7 +3198,30 @@ function gradeMC(list, mark) {
     return { done: done, answered: answered, total: list.length };
 }
 
-/* ----- chấm các ô chọn (Phần 4, 6, 7) ----- */
+/* ----- chấm bảng Đúng / Sai (Phần 8) ----- */
+function gradeTF(mark) {
+    let done = 0, answered = 0;
+    TF8.forEach((it, i) => {
+        const row = document.querySelector('.tf-row[data-tf="' + (i + 1) + '"]');
+        const chk = row.querySelector('input:checked');
+        const val = chk ? chk.value : '';
+        const ok = val === it.answer;
+        if (val) answered++;
+        if (ok) done++;
+        if (mark) {
+            row.classList.remove('ok', 'no');
+            row.classList.add(ok ? 'ok' : 'no');
+            const el = document.getElementById('tmark-' + (i + 1));
+            el.className = 'mark';
+            if (ok) { el.textContent = ''; el.classList.add('ok'); }
+            else { el.textContent = (val ? val + '  ·  ' : '') + 'Đáp án đúng: ' + it.answer; el.classList.add('no'); }
+            row.querySelector('input[value="' + it.answer + '"]').checked = true;
+        }
+    });
+    return { done: done, answered: answered, total: TF8.length };
+}
+
+/* ----- chấm các ô chọn (Phần 2, 7) ----- */
 function gradeSelects(part, mark) {
     let done = 0, answered = 0;
     const set = SEL[part];
@@ -3317,53 +3239,21 @@ function gradeSelects(part, mark) {
     return { done: done, answered: answered, total: set.items.length };
 }
 
-/* ----- chấm phần kéo thả (Phần 3) ----- */
-function gradeMatch(mark) {
-    let done = 0, answered = 0;
-    MATCH.forEach((item, i) => {
-        const row = document.querySelectorAll('.match-row')[i];
-        const drop = row.querySelector('.match-drop');
-        const val = getMatch(i);
-        const ok = val === item.answer;
-        if (val) answered++;
-        if (ok) done++;
-        if (mark) {
-            row.classList.remove('ok', 'no');
-            row.classList.add(ok ? 'ok' : 'no');
-            drop.querySelectorAll('.ph-card').forEach(c => c.classList.remove('ok', 'no', 'right'));
-            const mine = drop.querySelector('.ph-card:not(.ghost)');
-            drop.querySelector('.hint')?.remove();
-            if (ok) {
-                if (mine) mine.classList.add('ok');
-            } else {
-                if (mine) mine.classList.add('no');
-                const right = document.createElement('div');
-                right.className = 'ph-card ghost right';
-                right.dataset.ph = item.answer;
-                right.textContent = item.answer;
-                drop.appendChild(right);
-            }
-        }
-    });
-    return { done: done, answered: answered, total: MATCH.length };
-}
-
 /* Chấm toàn bài.
    mark = true  -> tô xanh/đỏ ngay trên đề (dùng khi nộp bài)
    mark = false -> chỉ tính, không thay đổi hiển thị (dùng cho bảng tổng hợp) */
 function collectResults(mark) {
     return [
-        gradeInputs('data-l', P1, 'lmark', mark),   // Phần 1
-        gradeMC(MC2, mark),                          // Phần 2
-        gradeMatch(mark),                            // Phần 3
-        gradeSelects(4, mark),                       // Phần 4
-        gradeInputs('data-g', P5, 'gmark', mark),   // Phần 5
-        gradeSelects(6, mark),                       // Phần 6
-        gradeSelects(7, mark),                       // Phần 7
-        gradeMC(READ, mark)                          // Phần 8
+        gradeMC(MC1, mark),         // Phần 1
+        gradeSelects(2, mark),      // Phần 2
+        gradeMC(MC3, mark),         // Phần 3
+        gradeCloze(mark),           // Phần 4
+        gradeMC(MC5, mark),         // Phần 5
+        gradeMC(MC6, mark),         // Phần 6
+        gradeSelects(7, mark),      // Phần 7
+        gradeTF(mark)       // Phần 8
     ];
 }
-
 /* ============================================================
    VẼ BẢNG TỔNG HỢP
    ============================================================ */
@@ -3375,20 +3265,20 @@ function questionStates() {
         const el = document.querySelector('select[data-sp="' + part + '"][data-si="' + (i + 1) + '"]');
         return !!(el && el.value);
     });
-    const inp = (attr, n) => Array.from({ length: n }, (_, i) => {
-        const el = document.querySelector('input[' + attr + '="' + (i + 1) + '"]');
+    const cloze = P4.map((_, i) => [1, 2].every(b => {
+        const el = document.querySelector('input[data-c="' + (i + 1) + '-' + b + '"]');
         return !!(el && el.value.trim());
-    });
+    }));
     const mc = list => list.map(it => !!document.querySelector('.opt-box[data-read="' + it.num + '"] .opt-btn.sel'));
     return [
-        inp('data-l', P1.length),
-        mc(MC2),
-        MATCH.map((_, i) => !!getMatch(i)),
-        sel(4),
-        inp('data-g', P5.length),
-        sel(6),
+        mc(MC1),
+        sel(2),
+        mc(MC3),
+        cloze,
+        mc(MC5),
+        mc(MC6),
         sel(7),
-        mc(READ)
+        TF8.map((_, i) => !!document.querySelector('input[name="tf' + (i + 1) + '"]:checked'))
     ];
 }
 
@@ -3455,7 +3345,7 @@ function closeMoreMenu() {
 function exitTest() {
     closeMoreMenu();
     if (confirm('Bạn có chắc muốn thoát khỏi bài thi? Kết quả làm bài sẽ không được lưu.')) {
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
     }
 }
 document.addEventListener('click', function (e) {
@@ -3498,7 +3388,7 @@ function resetTest() {
     setLocked(false);
     stopAudio();
 
-    /* Phần 2 & 8 – bỏ chọn, đóng khung, xoá kết quả */
+    /* Phần 1, 3, 5, 6 – bỏ chọn, đóng khung, xoá kết quả */
     document.querySelectorAll('.opt-box').forEach(box => {
         box.classList.remove('open');
         box.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel', 'ok', 'no'));
@@ -3512,17 +3402,19 @@ function resetTest() {
         el.textContent = 'Đáp án của bạn: —';
     });
 
-    /* Phần 3 */
-    resetMatch();
-
-    /* Phần 1 & 5 – ô nhập chữ */
-    document.querySelectorAll('input[data-l], input[data-g]').forEach(inp => {
+    /* Phần 4 – ô nhập chữ */
+    document.querySelectorAll('input[data-c]').forEach(inp => {
         inp.value = '';
-        const m = document.getElementById(inp.dataset.l ? 'lmark-' + inp.dataset.l : 'gmark-' + inp.dataset.g);
-        if (m) { m.textContent = ''; m.className = 'mark'; }
+        inp.classList.remove('ok', 'no');
     });
+    document.querySelectorAll('[id^="cmark-"]').forEach(m => { m.textContent = ''; m.className = 'mark'; });
 
-    /* Phần 4, 6, 7 – ô chọn */
+    /* Phần 8 – Đúng / Sai */
+    document.querySelectorAll('.tf-row input[type="radio"]').forEach(r => { r.checked = false; });
+    document.querySelectorAll('.tf-row').forEach(r => r.classList.remove('ok', 'no'));
+    document.querySelectorAll('[id^="tmark-"]').forEach(m => { m.textContent = ''; m.className = 'mark'; });
+
+    /* Phần 2, 7 – ô chọn */
     document.querySelectorAll('.link-select').forEach(sel => { sel.value = ''; sel.classList.remove('ok', 'no'); });
 
 /* Đặt lại đồng hồ */
@@ -3561,7 +3453,7 @@ function submitTest() {
     else msg.textContent = 'Cần luyện tập thêm. Đáp án đúng được đánh dấu trên đề.';
 
     try { CK.recordHistory({ total: TOTAL_ITEMS, correct: score }, {
-      slug: 'anh-van-2', part: 'unit-08', partName: 'Unit 8',
+      slug: 'anh-van-2', part: 'unit-10', partName: 'Unit 10',
       subject: 'ANH VĂN 2', cat: 'ANH VĂN', catName: 'Anh văn'
     }); } catch(e) {}
     renderSummary(stats);
@@ -3690,7 +3582,7 @@ updatePro
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    navigator.serviceWorker.register("../sw.js").catch((err) => {
       console.warn("Service worker registration failed:", err);
     });
   });

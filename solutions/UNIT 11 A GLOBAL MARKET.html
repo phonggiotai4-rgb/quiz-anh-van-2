@@ -328,7 +328,7 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 
 <header class="unit-header">
   <div class="wrap">
-    <div class="head-top"><a href="index.html" class="unit-back">
+    <div class="head-top"><a href="../index.html" class="unit-back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Về Anh văn 2
     </a><button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Đổi giao diện" title="Đổi giao diện"></button></div>
@@ -2913,7 +2913,7 @@ var EXTRA_DICT = {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    navigator.serviceWorker.register("../sw.js").catch((err) => {
       console.warn("Service worker registration failed:", err);
     });
   });
