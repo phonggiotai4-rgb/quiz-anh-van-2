@@ -59,11 +59,13 @@ main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:18px 16px 96px;wid
 .opt.wrong .chip{background:var(--no-soft);border-color:var(--no)}
 .opt.dim{opacity:.65}
 .opt.locked{cursor:default}
-.feedback{margin-top:22px;padding:13px 16px;border-radius:10px;font-size:15px;display:none;max-width:720px}
+.feedback{margin-top:22px;padding:13px 16px;border-radius:10px;font-size:15px;display:none;width:100%}
 .feedback.show{display:block}
 .feedback.ok{background:var(--ok-soft);border:1px solid var(--ok);color:var(--ok)}
 .feedback.no{background:var(--no-soft);border:1px solid var(--no);color:var(--no)}
 .feedback.info{background:var(--surface-2);border:1px solid var(--border);color:var(--ink-muted)}
+.feedback.exp-box{background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--primary);color:var(--ink);line-height:1.6}
+.feedback.exp-box b.exp-title{color:var(--primary)}
 .toast{position:fixed;right:18px;bottom:88px;z-index:70;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:14px 40px 13px 14px;display:flex;gap:12px;align-items:flex-start;max-width:min(350px,calc(100vw - 36px))}
 .toast[hidden]{display:none!important}
 .toast::after{content:'';position:absolute;right:36px;bottom:-8px;width:16px;height:16px;background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
@@ -167,9 +169,57 @@ html[data-theme="dark"] .ql-cell.is-first{color:#0B1917}
 .ql-sw.todo{background:var(--surface)}
 .ql-sw.current{background:var(--surface);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary)}
 @media (max-width:560px){.qlist-grid{grid-template-columns:repeat(6,1fr);gap:8px}}
-.result-score{font-size:44px;font-weight:800;color:var(--primary-dark);line-height:1.1;margin:8px 0}
-.part-break{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pb-chip{border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13.5px;background:var(--bg)}
+.finish-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 0 4px}
+.finish-card{width:100%;max-width:640px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px;text-align:center}
+.fc-head{display:flex;align-items:center;justify-content:center;gap:9px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.fc-head svg{color:var(--accent);flex:0 0 auto}
+.fc-head span{font-size:13.5px;font-weight:800;letter-spacing:.9px;color:var(--ink)}
+.finish-ring{position:relative;width:230px;height:230px;margin:2px auto 20px}
+.finish-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.finish-ring .ring-bg{stroke:var(--border)}
+.finish-ring .ring-fg{stroke:var(--ok);transition:stroke-dashoffset 1s ease .15s}
+.finish-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:var(--primary-dark);font-variant-numeric:tabular-nums}
+.finish-pct .pct-of{font-size:20px;font-weight:700;color:var(--ink-muted);margin-left:4px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
+.stat{border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:12px 10px}
+.stat-ico{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;margin-bottom:8px}
+.stat-ico.doc{background:var(--primary-soft);color:var(--primary)}
+.stat-ico.ok{background:var(--ok-soft);color:var(--ok)}
+.stat-ico.no{background:var(--no-soft);color:var(--no)}
+.stat-ico.pct{background:var(--amber-soft);color:var(--amber)}
+.stat-label{display:block;font-size:12.5px;color:var(--ink-muted);margin-bottom:2px}
+.stat-val{display:block;font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.finish-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-muted);text-align:center}
+.lb-rows{display:flex;flex-direction:column;gap:10px}
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.lb-row.me{border:2px solid var(--primary);background:var(--primary-soft)}
+.lb-rank{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.lb-rank.r1{background:#FBEFC8;color:#8A6A00}
+.lb-rank.r2{background:#E9EDEC;color:#5E6B68}
+.lb-rank.r3{background:#F6E3D4;color:#9C5A2E}
+.lb-ava{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.lb-ava.g{background:#FBEFC8;color:#8A6A00}
+.lb-ava.s{background:#E9EDEC;color:#5E6B68}
+.lb-ava.m{background:var(--primary);color:#fff}
+.lb-name{flex:1;font-size:15px;font-weight:700;color:var(--ink);text-align:left}
+.lb-score{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.ans-filters{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ans-fbtn{border:1px solid var(--border-strong);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink-muted);font-family:inherit;cursor:pointer}
+.ans-fbtn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.ans-list{max-height:400px;overflow:auto;display:flex;flex-direction:column;gap:8px;text-align:left;padding:2px}
+.ans-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);padding:9px 12px;cursor:pointer}
+.ans-row:hover{border-color:var(--primary)}
+.ans-row[hidden]{display:none}
+.ans-num{font-size:13px;font-weight:800;color:var(--ink);flex:0 0 44px}
+.ans-tx{font-size:13px;color:var(--ink-muted)}
+.ans-tx b{color:var(--ink)}
+.ans-ic{flex:0 0 auto;display:inline-flex}
+.ans-row.ok .ans-ic{color:var(--ok)}
+.ans-row.bad .ans-ic{color:var(--no)}
+.ans-row.skip .ans-ic{color:var(--amber)}
+.ans-row.retry .ans-ic{color:var(--amber)}
+.ans-empty{border:1px dashed var(--border-strong);border-radius:9px;padding:14px;font-size:13.5px;color:var(--ok);font-weight:700;text-align:center}
+@media (max-width:560px){.finish-card{padding:16px 14px}.finish-ring{width:180px;height:180px;margin-bottom:14px}.finish-pct{font-size:40px}.stat-grid{grid-template-columns:repeat(2,1fr)} .lb-name{font-size:14px}.lb-score{font-size:16px}}
 @media (max-width:760px){
   .card{padding:20px 18px 28px;min-height:0}
   .no-limit span{display:none}
@@ -336,6 +386,283 @@ const PART_HEAD = {
   4:['PART 4: FUNCTIONAL LANGUAGE (Questions 201 - 250)','Choose the best response A, B, C, or D.'],
   5:['PART 5: READING COMPREHENSION (Questions 251 - 300)','Read the passage and choose the correct answer A, B, C, or D.']
 };
+const GLOSS = {
+'load':'xếp đồ vào (máy rửa bát)','do':'thực hiện (do the laundry = giặt đồ)','clear':'dọn sạch (bàn ăn)','empty':'đổ hết, làm rỗng','water':'tưới (cây)','clean':'dọn dẹp, lau chùi','wash':'rửa','take out':'đem ra ngoài, đổ (rác)','dust':'lau bụi','housework':'việc nhà','cash machine':'máy rút tiền ATM','traffic circle':'vòng xoay giao thông','sidewalk':'vỉa hè','playground':'sân chơi','intersection':'giao lộ, ngã tư','cross':'băng qua (đường)','neighbor':'hàng xóm','apartment':'căn hộ','downtown':'khu trung tâm thành phố','direction':'đường đi, chỉ dẫn','collect':'thu thập, sưu tầm','stay':'ở lại, ở nhà','shop':'đi mua sắm','play':'chơi (thể thao)','learn':'học','hobby':'sở thích','free time':'thời gian rảnh','employment':'việc làm','wildlife':'động vật hoang dã','technology':'công nghệ','education':'giáo dục','advice':'lời khuyên (không đếm được, không thêm -s)','research':'nghiên cứu','transportation':'giao thông, vận tải','bus':'xe buýt','train':'tàu hoả','bike':'xe đạp','traffic':'lưu lượng giao thông','passenger':'hành khách','journey':'chuyến đi','beef':'thịt bò','salmon':'cá hồi','shrimp':'tôm','corn':'ngô, bắp','cucumber':'dưa chuột','oil':'dầu ăn','spices':'gia vị','herbs':'rau thơm, thảo mộc','healthy':'lành mạnh, tốt cho sức khoẻ','meal':'bữa ăn','team':'đội','match':'trận đấu','player':'cầu thủ, vận động viên','practice':'luyện tập','coach':'huấn luyện viên','win':'thắng','lose':'thua','fast':'nhanh (trạng từ)','carefully':'một cách cẩn thận','gently':'một cách nhẹ nhàng','salary':'tiền lương','rent':'tiền thuê nhà','taxes':'thuế','receipt':'hoá đơn, biên lai','coins':'tiền xu','bills':'hoá đơn (điện, nước...)','save':'tiết kiệm (tiền)','lend':'cho mượn, cho vay','borrow':'mượn, vay','own':'sở hữu','pay':'trả tiền','earn':'kiếm tiền','waste':'lãng phí','spend':'chi tiêu','charge':'thu phí, tính tiền','bargain':'món hời (mua được giá tốt)','discount':'giảm giá, tiền được giảm','refund':'hoàn tiền','exchange':'trao đổi (hàng hoá)','bank account':'tài khoản ngân hàng','loan':'khoản vay','denim':'vải bò (jean)','cotton':'bông, vải cotton','silk':'lụa','wool':'len','tight':'chật','loose':'rộng rãi, thoải mái','plain':'trơn (không hoạ tiết)','stylish':'thời trang, sành điệu','casual':'thông thường, thoải mái (trang phục)','formal':'trang trọng, lịch sự (trang phục)','classical':'cổ điển','reggae':'nhạc reggae của Jamaica','folk':'dân gian','rock':'nhạc rock','flute':'sáo','cello':'đàn cello','trumpet':'kèn trumpet','drums':'trống','fascinating':'hấp dẫn, thú vị',
+'feed':'cho ăn','wear':'mặc','make':'làm, chế tạo','look after':'chăm sóc','put on':'mặc vào','try on':'thử (quần áo)','go':'đi','take':'lấy, cầm theo (take a bus = đi xe buýt)','work':'làm việc','meet':'gặp gỡ','sing':'hát','dance':'nhảy, khiêu vũ','swim':'bơi','cook':'nấu ăn','read':'đọc','write':'viết','draw':'vẽ','paint':'vẽ, sơn màu'
+};
+const RULE = {
+101:'thì hiện tại hoàn thành với chủ ngữ số ít “she”: has + phân từ quá khứ; “already” đứng trước động từ chính trong câu khẳng định.',
+102:'“yet” đứng cuối câu hỏi/fủ định, diễn tả việc chưa xảy ra tính đến hiện tại.',
+103:'“since” đi với mốc thời gian (2019); phân biệt với “for” đi với khoảng thời gian.',
+104:'“for” đi với khoảng thời gian (five years).',
+105:'có mốc quá khứ “last week” nên dùng quá khứ đơn (moved), không dùng hiện tại hoàn thành.',
+106:'“just” + hiện tại hoàn thành diễn tả việc vừa mới xảy ra — vừa uống trà xong nên không khát.',
+107:'chủ ngữ “we” đi với have; “yet” đứng cuối câu phủ định.',
+108:'câu hỏi hiện tại hoàn thành chủ ngữ số nhiều: Have you + phân từ quá khứ...?',
+109:'chủ ngữ “he” số ít nên trợ động từ là Has trong câu hỏi hiện tại hoàn thành.',
+110:'“although” mở đầu mệnh đề nhượng bộ; động từ chính ở quá khứ (continued) vì hành động đã xảy ra.',
+111:'hai ý đối lập nối bằng “but”.',
+112:'“also” dùng để thêm ý “cũng”, đứng trước động từ chính; “too” thường đứng cuối câu.',
+113:'be interested in + V-ing (collecting).',
+114:'want + to V (to learn).',
+115:'enjoy + V-ing; động từ đi với enjoy là “listening to music”.',
+116:'decide + to V (to travel).',
+117:'“milk” không đếm được nên dùng “much”, không dùng many/a few.',
+118:'“books” đếm được nên dùng “many”.',
+119:'“friends” đếm được, số nhiều: “a few” (một vài).',
+120:'“oil” không đếm được: “a little” (một ít).',
+121:'“advice” không đếm được, dùng “some” trong câu khẳng định.',
+122:'cấu trúc too + tính từ: quá mức chịu đựng nên không ăn được.',
+123:'“homework” không đếm được: too much (quá nhiều).',
+124:'“people” đếm được: too many (quá nhiều người).',
+125:'tính từ + enough: old enough = đủ lớn tuổi.',
+126:'câu điều kiện loại 1 (thật, tương lai): If + hiện tại, will + động từ.',
+127:'câu điều kiện loại 1: If she studies hard, she will pass.',
+128:'vế if dùng hiện tại đơn (are), không dùng will be.',
+129:'trạng từ chỉ cách thức bổ nghĩa cho động từ speaks: well (không dùng good là tính từ).',
+130:'sau động từ drive cần trạng từ carefully, không dùng tính từ careful/careless.',
+131:'trợ động từ + trạng từ: answered easily (trả lời một cách dễ dàng).',
+132:'câu điều kiện loại 2 (không có thật ở hiện tại): If + quá khứ đơn (had), would...',
+133:'vế chính của điều kiện loại 2 dùng would + động từ nguyên mẫu (would leave).',
+134:'“If I found...” là điều kiện loại 2 nên vế chính dùng would move.',
+135:'so + tính từ + that...: kết quả của việc quá nhàm chán là ngủ gật.',
+136:'such + a/an + tính từ + danh từ + that...: such an exciting concert.',
+137:'hộp trống nên “nothing” (không có gì).',
+138:'trong câu hỏi dùng anyone (bất kỳ ai) cho người.',
+139:'“something” dùng trong câu khẳng định cho sự việc cụ thể chưa nói rõ.',
+140:'bị động số nhiều ở hiện tại: are made in Italy.',
+141:'bị động quá khứ số ít: was built in 2005.',
+142:'bị động quá khứ số nhiều: were cleaned yesterday.',
+143:'used to + động từ nguyên mẫu không “to” ở sau (play).',
+144:'did not use to + nguyên mẫu (drink), không chia động từ sau “use to”.',
+145:'quá khứ hoàn thành (had left) diễn tả việc xảy ra trước một mốc quá khứ khác (when I arrived).',
+146:'hành động xong trước (had finished) đứng trước hành động quá khứ đơn arrived.',
+147:'câu tường thuật lùi thì: said + was (từ is ở lời gốc).',
+148:'will ở lời gốc lùi thành would trong câu tường thuật.',
+149:'can ở lời gốc lùi thành could trong câu tường thuật.',
+150:'look forward to + V-ing (seeing), “to” ở đây là giới từ nên theo sau là V-ing.',
+151:'trật tự đúng: chủ ngữ + has + already + phân từ quá khứ + tân ngữ.',
+152:'câu hỏi hiện tại hoàn thành: Have + chủ ngữ + phân từ quá khứ + yet?',
+153:'“since” đi với mốc thời gian 2020: have lived here since 2020.',
+154:'“for” đi với khoảng thời gian two years: have known him for two years.',
+155:'mệnh đề nhượng bộ: Although + chủ ngữ + động từ (was), vế chính ở sau dấu phẩy.',
+156:'enjoy + V-ing: enjoys collecting coins.',
+157:'want + to V: want to learn English.',
+158:'“not much” đứng trước danh từ không đếm được (milk).',
+159:'tính từ + enough: old enough to drive (đủ tuổi lái xe).',
+160:'too + tính từ: This soup is too hot (quá nóng).',
+161:'điều kiện loại 1: If it rains, we will stay home.',
+162:'trạng từ bổ nghĩa cho động từ drives: very carefully.',
+163:'điều kiện loại 2 với “to be”: If I were rich, I would travel.',
+164:'so + tính từ + that: was so boring that I slept.',
+165:'something + to V: have something to say (có điều muốn nói).',
+166:'bị động hiện tại số nhiều + made of: are made of cotton.',
+167:'used to + nguyên mẫu: used to play tennis.',
+168:'quá khứ hoàn thành (had left) xảy ra trước quá khứ đơn (arrived).',
+169:'câu tường thuật lùi thì: said he was tired.',
+170:'Would you mind + V-ing...? (opening).',
+171:'Could you + động từ nguyên mẫu...? please đứng cuối câu nhờ vả.',
+172:'would like + a/an + danh từ: would like a refund.',
+173:'bị động số ít: is made of silk.',
+174:'mệnh lệnh thức: Read + tân ngữ + trạng từ (carefully).',
+175:'enjoy + V-ing: enjoys cooking dinner.',
+176:'“since” + mốc thời gian bắt đầu (2021) với hiện tại hoàn thành.',
+177:'“for” + khoảng thời gian (four years) với hiện tại hoàn thành.',
+178:'“just” diễn tả việc vừa mới xảy ra; động từ chia quá khứ/hoàn thành cho hợp ngữ cảnh.',
+179:'phủ định hiện tại hoàn thành: have not + phân từ quá khứ + yet.',
+180:'hai ý tương phản nối bằng Although ở đầu câu, vế chính theo sau dấu phẩy.',
+181:'enjoy + V-ing: enjoy collecting stamps.',
+182:'danh từ không đếm được “oil” với lượng nhỏ: a little.',
+183:'“people” đếm được số nhiều: There are too many people.',
+184:'too young to drive = not old enough to drive (chưa đủ tuổi lái xe).',
+185:'câu mệnh lệnh “Study hard and...” viết lại thành điều kiện loại 1: If you study hard, you will pass.',
+186:'“Do not hurry or...” viết lại thành điều kiện loại 1 phủ định ở vế if.',
+187:'tính từ bổ nghĩa cho danh từ driver chuyển thành trạng từ drives carefully.',
+188:'điều kiện loại 2: If + quá khứ, would + nguyên mẫu.',
+189:'điều kiện loại 2 với “be”: If I were not busy, I could travel.',
+190:'so + tính từ + that: was so interesting that...',
+191:'such + a/an + tính từ + danh từ + that: such an exciting concert that...',
+192:'hộp trống = “There is nothing in the box”.',
+193:'bị động hiện tại số nhiều: are made in Vietnam.',
+194:'bị động quá khứ số ít: was built in 2000.',
+195:'thói quen trong quá khứ: used to + nguyên mẫu (play).',
+196:'hành động xong trước hành động quá khứ khác: had finished... before...',
+197:'lời nói trực tiếp “I am tired” tường thuật thành he was tired.',
+198:'“I will call you” tường thuật thành she would call me (lùi thì và đổi ngôi).',
+199:'enjoy + V-ing: enjoy learning English.',
+200:'Would you mind if + chủ ngữ + quá khứ đơn (opened)? — câu hỏi xin phép lịch sự.'
+};
+const READ_DEF = {
+255:'“tidy” trong đoạn nghĩa là neat and clean — gọn gàng, sạch sẽ.',
+260:'“borrow” ở đây nghĩa là take temporarily and return later — mượn tạm rồi trả lại.',
+270:'“regularly” nghĩa là often and on a schedule — thường xuyên, đều đặn theo lịch.',
+275:'“bargain” nghĩa là something bought at a good price — món hời mua được giá tốt.',
+280:'“exchange” ở đây nghĩa là replace an item with another — đổi món này lấy món khác.',
+295:'“independent” nghĩa là able to do things without help — tự lập, làm được việc mà không cần người giúp.'
+};
+function evidenceFor(q){
+  if(!q.passage || !q.passage.text) return '';
+  const stop = new Set('the a an and or of to in is are was were be been it its this that with for on at by from as she he they them his her their him you we i not no yes very'.split(' '));
+  const words = (q.opts[q.a].toLowerCase().match(/[a-z']+/g) || []).filter(w => w.length > 2 && !stop.has(w));
+  if(!words.length) return '';
+  const sentences = q.passage.text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+  let best = '', bestScore = 0;
+  sentences.forEach(s => {
+    const low = s.toLowerCase();
+    const score = words.filter(w => low.includes(w)).length;
+    if(score > bestScore){ bestScore = score; best = s; }
+  });
+  return bestScore ? best : '';
+}
+const WHY4 = {
+201:'cuộc gọi đến công ty: người gọi muốn được nối máy tới Ms. Lee nên dùng mẫu câu “Could I speak to...?”; các đáp án còn lại nói về đồ ăn/trang phục/nhạc cụ, không liên quan đến việc gọi điện.',
+202:'nhân viên hỏi “Ai gọi vậy?” thì người gọi giới thiệu tên bằng “This is + tên” (This is Anna Smith).',
+203:'được báo Ms. Lee không có mặt, người gọi nhờ chuyển lời gọi lại: “Could you ask her to call me back?”',
+204:'đối phương nghe không rõ nên người nói đáp ứng bằng cách hứa nói to hơn: “I will speak more loudly”.',
+205:'đối phương nhờ nhắc lại; câu trả lời lịch sự là lặp lại thông tin (cuộc họp lúc 3 giờ) bắt đầu bằng “Of course”.',
+206:'kết thúc cuộc gọi: “Thank you for calling” đáp lại bằng “You are welcome. Goodbye.”',
+207:'câu hỏi “What do you think of...?” cần câu nêu quan điểm về đối tượng được hỏi: “I think they are convenient”.',
+208:'câu hỏi ý kiến “In your opinion, is...?” trả lời bằng niềm tin của mình: “Yes, I believe it helps students”.',
+209:'“How do you feel about this plan?” hỏi cảm nghĩ về kế hoạch, đáp án phù hợp là nêu đánh giá “I think it is a good idea”.',
+210:'“Do you agree with me?” chỉ cần đồng ý hoặc không; “Yes, I completely agree” đồng ý hoàn toàn.',
+211:'bất đồng ý lịch sự: thừa nhận ý của đối phương trước (“I see your point”) rồi mới đưa ý ngược lại (“but I prefer driving”).',
+212:'hỏi ý kiến về bộ phim, trả lời bằng tính từ cảm thán mạnh “absolutely fantastic” mới đúng mạch hội thoại.',
+213:'đường ướt nên đưa ra lời cảnh báo tức thời “Be careful when you drive!” chứ không nói sang chuyện khác.',
+214:'sau lời cảnh báo không chạm vào chảo nóng, đáp lại phù hợp là cảm ơn người đã cảnh báo.',
+215:'người hứa sẽ đến đúng giờ; người nghe đáp lại “I hope so. I am counting on you” (tôi trông cậy vào bạn).',
+216:'lời nhắc đừng quên bài tập được đáp lại bằng lời hứa “I promise I will bring it tomorrow” — promise dùng để cam kết làm việc trong tương lai.',
+217:'được nhắc mang ô khi ra ngoài, đáp lại “Thanks. I will.” là cách nhận lời ngắn gọn, lịch sự.',
+218:'được đề nghị giúp học tối nay, đáp lại bằng lời cảm ơn khen ngợi sự tử tế: “Thank you. That is very kind.”',
+219:'nhân viên cửa hàng hỏi lý do đổi áo bằng “Is there something wrong with it?” trước khi xử lý đổi/trả.',
+220:'được hỏi có hoá đơn không, đưa hoá đơn kèm câu “Yes, here it is.”',
+221:'áo quá nhỏ thì nhân viên mời lấy cỡ lớn hơn: “Would you like a larger size?”',
+222:'muốn hoàn tiền nhưng thiếu hoá đơn: cửa hàng phải xin lỗi và nêu điều kiện cần hoá đơn.',
+223:'được mời đổi sang cỡ khác, khách nhận lời và hỏi cỡ vừa: “Yes, please. Do you have a medium?”',
+224:'hết cỡ đó trong kho, khách nhờ cửa hàng đặt hàng giúp: “Could you order one for me?”',
+225:'hỏi giá thì trả lời bằng số tiền: “It is forty dollars.” Các đáp án còn lại nói về chất liệu/thời gian mua/độ chật.',
+226:'hỏi có giảm giá học sinh không, trả lời xác nhận mức giảm: “Yes, students get ten percent off”.',
+227:'xin thử đồ: nhân viên đồng ý và chỉ phòng thay đồ ở đằng kia.',
+228:'hỏi trả bằng thẻ được không, trả lời “Yes, we accept cards.”',
+229:'“Would you mind if I opened...?” là xin phép; đáp lại “No, not at all. Go ahead.” nghĩa là không phiền, cứ tự nhiên.',
+230:'mượn bút được cho mượn kèm “Sure. Here you are.” (chắc chắn rồi, đây này).',
+231:'xin dùng điện thoại nhưng chủ nhân đang cần dùng ngay nên từ chối lịch sự: “I am afraid I need it right now”.',
+232:'hỏi ngồi đây có được không, đáp lại “Yes, no problem.” là đồng ý thân thiện.',
+233:'“Do you mind helping me?” được đáp lại bằng “Not at all” (không phiền chút nào) rồi hỏi cần giúp gì.',
+234:'xin về sớm bị từ chối nhẹ nhàng bằng “I would rather you stayed until five” — prefer sb to do sth diễn tả ý muốn người khác làm gì.',
+235:'hỏi cách dùng máy giặt: bước đầu tiên là cho quần áo vào máy trước khi thêm bột giặt/chọn chương trình.',
+236:'hỏi bước tiếp theo theo trình tự hướng dẫn: sau khi cho đồ vào và bột giặt, chọn chương trình giặt.',
+237:'bột giặt cho vào đúng ngăn chứa (correct compartment) theo hướng dẫn sử dụng máy.',
+238:'máy dừng là bước cuối quá trình: lấy quần áo sạch ra.',
+239:'không hiểu bước hai thì nhờ giải thích lại: “Let me explain it again”.',
+240:'được nhắc đọc hướng dẫn trước, đáp lại “All right. I will read them carefully.” là nhận lời làm đúng yêu cầu.',
+241:'hỏi đường đến ngân hàng: chỉ dẫn theo trình tự đi thẳng rồi rẽ phải ở giao lộ.',
+242:'hỏi có máy ATM gần đây không: trả lời khẳng định kèm vị trí cụ thể (cạnh siêu thị).',
+243:'được nhờ mang hộp nặng, đáp lại đồng ý giúp đỡ ngay: “Certainly. Let me help you.”',
+244:'xin lỗi đến muộn được đáp lại “That is all right” (không sao đâu) — câu tha thứ lịch sự.',
+245:'“Thanks for your help” đáp lại bằng “You are welcome.”',
+246:'mời cà phê nhưng vừa uống xong: từ chối lịch sự bằng “No, thanks. I have just had some.” với just để nói việc vừa xảy ra.',
+247:'hỏi đã xong báo cáo chưa (yet): chưa xong nhưng sẽ xong tối nay — “Not yet, but I will finish it tonight”.',
+248:'được nhờ nói chậm lại, đáp lại đồng ý: “Of course. I will slow down.”',
+249:'nhận lời mời đi xem hoà nhạc bằng “Yes, I would love to.” — would love to diễn tả sự vui lòng chấp nhận lời mời.',
+250:'từ chối đi tối nay được đáp lại tiếc nuối “That is a pity. Maybe next time.” (thật đáng tiếc, lần sau nhé) — cách từ chối/đáp lại lịch sự, không thô lỗ.'
+};
+function topicTip(q){
+  const hay = (q.q + ' ' + q.opts[q.a]).toLowerCase();
+  const has = re => re.test(hay);
+  if(has(/change to passive/) || /^(is|are|was|were)\s+\w+ed\b/.test(q.opts[q.a].toLowerCase()) || has(/made in|built in|cleaned yesterday|made of/))
+    return 'Dấu hiệu nhận biết: chủ ngữ là vật được người khác tác động (áo được sản xuất, cầu được xây) nên dùng bị động be + phân từ quá khứ, chia “be” theo thì và số của chủ ngữ. Lỗi hay gặp: giữ thể chủ động (are making) hoặc quên trợ động từ “be”.';
+  if(has(/^\s*report:/) || /\bsaid\b/.test(hay))
+    return 'Dấu hiệu nhận biết: đề cho lời nói trực tiếp (thường trong ngoặc kép) nên phải tường thuật: lùi thì (am/is -> was, will -> would, can -> could) và đổi ngôi (I -> he/she, you -> me). Giữ nguyên thì như lời gốc là bẫy hay gặp nhất.';
+  if(has(/would you mind/))
+    return 'Dấu hiệu nhận biết: cấu trúc xin phép. “Would you mind + V-ing?” hỏi người khác giúp/làm gì; “Would you mind if + chủ ngữ + quá khứ đơn?” xin phép cho chính mình làm. Sau “mind” không dùng “to V” hay V nguyên mẫu.';
+  if(has(/\bhad\s+\w+ed\b/) || (has(/\bbefore\b/) && has(/\bwhen\b/)))
+    return 'Dấu hiệu nhận biết: hai hành động quá khứ, hành động xảy ra trước dùng quá khứ hoàn thành (had + phân từ quá khứ), hành động sau dùng quá khứ đơn. Đảo ngược thứ tự hai thì này là lỗi hay gặp.';
+  if(has(/used to/))
+    return 'Dấu hiệu nhận biết: thói quen đã có trong quá khứ nay không còn: used to + động từ nguyên mẫu. Lỗi hay gặp: thêm “to” lần nữa (used to to play) hoặc chia động từ sau “use to” thành quá khứ.';
+  if(has(/look forward to/))
+    return 'Dấu hiệu nhận biết: “look forward to” — “to” ở đây là giới từ nên động từ theo sau phải thêm -ing (seeing), không dùng nguyên mẫu.';
+  if(has(/\benjoy/))
+    return 'Dấu hiệu nhận biết: enjoy luôn đi với V-ing (enjoy learning/collecting/listening), không dùng “to V” và không dùng nguyên mẫu sau enjoy.';
+  if(has(/interested in/))
+    return 'Dấu hiệu nhận biết: be interested in + V-ing vì “in” là giới từ; động từ sau giới từ phải thêm -ing.';
+  if(has(/\b(want|decide)\b/))
+    return 'Dấu hiệu nhận biết: want/decide đi với to V (muốn/quyết định làm gì) nên động từ theo sau là “to + nguyên mẫu”, không dùng V-ing hay quá khứ.';
+  if(has(/\bif\b.*\bwould\b/) || has(/\bwere\b/))
+    return 'Dấu hiệu nhận biết: câu điều kiện loại 2 (giả định không có thật): If + quá khứ đơn (were với “be” cho mọi chủ ngữ) + would + nguyên mẫu. Dùng will ở vế chính là sai với loại này.';
+  if(has(/\bif\b/))
+    return 'Dấu hiệu nhận biết: câu điều kiện loại 1 (có thể xảy ra ở tương lai): vế “if” dùng hiện tại đơn, vế chính dùng will + nguyên mẫu. Không dùng will trong mệnh đề if.';
+  if(has(/\bsuch\b/) || has(/\bso\b.*\bthat\b/))
+    return 'Dấu hiệu nhận biết: “…that” diễn tả kết quả. “so + tính từ” đứng trước động từ be; “such + a/an + tính từ + danh từ” đứng trước danh từ. Nhầm so/such và quên a/an là lỗi hay gặp.';
+  if(has(/\btoo (much|many)\b/) || has(/\benough\b/) || has(/\btoo \w+ to\b/))
+    return 'Dấu hiệu nhận biết: too + tính từ = quá mức; too much + danh từ không đếm được, too many + danh từ đếm được; tính từ + enough (đặt enough sau tính từ, ví dụ old enough).';
+  if(has(/\b(much|many|a few|a little|some)\b/) && (q.part === 2))
+    return 'Dấu hiệu nhận biết: lượng từ đi theo loại danh từ — many/a few đi với danh từ đếm được số nhiều; much/a little đi với danh từ không đếm được; “some” dùng trong câu khẳng định cho danh từ không đếm được. Xác định danh từ đếm được hay không là bước đầu tiên.';
+  if(has(/\bsince \d/) || has(/\bsince \w+day/))
+    return 'Dấu hiệu nhận biết: “since” đi với mốc thời gian điểm bắt đầu (since 2019, since Monday), còn “for” đi với khoảng thời gian (for five years).';
+  if(has(/\bfor \w+ years?\b/) || has(/\bfor \w+ months?\b/))
+    return 'Dấu hiệu nhận biết: “for” đi với khoảng thời gian kéo dài (for five years, for two months) và dùng với hiện tại hoàn thành cho việc bắt đầu trong quá khứ còn tiếp diễn.';
+  if(has(/\byesterday\b/) || has(/\blast week\b/) || has(/\bago\b/))
+    return 'Dấu hiệu nhận biết: có mốc quá khứ xác định (yesterday, last week, ... ago) thì dùng quá khứ đơn, không dùng hiện tại hoàn thành.';
+  if(has(/\balready\b/) || has(/\byet\b/) || has(/\bjust\b/))
+    return 'Dấu hiệu nhận biết: already dùng trong câu khẳng định (việc đã xong), yet đứng cuối câu hỏi/phủ định (chưa), just diễn tả việc vừa mới xảy ra — cả ba đều đi với hiện tại hoàn thành (have/has + phân từ quá khứ).';
+  if(has(/\balthough\b/))
+    return 'Dấu hiệu nhận biết: “although” mở đầu mệnh đề nhượng bộ (mặc dù...) và đứng đầu câu thì vế chính theo sau dấu phẩy; hai vế trái ngược nhau về ý.';
+  if(has(/\bbut\b/) || has(/\balso\b/))
+    return 'Dấu hiệu nhận biết: “but” nối hai ý đối lập/trái ngược; “also” có nghĩa “cũng”, đứng trước động từ chính (còn “too” đứng cuối câu).';
+  if(has(/\b(something|anything|nothing|anyone|everybody|somewhere)\b/))
+    return 'Dấu hiệu nhận biết: đại từ bất định theo loại câu — something/nothing cho vật trong câu khẳng định/phủ định tương ứng, anyone cho người trong câu hỏi, everybody cho mọi người.';
+  if(/\w+ly$/.test(q.opts[q.a].trim().toLowerCase()) || has(/\b(well|fast)\b/))
+    return 'Dấu hiệu nhận biết: chỗ trống bổ nghĩa cho động từ nên cần trạng từ (thường kết thúc -ly như carefully/easily, hoặc well/fast bất quy tắc), không dùng tính từ như careful/good.';
+  return '';
+}
+function evidenceWords(q){
+  if(!q.passage || !q.passage.text) return {sentence: '', words: []};
+  const stop = new Set('the a an and or of to in is are was were be been it its this that with for on at by from as she he they them his her their him you we i not no yes very'.split(' '));
+  const words = (q.opts[q.a].toLowerCase().match(/[a-z']+/g) || []).filter(w => w.length > 2 && !stop.has(w));
+  const sentences = q.passage.text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+  let best = '', bestScore = 0, bestWords = [];
+  sentences.forEach(s => {
+    const low = s.toLowerCase();
+    const matched = [...new Set(words.filter(w => low.includes(w)))];
+    if(matched.length > bestScore){ bestScore = matched.length; best = s; bestWords = matched; }
+  });
+  return {sentence: bestScore ? best : '', words: bestWords};
+}
+function explainFor(q){
+  const L = LETTERS[q.a], correct = q.opts[q.a];
+  if(q.part === 1){
+    const gloss = GLOSS[correct.toLowerCase()];
+    const completed = q.q.replace('___', correct);
+    const after = (q.q.split('___')[1] || '').trim().replace(/^[.,:;!?]+/, '').split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
+    const phrase = correct + (after ? ' ' + after : '');
+    const distractors = q.opts.map((opt, i) => i === q.a ? null : (GLOSS[opt.toLowerCase().trim()] ? LETTERS[i] + '. ' + opt + ' (' + GLOSS[opt.toLowerCase().trim()] + ')' : null)).filter(Boolean);
+    return 'Đáp án ' + L + '. “' + completed + '” — cụm “' + phrase + '” là cách diễn đạt đúng trong ngữ cảnh này' + (gloss ? '; “' + correct + '” nghĩa là ' + gloss : '') + '.' + (distractors.length ? ' Các lựa chọn còn lại không hợp với chỗ trống: ' + distractors.join('; ') + '.' : '');
+  }
+  if(q.part === 2 || q.part === 3){
+    let prefix = '';
+    if(q.part === 3){
+      if(/^Arrange:/i.test(q.q)) prefix = 'Bài sắp xếp từ: giữ đúng trật tự Chủ ngữ + trợ động từ/động từ + bổ ngữ, rồi mới xét nghĩa. ';
+      else if(/^Combine:/i.test(q.q)) prefix = 'Bài nối câu: hai mệnh đề gốc phải được nối bằng từ nối thể hiện đúng quan hệ ý (tương phản/kết quả/điều kiện), giữ nguyên nội dung hai vế. ';
+      else if(/^Change to passive:/i.test(q.q)) prefix = 'Bài đổi sang bị động: tân ngữ của câu chủ động thành chủ ngữ, thêm “be” chia đúng thì/số + phân từ quá khứ, “by...” có thể lược nếu không cần thiết. ';
+      else if(/^Report:/i.test(q.q)) prefix = 'Bài tường thuật lời nói: lùi thì và đổi ngôi xưng hô cho khớp với người kể. ';
+      else prefix = 'Bài viết lại câu: giữ nguyên ý gốc, chỉ thay cấu trúc theo yêu cầu của đề. ';
+    }
+    const tip = topicTip(q);
+    return 'Đáp án ' + L + ': “' + correct + '” — ' + prefix + (RULE[q.n] || '') + (tip ? ' ' + tip : '');
+  }
+  if(q.part === 4){
+    return 'Đáp án ' + L + ': “' + correct + '” — ' + (WHY4[q.n] || 'đây là câu trả lời đáp ứng trực tiếp lời nói của nhân vật A trong tình huống giao tiếp.');
+  }
+  if(q.part === 5){
+    const ev = evidenceWords(q);
+    let s = 'Đáp án ' + L + ': “' + correct + '”.';
+    if(READ_DEF[q.n]) s += ' ' + READ_DEF[q.n];
+    if(ev.sentence) s += ' Căn cứ trong đoạn: “' + ev.sentence + '”' + (ev.words.length ? ' — từ khóa nối đáp án với đoạn: ' + ev.words.join(', ') + '.' : '.');
+    else if(!READ_DEF[q.n]) s += ' Thông tin này nằm trong đoạn đọc ở trên — hãy đối chiếu từng lựa chọn với chi tiết trong đoạn trước khi chọn.';
+    return s;
+  }
+  return 'Đáp án ' + L + ': “' + correct + '”.';
+}
 let answers = {}, checked = {}, marked = {}, skipped = {}, justWrong = {}, wrongTry = {}, highlights = {}, current = 0, finished = false;
 let hlMode = false, hlColor = 0;
 const HL_COLORS = ['#F2C811','#5BCB77','#55B8E8','#F28BC0','#F5A44A'];
@@ -399,6 +726,8 @@ function loadState(){
     if(s && s.highlights && typeof s.highlights === 'object') highlights = s.highlights;
     if(s && s.skipped && typeof s.skipped === 'object') skipped = s.skipped;
     if(s && s.wrongTry && typeof s.wrongTry === 'object') wrongTry = s.wrongTry;
+    // Dữ liệu cũ: wrongTry từng là boolean (true) -> chuyển thành bộ đếm (1)
+    Object.keys(wrongTry).forEach(k => { if(wrongTry[k] === true) wrongTry[k] = 1; });
     // Chuyển dữ liệu cũ: câu đã khoá mà sai -> thành "bỏ qua" (checked nay chỉ còn đúng)
     QUESTIONS.forEach(q => { if(checked[q.n] && answers[q.n] !== q.a){ delete checked[q.n]; skipped[q.n] = true; } });
     if(s && Number.isInteger(s.current) && s.current >= 0 && s.current < QUESTIONS.length) current = s.current;
@@ -644,8 +973,10 @@ function render(){
     return '<label class="' + cls + '"><input type="radio" name="q_cur" value="' + oi + '"' + (oi === chosen ? ' checked' : '') + extra + ' /><span class="circle">' + LETTERS[oi] + '</span><span class="chip">' + applyHl(opt, q.n) + '</span></label>';
   }).join('');
   let fb = '';
-  if(isSkipped){
-    fb = '<div class="feedback show info">Bạn đã bỏ qua câu này. Đáp án đúng: <b>' + LETTERS[q.a] + '. ' + esc(q.opts[q.a]) + '</b></div>';
+  if(checked[q.n]){
+    fb = '<div class="feedback show exp-box"><b class="exp-title">Giải thích:</b> ' + esc(explainFor(q)) + '</div>';
+  } else if(isSkipped){
+    fb = '<div class="feedback show exp-box"><b class="exp-title">Giải thích:</b> Bạn đã bỏ qua câu này. ' + esc(explainFor(q)) + '</div>';
   }
   document.getElementById('qslot').innerHTML =
     '<p class="q-label">Câu ' + q.n + ' ' + flag + '</p>'
@@ -690,7 +1021,7 @@ function checkCurrent(){
     saveState(); render(); showToast(hadWrong ? 'correct-after-wrong' : 'correct');
   } else {
     justWrong[q.n] = true;
-    wrongTry[q.n] = true;
+    wrongTry[q.n] = (wrongTry[q.n] || 0) + 1;
     playSfx('wrong');
     saveState(); render(); showToast('wrong');
   }
@@ -725,24 +1056,135 @@ function finish(){
   finished = true;
   hideToast();
   playSfx('finish');
-  const c = counts();
-  const skippedCount = Object.keys(skipped).length;
-  const pct = Math.round((c.correct / 300) * 100);
-  const msg = pct === 100 ? 'Xuất sắc! Bạn đúng hết tất cả câu đã kiểm tra.' : pct >= 80 ? 'Rất tốt! Ôn lại vài câu sai là chắc bài.' : pct >= 50 ? 'Tạm ổn — hãy quay lại các câu chưa đúng để nhớ chắc hơn.' : 'Nên ôn lại từng phần rồi luyện tiếp nhé.';
-  const ranges = [[1,'Phần 1 · Từ vựng',1,100],[2,'Phần 2 · Ngữ pháp',101,150],[3,'Phần 3 · Xếp/viết lại câu',151,200],[4,'Phần 4 · Giao tiếp',201,250],[5,'Phần 5 · Đọc hiểu',251,300]];
-  const chips = ranges.map(r => {
-    let ok = 0, done = 0;
-    QUESTIONS.forEach(q => { if(q.n >= r[2] && q.n <= r[3]){ if(answers[q.n] != null) done++; if(checked[q.n] && answers[q.n] === q.a) ok++; }});
-    return '<span class="pb-chip">' + r[1] + ': <b>' + ok + '/' + done + '</b> đúng</span>';
+  let points = 0, firstCorrect = 0;
+  QUESTIONS.forEach(q => {
+    if(checked[q.n]){
+      const w = wrongTry[q.n] || 0;
+      points += [1, 0.75, 0.5, 0.25][w] || 0;
+      if(w === 0) firstCorrect++;
+    }
+  });
+  const score = points / 30;
+  const scoreTxt = score.toFixed(2);
+  const ringPct = (points / 300) * 100;
+  const wrongCount = 300 - firstCorrect;
+  const PTS = ['1đ', '0,75đ', '0,5đ', '0,25đ'];
+  const icoDoc = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
+  const icoOk = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  const icoNo = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const icoPct = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/></svg>';
+  const icoClip = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 9h6M9 13h6M9 17h4"/></svg>';
+  const icoTrophy = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 21h7M12 17c-1.5 0-2.5 1.3-2.5 2.5h5c0-1.2-1-2.5-2.5-2.5z"/></svg>';
+  const board = [
+    {name:'Ngọc Minh', score:9.5, ava:'g', ini:'N'},
+    {name:'Hạ Vy', score:8.2, ava:'s', ini:'H'},
+    {name:'Bạn', score:score, ava:'m', ini:'B', me:true}
+  ].sort((a,b) => b.score - a.score);
+  const lbRows = board.map((r,i) =>
+    '<div class="lb-row' + (r.me ? ' me' : '') + '">'
+    + '<span class="lb-rank r' + (i+1) + '">' + (i+1) + '</span>'
+    + '<span class="lb-ava ' + r.ava + '">' + r.ini + '</span>'
+    + '<span class="lb-name">' + r.name + '</span>'
+    + '<span class="lb-score">' + r.score.toFixed(2) + '</span>'
+    + '</div>'
+  ).join('');
+  const L = i => 'ABCD'[i];
+  const icoChk = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  const icoX = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const icoSkip = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h11M12 7l5 5-5 5"/></svg>';
+  const badCount = wrongCount;
+  const ansRows = QUESTIONS.map((q, i) => {
+    const w = wrongTry[q.n] || 0;
+    const first = !!checked[q.n] && w === 0;
+    const ch = answers[q.n] != null ? L(Number(answers[q.n])) : null;
+    let cls, ic, tx;
+    if(first){
+      cls = 'ok'; ic = icoChk;
+      tx = '<b>Đáp án: ' + L(q.a) + '</b> · Bạn chọn: ' + L(Number(answers[q.n])) + ' · Đúng lần đầu (' + PTS[0] + ')';
+    } else if(checked[q.n]){
+      cls = 'retry'; ic = icoChk;
+      tx = '<b>Đáp án: ' + L(q.a) + '</b> · Bạn chọn: ' + L(Number(answers[q.n])) + ' · Đúng lần ' + (w + 1) + ' (' + (PTS[w] || '0đ') + ')';
+    } else if(ch){
+      cls = 'bad'; ic = icoX;
+      tx = '<b>Đáp án: ' + L(q.a) + '</b> · Bạn chọn: ' + ch;
+    } else {
+      cls = 'skip'; ic = icoSkip;
+      tx = 'Bỏ qua · <b>Đáp án: ' + L(q.a) + '</b>';
+    }
+    return '<div class="ans-row ' + cls + '" data-i="' + i + '" data-ok="' + first + '">'
+      + '<span class="ans-num">Câu ' + q.n + '</span>'
+      + '<span class="ans-ic">' + ic + '</span>'
+      + '<span class="ans-tx">' + tx + '</span>'
+      + '</div>';
   }).join('');
+  const icoAnsHead = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v0M9 10l2 2 4-4M9 16h6"/></svg>';
+  const ansCard =
+    '<section class="finish-card" id="ans-card">'
+    + '<header class="fc-head">' + icoAnsHead + '<span>ĐÁP ÁN</span></header>'
+    + '<div class="ans-filters">'
+    +   '<button type="button" class="ans-fbtn' + (badCount ? ' active' : '') + '" id="ansf-bad">Câu chưa đúng (' + badCount + ')</button>'
+    +   '<button type="button" class="ans-fbtn' + (badCount ? '' : ' active') + '" id="ansf-all">Tất cả 300 câu</button>'
+    + '</div>'
+    + '<div class="ans-list" id="ans-list">'
+    +   '<div class="ans-empty" id="ans-empty" hidden>Tuyệt vời! Không có câu nào sai.</div>'
+    +   ansRows
+    + '</div>'
+    + '</section>';
   document.getElementById('passage-slot').innerHTML = '';
   document.getElementById('part-title').textContent = 'KẾT QUẢ';
   document.getElementById('part-instr').textContent = 'English 2 Final Test Review';
   document.getElementById('qslot').innerHTML =
-    '<div class="result-score">' + c.correct + '/300</div>'
-    + '<p style="margin:0 0 6px;color:var(--ink-muted)">' + esc(msg) + '</p>'
-    + '<p style="margin:0;color:var(--ink-muted)">Đúng ' + c.correct + ' câu · Đã trả lời ' + c.answered + '/300 câu (' + pct + '% trên tổng số câu).' + (skippedCount ? ' Đã bỏ qua ' + skippedCount + ' câu.' : '') + '</p>'
-    + '<div class="part-break">' + chips + '</div>';
+    '<div class="finish-wrap">'
+    + '<section class="finish-card">'
+    +   '<header class="fc-head">' + icoClip + '<span>TỔNG KẾT KỲ THI</span></header>'
+    +   '<div class="finish-ring">'
+    +     '<svg viewBox="0 0 200 200">'
+    +       '<circle class="ring-bg" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>'
+    +       '<circle class="ring-fg" cx="100" cy="100" r="88" fill="none" stroke-width="12" stroke-linecap="round" data-c="' + (2 * Math.PI * 88) + '"/>'
+    +     '</svg>'
+    +     '<div class="finish-pct">' + scoreTxt + '<span class="pct-of">/10</span></div>'
+    +   '</div>'
+    +   '<div class="stat-grid">'
+    +     '<div class="stat"><span class="stat-ico doc">' + icoDoc + '</span><span class="stat-label">Tổng số câu</span><b class="stat-val">300</b></div>'
+    +     '<div class="stat"><span class="stat-ico ok">' + icoOk + '</span><span class="stat-label">Đúng (lần đầu)</span><b class="stat-val">' + firstCorrect + '</b></div>'
+    +     '<div class="stat"><span class="stat-ico no">' + icoNo + '</span><span class="stat-label">Sai (lần đầu)</span><b class="stat-val">' + wrongCount + '</b></div>'
+    +     '<div class="stat"><span class="stat-ico pct">' + icoPct + '</span><span class="stat-label">Điểm (thang 10)</span><b class="stat-val">' + scoreTxt + '</b></div>'
+    +   '</div>'
+    +   '<p class="finish-note">Thang điểm: đúng lần đầu 1đ · lần 2 0,75đ · lần 3 0,5đ · lần 4 0,25đ. Sai từ lần đầu tính là câu sai.</p>'
+    + '</section>'
+    + '<section class="finish-card">'
+    +   '<header class="fc-head">' + icoTrophy + '<span>BẢNG XẾP HẠNG</span></header>'
+    +   '<div class="lb-rows">' + lbRows + '</div>'
+    + '</section>'
+    + ansCard
+    + '</div>';
+  const fg = document.querySelector('.finish-ring .ring-fg');
+  if(fg){
+    const C = Number(fg.dataset.c);
+    fg.style.strokeDasharray = C;
+    fg.style.strokeDashoffset = C;
+    requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = C * (1 - ringPct / 100); }));
+  }
+  const fbad = document.getElementById('ansf-bad');
+  const fall = document.getElementById('ansf-all');
+  const ansRowsEl = Array.prototype.slice.call(document.querySelectorAll('#ans-list .ans-row'));
+  const ansEmpty = document.getElementById('ans-empty');
+  const setAnsFilter = f => {
+    ansRowsEl.forEach(r => { r.hidden = !(f === 'all' || r.dataset.ok !== 'true'); });
+    ansEmpty.hidden = !(f === 'bad' && badCount === 0);
+    fbad.classList.toggle('active', f === 'bad');
+    fall.classList.toggle('active', f === 'all');
+  };
+  fbad.addEventListener('click', () => setAnsFilter('bad'));
+  fall.addEventListener('click', () => setAnsFilter('all'));
+  setAnsFilter(badCount ? 'bad' : 'all');
+  document.getElementById('ans-list').addEventListener('click', e => {
+    const row = e.target.closest('.ans-row');
+    if(!row) return;
+    finished = false;
+    goTo(Number(row.dataset.i));
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
   document.getElementById('q-count-text').textContent = '300/300';
   const pb = document.getElementById('btn-primary');
   pb.disabled = false; pb.textContent = 'Làm lại';
