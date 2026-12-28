@@ -1,11 +1,12 @@
 ﻿/* Service worker – Ôn Tập Anh Văn 2
    Chiến lược: cache-first (học offline), cập nhật ngầm bản mới khi có mạng. */
-const CACHE = 'anhvan2-v55';
+const CACHE = 'anhvan2-v58';
 const ASSETS = [
   'index.html',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
+  'apple-touch-icon.png',
   'exams/Anh Văn 2 - Thi Tổng Hợp.html',
   'exams/Anh Văn 2 - Review Vocab 2.html',
   'exams/English-2-Final-Test-Review.html',

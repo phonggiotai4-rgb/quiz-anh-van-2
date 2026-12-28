@@ -169,40 +169,63 @@ html[data-theme="dark"] .ql-cell.is-first{color:#0B1917}
 .ql-sw.todo{background:var(--surface)}
 .ql-sw.current{background:var(--surface);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary)}
 @media (max-width:560px){.qlist-grid{grid-template-columns:repeat(6,1fr);gap:8px}}
-.finish-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 0 4px}
-.finish-card{width:100%;max-width:640px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px;text-align:center}
+.card:has(.finish-wrap){background:transparent;border:none;box-shadow:none;padding:0;min-height:0}
+.card:has(.finish-wrap)>.part-title,.card:has(.finish-wrap)>.part-instr{display:none}
+.finish-wrap{display:flex;flex-direction:column;gap:18px;padding:2px 0 4px}
+.finish-card{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px;text-align:center}
 .fc-head{display:flex;align-items:center;justify-content:center;gap:9px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border)}
 .fc-head svg{color:var(--accent);flex:0 0 auto}
 .fc-head span{font-size:13.5px;font-weight:800;letter-spacing:.9px;color:var(--ink)}
-.finish-ring{position:relative;width:230px;height:230px;margin:2px auto 20px}
-.finish-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
-.finish-ring .ring-bg{stroke:var(--border)}
-.finish-ring .ring-fg{stroke:var(--ok);transition:stroke-dashoffset 1s ease .15s}
-.finish-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:var(--primary-dark);font-variant-numeric:tabular-nums}
-.finish-pct .pct-of{font-size:20px;font-weight:700;color:var(--ink-muted);margin-left:4px}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
-.stat{border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:12px 10px}
-.stat-ico{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;margin-bottom:8px}
-.stat-ico.doc{background:var(--primary-soft);color:var(--primary)}
-.stat-ico.ok{background:var(--ok-soft);color:var(--ok)}
-.stat-ico.no{background:var(--no-soft);color:var(--no)}
-.stat-ico.pct{background:var(--amber-soft);color:var(--amber)}
-.stat-label{display:block;font-size:12.5px;color:var(--ink-muted);margin-bottom:2px}
-.stat-val{display:block;font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.finish-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-muted);text-align:center}
-.lb-rows{display:flex;flex-direction:column;gap:10px}
-.lb-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
-.lb-row.me{border:2px solid var(--primary);background:var(--primary-soft)}
-.lb-rank{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
-.lb-rank.r1{background:#FBEFC8;color:#8A6A00}
-.lb-rank.r2{background:#E9EDEC;color:#5E6B68}
-.lb-rank.r3{background:#F6E3D4;color:#9C5A2E}
-.lb-ava{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
-.lb-ava.g{background:#FBEFC8;color:#8A6A00}
-.lb-ava.s{background:#E9EDEC;color:#5E6B68}
-.lb-ava.m{background:var(--primary);color:#fff}
-.lb-name{flex:1;font-size:15px;font-weight:700;color:var(--ink);text-align:left}
-.lb-score{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.finish-top{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.res-card{text-align:center}
+.res-title{margin:4px 0 10px;font-size:21px;font-weight:800;color:var(--ink)}
+.res-score{margin:0 0 16px;font-size:15px;color:var(--ink)}
+.res-score b{font-size:29px;font-weight:800;margin-left:8px;font-variant-numeric:tabular-nums}
+.res-exam{margin:0;padding:14px 0 12px;border-top:1px solid var(--border);font-size:15px;font-weight:700;color:var(--ink)}
+.res-rows{border-top:1px solid var(--border);padding:12px 2px 2px;display:flex;flex-direction:column;gap:13px;text-align:left}
+.res-row{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--ink)}
+.res-row svg{color:var(--ink-muted);flex:0 0 auto}
+.res-row .rv{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.res-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-muted)}
+.res-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.res-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;padding:12px 14px;font-size:15px;font-weight:600;background:var(--surface);min-height:48px}
+.res-btn.retry{border:1.5px solid #E8732A;color:#E8732A}
+.res-btn.retry:hover{background:#FDF0E7}
+.res-btn.view{border:1.5px solid #2B4BC9;color:#2B4BC9}
+.res-btn.view:hover{background:#EDF0FD}
+.res-btn.wrong{grid-column:1/-1;border:1.5px solid #D92B2B;color:#D92B2B}
+.res-btn.wrong:hover{background:#FDECEC}
+.res-btn.wrong[disabled]{opacity:.5;cursor:default}
+html[data-theme="dark"] .res-btn.retry:hover{background:rgba(232,115,42,.12)}
+html[data-theme="dark"] .res-btn.view:hover{background:rgba(90,120,255,.14)}
+html[data-theme="dark"] .res-btn.wrong:hover{background:rgba(217,43,43,.14)}
+.lb-card{text-align:left}
+.lb-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lb-head .trophy{color:#F5B800;flex:0 0 auto}
+.lb-title{margin:0;font-size:24px;font-weight:800;color:var(--ink)}
+.lb-count{border:1.5px solid #B9C4F2;color:#2B4BC9;background:#EEF1FE;border-radius:999px;padding:4px 13px;font-size:14px;font-weight:600}
+html[data-theme="dark"] .lb-count{background:rgba(90,120,255,.14)}
+.share-btn{display:inline-flex;align-items:center;gap:8px;margin:16px 0 4px;border:1.5px solid #B9C4F2;color:#2B4BC9;background:#EEF1FE;border-radius:10px;padding:9px 18px;font-size:15px;font-weight:600}
+.share-btn:hover{background:#DFE5FD}
+html[data-theme="dark"] .share-btn{background:rgba(90,120,255,.14)}
+.lb-rows{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.lb-row{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid var(--border-strong);border-radius:12px;background:var(--surface)}
+.lb-row.top1{border-color:#F5B800;background:#FFFBEB}
+html[data-theme="dark"] .lb-row.top1{background:rgba(245,184,0,.09)}
+.lb-row.me{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary)}
+.lb-rank{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#fff;background:#8A9BA8;box-shadow:0 3px 8px rgba(28,36,34,.18)}
+.lb-rank.r1{background:#FFC91A}
+.lb-rank.r2{background:#8A9BA8}
+.lb-rank.r3{background:#C97E4A}
+.lb-ava{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;background:#ECEFF1;color:var(--ink)}
+html[data-theme="dark"] .lb-ava{background:#2B3835;color:#EEF3F1}
+.lb-meta{flex:1;min-width:0;text-align:left}
+.lb-name{display:block;font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-score{display:block;font-size:16px;font-weight:700;color:#6DBE00;font-variant-numeric:tabular-nums}
+.lb-time{display:flex;align-items:center;gap:5px;font-size:13.5px;color:var(--ink-muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.lb-crown{flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#C8D0D4;background:#EFF2F3}
+html[data-theme="dark"] .lb-crown{background:#222E2B;color:#5E6B68}
+.lb-row.top1 .lb-crown{color:#fff;background:#FFC91A}
 .ans-filters{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .ans-fbtn{border:1px solid var(--border-strong);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink-muted);font-family:inherit;cursor:pointer}
 .ans-fbtn.active{background:var(--primary);border-color:var(--primary);color:#fff}
@@ -219,7 +242,8 @@ html[data-theme="dark"] .ql-cell.is-first{color:#0B1917}
 .ans-row.skip .ans-ic{color:var(--amber)}
 .ans-row.retry .ans-ic{color:var(--amber)}
 .ans-empty{border:1px dashed var(--border-strong);border-radius:9px;padding:14px;font-size:13.5px;color:var(--ok);font-weight:700;text-align:center}
-@media (max-width:560px){.finish-card{padding:16px 14px}.finish-ring{width:180px;height:180px;margin-bottom:14px}.finish-pct{font-size:40px}.stat-grid{grid-template-columns:repeat(2,1fr)} .lb-name{font-size:14px}.lb-score{font-size:16px}}
+@media (max-width:860px){.finish-top{grid-template-columns:1fr}}
+@media (max-width:560px){.finish-card{padding:16px 14px}.res-title{font-size:19px}.lb-title{font-size:21px}.lb-rank,.lb-ava{width:44px;height:44px}.lb-crown{width:36px;height:36px}.res-btns{grid-template-columns:1fr}.res-btn.wrong{grid-column:auto}}
 @media (max-width:760px){
   .card{padding:20px 18px 28px;min-height:0}
   .no-limit span{display:none}
@@ -663,7 +687,7 @@ function explainFor(q){
   }
   return 'Đáp án ' + L + ': “' + correct + '”.';
 }
-let answers = {}, checked = {}, marked = {}, skipped = {}, justWrong = {}, wrongTry = {}, highlights = {}, current = 0, finished = false;
+let answers = {}, checked = {}, marked = {}, skipped = {}, justWrong = {}, wrongTry = {}, highlights = {}, current = 0, finished = false, startedAt = Date.now();
 let hlMode = false, hlColor = 0;
 const HL_COLORS = ['#F2C811','#5BCB77','#55B8E8','#F28BC0','#F5A44A'];
 let soundOn = true;
@@ -731,9 +755,17 @@ function loadState(){
     // Chuyển dữ liệu cũ: câu đã khoá mà sai -> thành "bỏ qua" (checked nay chỉ còn đúng)
     QUESTIONS.forEach(q => { if(checked[q.n] && answers[q.n] !== q.a){ delete checked[q.n]; skipped[q.n] = true; } });
     if(s && Number.isInteger(s.current) && s.current >= 0 && s.current < QUESTIONS.length) current = s.current;
+    if(s && Number.isFinite(s.startedAt) && s.startedAt > 0) startedAt = s.startedAt;
   }catch(e){}
 }
-function saveState(){ try{localStorage.setItem(STORE_KEY, JSON.stringify({answers, checked, marked, skipped, wrongTry, highlights, current}));}catch(e){} }
+function saveState(){ try{localStorage.setItem(STORE_KEY, JSON.stringify({answers, checked, marked, skipped, wrongTry, highlights, current, startedAt}));}catch(e){} }
+function fmtDuration(ms){
+  const s = Math.max(0, Math.round(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  if(h) return h + ' giờ ' + m + ' phút';
+  if(m) return m + ' phút ' + sec + ' giây';
+  return sec + ' giây';
+}
 function applyHl(text, n){
   let html = esc(text);
   const items = (highlights[n] || []).slice().sort((a, b) => b.t.length - a.t.length);
@@ -1074,18 +1106,23 @@ function finish(){
   const icoNo = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const icoPct = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/></svg>';
   const icoClip = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 9h6M9 13h6M9 17h4"/></svg>';
-  const icoTrophy = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 21h7M12 17c-1.5 0-2.5 1.3-2.5 2.5h5c0-1.2-1-2.5-2.5-2.5z"/></svg>';
+  const icoTrophy = '<svg class="trophy" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 21h7M12 17c-1.5 0-2.5 1.3-2.5 2.5h5c0-1.2-1-2.5-2.5-2.5z"/></svg>';
+  const icoCrown = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8.5l4.5 4L12 6l4.5 6.5 4.5-4L19.5 18h-15L3 8.5zm1.8 11h14.4a1 1 0 0 1 1 1v.5H4.8v-.5a1 1 0 0 1 1-1z"/></svg>';
+  const icoClockSm = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const durationTxt = fmtDuration(Date.now() - startedAt);
   const board = [
-    {name:'Ngọc Minh', score:9.5, ava:'g', ini:'N'},
-    {name:'Hạ Vy', score:8.2, ava:'s', ini:'H'},
-    {name:'Bạn', score:score, ava:'m', ini:'B', me:true}
+    {name:'Ngọc Minh', score:9.5, ini:'NM', time:'1 phút 10 giây'},
+    {name:'Hạ Vy', score:8.2, ini:'HV', time:'1 phút 28 giây'},
+    {name:'Bạn', score:score, ini:'B', me:true, time:durationTxt}
   ].sort((a,b) => b.score - a.score);
   const lbRows = board.map((r,i) =>
-    '<div class="lb-row' + (r.me ? ' me' : '') + '">'
+    '<div class="lb-row' + (i === 0 ? ' top1' : '') + (r.me ? ' me' : '') + '">'
     + '<span class="lb-rank r' + (i+1) + '">' + (i+1) + '</span>'
-    + '<span class="lb-ava ' + r.ava + '">' + r.ini + '</span>'
-    + '<span class="lb-name">' + r.name + '</span>'
-    + '<span class="lb-score">' + r.score.toFixed(2) + '</span>'
+    + '<span class="lb-ava">' + r.ini + '</span>'
+    + '<span class="lb-meta"><span class="lb-name">' + r.name + '</span>'
+    + '<span class="lb-score">' + r.score.toFixed(2) + ' điểm</span>'
+    + '<span class="lb-time">' + icoClockSm + r.time + '</span></span>'
+    + '<span class="lb-crown">' + icoCrown + '</span>'
     + '</div>'
   ).join('');
   const L = i => 'ABCD'[i];
@@ -1131,40 +1168,67 @@ function finish(){
     + '</div>'
     + '</section>';
   document.getElementById('passage-slot').innerHTML = '';
-  document.getElementById('part-title').textContent = 'KẾT QUẢ';
-  document.getElementById('part-instr').textContent = 'English 2 Final Test Review';
+  document.getElementById('part-title').textContent = '';
+  document.getElementById('part-instr').textContent = '';
+  const icoUser = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>';
+  const icoClock = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const icoCheckCircle = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>';
+  const icoEdit = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg>';
+  const icoRetry = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>';
+  const icoShare = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  const firstBadIdx = QUESTIONS.findIndex(q => !(checked[q.n] && !(wrongTry[q.n] || 0)));
   document.getElementById('qslot').innerHTML =
     '<div class="finish-wrap">'
-    + '<section class="finish-card">'
-    +   '<header class="fc-head">' + icoClip + '<span>TỔNG KẾT KỲ THI</span></header>'
-    +   '<div class="finish-ring">'
-    +     '<svg viewBox="0 0 200 200">'
-    +       '<circle class="ring-bg" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>'
-    +       '<circle class="ring-fg" cx="100" cy="100" r="88" fill="none" stroke-width="12" stroke-linecap="round" data-c="' + (2 * Math.PI * 88) + '"/>'
-    +     '</svg>'
-    +     '<div class="finish-pct">' + scoreTxt + '<span class="pct-of">/10</span></div>'
+    + '<div class="finish-top">'
+    + '<section class="finish-card res-card">'
+    +   '<h2 class="res-title">Bài làm của bạn đã được gửi đi</h2>'
+    +   '<p class="res-score">Điểm của bạn:<b>' + scoreTxt + '/10</b></p>'
+    +   '<p class="res-exam">English 2 Final Test Review</p>'
+    +   '<div class="res-rows">'
+    +     '<div class="res-row">' + icoUser + '<span>Thí sinh</span><span class="rv">Bạn</span></div>'
+    +     '<div class="res-row">' + icoClock + '<span>Thời gian làm bài</span><span class="rv">' + durationTxt + '</span></div>'
+    +     '<div class="res-row">' + icoCheckCircle + '<span>Số câu trắc nghiệm đúng</span><span class="rv">' + firstCorrect + '/300</span></div>'
     +   '</div>'
-    +   '<div class="stat-grid">'
-    +     '<div class="stat"><span class="stat-ico doc">' + icoDoc + '</span><span class="stat-label">Tổng số câu</span><b class="stat-val">300</b></div>'
-    +     '<div class="stat"><span class="stat-ico ok">' + icoOk + '</span><span class="stat-label">Đúng (lần đầu)</span><b class="stat-val">' + firstCorrect + '</b></div>'
-    +     '<div class="stat"><span class="stat-ico no">' + icoNo + '</span><span class="stat-label">Sai (lần đầu)</span><b class="stat-val">' + wrongCount + '</b></div>'
-    +     '<div class="stat"><span class="stat-ico pct">' + icoPct + '</span><span class="stat-label">Điểm (thang 10)</span><b class="stat-val">' + scoreTxt + '</b></div>'
+    +   '<p class="res-note">Đúng lần đầu 1đ · lần 2 0,75đ · lần 3 0,5đ · lần 4 0,25đ (tổng 300 câu, quy về thang 10).</p>'
+    +   '<div class="res-btns">'
+    +     '<button type="button" class="res-btn retry" id="res-retry">' + icoEdit + 'Luyện tập lại</button>'
+    +     '<button type="button" class="res-btn view" id="res-view">Xem đáp án ›</button>'
+    +     '<button type="button" class="res-btn wrong" id="res-retry-wrong"' + (firstBadIdx < 0 ? ' disabled' : '') + '>' + icoRetry + 'Luyện tập lại câu sai</button>'
     +   '</div>'
-    +   '<p class="finish-note">Thang điểm: đúng lần đầu 1đ · lần 2 0,75đ · lần 3 0,5đ · lần 4 0,25đ. Sai từ lần đầu tính là câu sai.</p>'
     + '</section>'
-    + '<section class="finish-card">'
-    +   '<header class="fc-head">' + icoTrophy + '<span>BẢNG XẾP HẠNG</span></header>'
+    + '<section class="finish-card lb-card">'
+    +   '<div class="lb-head">' + icoTrophy + '<h2 class="lb-title">Bảng xếp hạng</h2><span class="lb-count">(' + board.length + ' Thí sinh)</span></div>'
+    +   '<button type="button" class="share-btn" id="btn-share">' + icoShare + '<span>Chia sẻ</span></button>'
     +   '<div class="lb-rows">' + lbRows + '</div>'
     + '</section>'
+    + '</div>'
     + ansCard
     + '</div>';
-  const fg = document.querySelector('.finish-ring .ring-fg');
-  if(fg){
-    const C = Number(fg.dataset.c);
-    fg.style.strokeDasharray = C;
-    fg.style.strokeDashoffset = C;
-    requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = C * (1 - ringPct / 100); }));
-  }
+  document.getElementById('res-retry').addEventListener('click', () => openResetModal());
+  document.getElementById('res-view').addEventListener('click', () => {
+    const el = document.getElementById('ans-card');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  const resWrong = document.getElementById('res-retry-wrong');
+  if(resWrong) resWrong.addEventListener('click', () => {
+    if(firstBadIdx < 0) return;
+    finished = false;
+    goTo(firstBadIdx);
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  const shareBtn = document.getElementById('btn-share');
+  if(shareBtn) shareBtn.addEventListener('click', async () => {
+    const rank = board.findIndex(r => r.me) + 1;
+    const txt = 'English 2 Final Test Review — Điểm của tôi: ' + scoreTxt + '/10 (đúng lần đầu ' + firstCorrect + '/300), hạng ' + rank + '/' + board.length + ' · Thời gian làm bài: ' + durationTxt;
+    const lbl = shareBtn.querySelector('span');
+    try{
+      if(navigator.share){ await navigator.share({title:'Kết quả English 2 Final Test Review', text:txt}); }
+      else{
+        await navigator.clipboard.writeText(txt);
+        if(lbl){ lbl.textContent = 'Đã chép điểm!'; setTimeout(() => { lbl.textContent = 'Chia sẻ'; }, 1800); }
+      }
+    }catch(e){}
+  });
   const fbad = document.getElementById('ansf-bad');
   const fall = document.getElementById('ansf-all');
   const ansRowsEl = Array.prototype.slice.call(document.querySelectorAll('#ans-list .ans-row'));
@@ -1207,7 +1271,7 @@ document.getElementById('btn-mark').addEventListener('click', () => {
   setHlMode(!hlMode);
 });
 function doReset(scroll){
-  answers = {}; checked = {}; marked = {}; skipped = {}; justWrong = {}; wrongTry = {}; highlights = {}; current = 0; finished = false;
+  answers = {}; checked = {}; marked = {}; skipped = {}; justWrong = {}; wrongTry = {}; highlights = {}; current = 0; finished = false; startedAt = Date.now();
   hlMode = false;
   hideHlPop();
   document.documentElement.classList.remove('hl-on');
