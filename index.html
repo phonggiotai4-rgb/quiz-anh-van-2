@@ -938,6 +938,82 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
   }
   [data-theme="dark"] .callout-info { border-color: rgba(60, 196, 174, 0.25); border-left-color: var(--primary); }
 
+  /* ================= APP INSTALL GUIDE — minh họa ================= */
+  .app-banner {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 8px; align-items: center;
+    border-radius: var(--r-lg); margin-bottom: 14px;
+    background: linear-gradient(125deg, #0B433C 0%, #0F5C52 45%, #1A7A6C 100%);
+    color: #fff; box-shadow: var(--shadow-md);
+  }
+  .app-banner::before {
+    content: ''; position: absolute; width: 340px; height: 340px; right: -70px; top: -130px;
+    background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%); pointer-events: none;
+  }
+  .app-banner-copy { position: relative; z-index: 2; padding: 20px 6px 20px 22px; }
+  .app-banner-copy strong { display: block; font-family: var(--font-serif); font-size: clamp(18px, 2.4vw, 23px); line-height: 1.25; margin-bottom: 6px; }
+  .app-banner-copy p { margin: 0 0 12px; font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.65; max-width: 44ch; }
+  .app-banner-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .app-banner-chips span {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.24); backdrop-filter: blur(6px); white-space: nowrap;
+  }
+  .app-banner-art { position: relative; z-index: 1; padding: 10px 14px 0 0; }
+  .app-banner-art svg { width: 100%; height: auto; }
+  .app-card { position: relative; overflow: hidden; }
+  .app-card::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  .app-illus {
+    border-radius: 14px; border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    padding: 8px 10px 2px;
+  }
+  .app-illus svg { width: 100%; height: auto; transition: transform 0.25s ease; }
+  .app-card:hover .app-illus svg { transform: translateY(-2px) scale(1.015); }
+  .app-bob { animation: bob 4.5s ease-in-out infinite; }
+  .app-bob.b2 { animation-delay: 0.8s; animation-duration: 5.2s; }
+  .app-bob.b3 { animation-delay: 1.6s; animation-duration: 4.9s; }
+  .app-pulse-ring {
+    transform-box: fill-box; transform-origin: center; fill: none;
+    stroke: var(--accent); stroke-width: 2; animation: appPulse 2.2s ease-out infinite;
+  }
+  @keyframes appPulse {
+    0% { transform: scale(0.65); opacity: 0.95; }
+    70% { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  .app-dash-flow { stroke-dasharray: 5 5; animation: appDash 1.4s linear infinite; }
+  @keyframes appDash { to { stroke-dashoffset: -10; } }
+  /* Nút cài ứng dụng: vòng lan tỏa khi trình duyệt sẵn sàng cho cài (beforeinstallprompt) */
+  #install-btn { position: relative; }
+  #install-btn.is-ready::before,
+  #install-btn.is-ready::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    border: 2px solid var(--accent); pointer-events: none;
+    animation: installRing 1.8s ease-out infinite;
+  }
+  #install-btn.is-ready::after { animation-delay: 0.9s; }
+  @keyframes installRing {
+    0% { transform: scale(1); opacity: 0.9; }
+    70% { transform: scale(1.14, 1.45); opacity: 0; }
+    100% { transform: scale(1.14, 1.45); opacity: 0; }
+  }
+  #install-btn.is-ready {
+    animation: installGlow 1.8s ease-in-out infinite;
+  }
+  @keyframes installGlow {
+    0%, 100% { box-shadow: 0 3px 10px rgba(15, 92, 82, 0.25); }
+    50% { box-shadow: 0 3px 18px rgba(217, 107, 56, 0.55); }
+  }
+  @media (max-width: 760px) {
+    .app-banner { grid-template-columns: 1fr; }
+    .app-banner-copy { padding: 20px 20px 2px; }
+    .app-banner-art { padding: 4px 18px 12px; max-width: 420px; margin: 0 auto; width: 100%; }
+  }
+
   /* ================= FOOTER (bắt chước chân trang Cơ Khí HUIT) ================= */
   .site-footer { border-top: 1px solid var(--border); margin-top: 8px; padding: 26px 16px 36px; }
   .footer-inner {
@@ -1143,12 +1219,18 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
   }
   [data-theme="dark"] .page-tab[aria-selected="true"] { color: #0b1917; }
   .tab-hint { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .header-install {
+    padding: 8px 14px; border-radius: 999px; font-size: 12.5px;
+    white-space: nowrap; flex-shrink: 0;
+  }
   @media (max-width: 1024px) { .tab-hint { display: none; } }
   @media (max-width: 760px) {
     .header-tab-slot { order: 3; flex-basis: 100%; min-width: 0; }
     .page-tabs { flex: 1; min-width: 0; }
     .page-tab { flex: 1; min-width: 0; justify-content: center; padding: 8px 6px; font-size: 12.5px; }
     .tab-hint { display: none; }
+    #install-btn .install-label { display: none; }
+    #install-btn.header-install { padding: 8px 10px; }
     section[id] { scroll-margin-top: 112px; }
   }
 </style>
@@ -1193,6 +1275,10 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
           Tài liệu bổ sung
         </button>
       </div>
+      <button class="btn btn-primary header-install" id="install-btn" type="button" aria-label="Cài đặt ứng dụng" title="Cài đặt ứng dụng" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+        <span class="install-label">Cài đặt ứng dụng</span>
+      </button>
       <span class="tab-hint" id="tab-hint">6 Unit · Đề thi tổng hợp · Tiến độ &amp; sao lưu</span>
     </div>
 
@@ -1685,10 +1771,6 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
         <p class="section-sub">Mở trang một lần khi có mạng, sau đó cài để học offline như một ứng dụng thật.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn btn-primary" id="install-btn" type="button" hidden>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-          Cài đặt ứng dụng
-        </button>
         <button class="btn btn-ghost collapse-btn" id="app-toggle" type="button" aria-expanded="false" aria-controls="app-body">
           <span class="collapse-btn-text">Xem hướng dẫn</span>
           <svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1696,6 +1778,64 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
       </div>
     </div>
     <div id="app-body" class="collapsible-body" hidden>
+      <div class="app-banner">
+        <div class="app-banner-copy">
+          <strong>Cài 1 lần — học offline mọi lúc</strong>
+          <p>Không cần tải từ CH Play hay App Store. Chỉ vài thao tác đưa trang lên màn hình chính, mở như app thật — cả khi mất mạng.</p>
+          <div class="app-banner-chips">
+            <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Miễn phí, không cần cài thêm</span>
+            <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor"/></svg>Học offline</span>
+            <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Tiến độ lưu trên máy</span>
+          </div>
+        </div>
+        <div class="app-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 380 190" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <circle cx="330" cy="34" r="17" fill="#FCD68A" opacity="0.9"/>
+            <circle cx="330" cy="34" r="27" fill="#FCD68A" opacity="0.14"/>
+            <g class="twinkle t2" fill="#fff"><path d="M52 26 l2.4 6.4 6.4 2.4 -6.4 2.4 -2.4 6.4 -2.4 -6.4 -6.4 -2.4 6.4 -2.4 z"/></g>
+            <g class="twinkle t3" fill="#9BE7DC"><path d="M300 118 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2 z"/></g>
+            <!-- Laptop -->
+            <g class="app-bob b2">
+              <rect x="196" y="52" width="158" height="104" rx="9" fill="#FAF7F2"/>
+              <rect x="196" y="52" width="158" height="20" rx="9" fill="#EFE9DF"/>
+              <circle cx="208" cy="62" r="3.2" fill="#D96B38"/><circle cx="218" cy="62" r="3.2" fill="#F0BA4E"/><circle cx="228" cy="62" r="3.2" fill="#45C98E"/>
+              <rect x="238" y="57" width="82" height="10" rx="5" fill="#fff"/>
+              <path d="M313 60.5v3M311.6 62h2.8" stroke="#0F5C52" stroke-width="1.4" stroke-linecap="round"/>
+              <rect x="208" y="84" width="62" height="12" rx="4" fill="#0F5C52"/>
+              <rect x="208" y="103" width="134" height="7" rx="3.5" fill="#D5CBB9"/>
+              <rect x="208" y="115" width="110" height="7" rx="3.5" fill="#D5CBB9"/>
+              <rect x="208" y="130" width="52" height="15" rx="7.5" fill="#D96B38"/>
+              <rect x="188" y="156" width="174" height="9" rx="4.5" fill="#0B463E"/>
+            </g>
+            <!-- Phone -->
+            <g class="app-bob">
+              <rect x="84" y="38" width="78" height="132" rx="14" fill="#FAF7F2"/>
+              <rect x="84" y="38" width="78" height="132" rx="14" stroke="#0B463E" stroke-opacity="0.25"/>
+              <rect x="84" y="38" width="78" height="24" rx="12" fill="#0F5C52"/>
+              <rect x="109" y="44" width="28" height="4" rx="2" fill="#FAF7F2" opacity="0.7"/>
+              <circle cx="123" cy="92" r="17" fill="#D96B38"/>
+              <path d="M114 92h18M123 83v18" stroke="#FAF7F2" stroke-width="3" stroke-linecap="round"/>
+              <rect x="96" y="120" width="54" height="8" rx="4" fill="#0F5C52"/>
+              <rect x="102" y="134" width="42" height="6" rx="3" fill="#D5CBB9"/>
+              <circle cx="109" cy="153" r="7" fill="#1B7E70"/><circle cx="123" cy="153" r="7" fill="#F0BA4E"/><circle cx="137" cy="153" r="7" fill="#B44D73"/>
+            </g>
+            <!-- Download arrow between devices -->
+            <g class="app-bob b3">
+              <circle cx="180" cy="84" r="19" fill="#D96B38"/>
+              <circle cx="180" cy="84" r="19" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
+              <path d="M180 71v17M172.5 81.5L180 89l7.5-7.5M169 96h22" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <path class="app-dash-flow" d="M162 120 C 176 138, 196 140, 210 128" stroke="#FCD68A" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Offline check badge -->
+            <g class="app-bob b2">
+              <rect x="56" y="140" width="112" height="28" rx="14" fill="#FAF7F2"/>
+              <circle cx="72" cy="154" r="8" fill="#1F8A5B"/>
+              <path d="M68.5 154.2l2.4 2.4 4.4-4.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="86" y="158.5" font-size="11.5" font-weight="800" fill="#0F5C52">Học offline</text>
+            </g>
+          </svg>
+        </div>
+      </div>
       <div class="steps-grid">
         <div class="card step-card app-card">
           <div class="app-card-head">
@@ -1703,6 +1843,32 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
             </div>
             <div><strong>Android</strong><small>Chrome</small></div>
+          </div>
+          <div class="app-illus" aria-hidden="true">
+            <svg viewBox="0 0 300 118" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect x="58" y="10" width="168" height="100" rx="13" fill="#FAF7F2" stroke="#0B463E" stroke-opacity="0.22" stroke-width="1.5"/>
+              <rect x="58" y="10" width="168" height="24" rx="12" fill="#0F5C52"/>
+              <circle cx="73" cy="22" r="2.4" fill="#FCD68A"/><circle cx="81" cy="22" r="2.4" fill="#9BE7DC"/><circle cx="89" cy="22" r="2.4" fill="#F2995E"/>
+              <rect x="98" y="17.5" width="92" height="9" rx="4.5" fill="#FAF7F2" opacity="0.9"/>
+              <circle cx="210" cy="22" r="9" fill="#D96B38"/>
+              <g fill="#fff"><circle cx="210" cy="18.6" r="1.5"/><circle cx="210" cy="22" r="1.5"/><circle cx="210" cy="25.4" r="1.5"/></g>
+              <circle class="app-pulse-ring" cx="210" cy="22" r="9"/>
+              <rect x="70" y="44" width="88" height="12" rx="4" fill="#0F5C52"/>
+              <rect x="70" y="62" width="122" height="7" rx="3.5" fill="#D5CBB9"/>
+              <rect x="70" y="74" width="100" height="7" rx="3.5" fill="#D5CBB9"/>
+              <rect x="70" y="88" width="56" height="13" rx="6.5" fill="#D96B38"/>
+              <!-- Menu popup -->
+              <g class="app-bob b2">
+                <rect x="150" y="34" width="138" height="62" rx="9" fill="#FFFFFF" stroke="#D5CBB9"/>
+                <rect x="150" y="34" width="138" height="62" rx="9" fill="#0B463E" opacity="0.04"/>
+                <path d="M246 48l6 8h-12z" fill="#fff"/>
+                <rect x="160" y="48" width="76" height="7" rx="3.5" fill="#3A4744"/>
+                <rect x="160" y="60" width="118" height="20" rx="6" fill="#FCEEE6" stroke="#D96B38" stroke-width="1.4"/>
+                <path d="M168 70h3M169.5 66.5v12M165.5 69l4 3.5 6.5-7" stroke="#D96B38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="180" y="67" width="88" height="6" rx="3" fill="#C4582A"/>
+              </g>
+              <path class="app-dash-flow" d="M196 34 C 204 40, 208 44, 210 50" stroke="#D96B38" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
           <ol>
             <li>Mở link trang bằng <span class="kbd">Chrome</span>.</li>
@@ -1718,6 +1884,32 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
             </div>
             <div><strong>iPhone / iPad</strong><small>Safari</small></div>
           </div>
+          <div class="app-illus" aria-hidden="true">
+            <svg viewBox="0 0 300 118" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect x="74" y="8" width="142" height="104" rx="15" fill="#FAF7F2" stroke="#0B463E" stroke-opacity="0.22" stroke-width="1.5"/>
+              <rect x="128" y="13" width="34" height="5" rx="2.5" fill="#0B463E" opacity="0.5"/>
+              <rect x="88" y="28" width="82" height="12" rx="4" fill="#0F5C52"/>
+              <rect x="88" y="47" width="114" height="7" rx="3.5" fill="#D5CBB9"/>
+              <rect x="88" y="59" width="96" height="7" rx="3.5" fill="#D5CBB9"/>
+              <circle cx="108" cy="82" r="9" fill="#1B7E70"/><circle cx="145" cy="82" r="9" fill="#F0BA4E"/>
+              <!-- Bottom Safari bar with Share button -->
+              <rect x="74" y="94" width="142" height="18" rx="9" fill="#EFE9DF"/>
+              <circle cx="196" cy="103" r="8" fill="#0F5C52"/>
+              <path d="M196 107.5v-7M193.2 103.2L196 100.4l2.8 2.8M192.5 106.5h7" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="app-pulse-ring" cx="196" cy="103" r="8"/>
+              <!-- Share sheet -->
+              <g class="app-bob">
+                <rect x="150" y="18" width="140" height="58" rx="10" fill="#FFFFFF" stroke="#D5CBB9"/>
+                <rect x="150" y="18" width="140" height="58" rx="10" fill="#0B463E" opacity="0.04"/>
+                <rect x="200" y="24" width="40" height="4" rx="2" fill="#D5CBB9"/>
+                <rect x="160" y="34" width="120" height="19" rx="6" fill="#E5F2F0" stroke="#0F5C52" stroke-width="1.4"/>
+                <path d="M168 39.5h10M173 34.5v10M169 38l4 4 6-6" stroke="#0F5C52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="184" y="41.5" width="84" height="6" rx="3" fill="#0F5C52"/>
+                <rect x="160" y="59" width="96" height="6" rx="3" fill="#D5CBB9"/>
+              </g>
+              <path class="app-dash-flow" d="M202 76 C 200 86, 199 90, 198 95" stroke="#0F5C52" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
           <ol>
             <li>Mở link bằng <span class="kbd">Safari</span>.</li>
             <li>Nhấn nút <span class="kbd">Chia sẻ</span> (khung vuông có mũi tên).</li>
@@ -1731,6 +1923,33 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
             </div>
             <div><strong>Máy tính</strong><small>Chrome / Edge</small></div>
+          </div>
+          <div class="app-illus" aria-hidden="true">
+            <svg viewBox="0 0 300 118" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect x="34" y="14" width="232" height="78" rx="10" fill="#FAF7F2" stroke="#0B463E" stroke-opacity="0.22" stroke-width="1.5"/>
+              <rect x="34" y="14" width="232" height="22" rx="10" fill="#EFE9DF"/>
+              <circle cx="48" cy="25" r="3.4" fill="#D96B38"/><circle cx="59" cy="25" r="3.4" fill="#F0BA4E"/><circle cx="70" cy="25" r="3.4" fill="#45C98E"/>
+              <rect x="82" y="19.5" width="138" height="11" rx="5.5" fill="#FFFFFF"/>
+              <!-- Install icon in address bar -->
+              <circle cx="206" cy="25" r="8.5" fill="#D96B38"/>
+              <path d="M206 20v6.5M203.4 24.2L206 26.8l2.6-2.6M202.5 29.5h7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="app-pulse-ring" cx="206" cy="25" r="8.5"/>
+              <g fill="#3A4744"><circle cx="246" cy="21.4" r="1.6"/><circle cx="246" cy="25" r="1.6"/><circle cx="246" cy="28.6" r="1.6"/></g>
+              <rect x="48" y="48" width="104" height="14" rx="4" fill="#0F5C52"/>
+              <rect x="48" y="69" width="180" height="7" rx="3.5" fill="#D5CBB9"/>
+              <rect x="48" y="81" width="146" height="7" rx="3.5" fill="#D5CBB9"/>
+              <path d="M26 92h248" stroke="#0B463E" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M118 92h64" stroke="#0B463E" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+              <!-- Install popup -->
+              <g class="app-bob b3">
+                <rect x="158" y="38" width="118" height="46" rx="9" fill="#FFFFFF" stroke="#D5CBB9"/>
+                <rect x="158" y="38" width="118" height="46" rx="9" fill="#0B463E" opacity="0.04"/>
+                <rect x="168" y="48" width="66" height="7" rx="3.5" fill="#3A4744"/>
+                <rect x="168" y="61" width="98" height="15" rx="7.5" fill="#0F5C52"/>
+                <path d="M176 68.5h6M179 65.5v6M176.3 67.2L179 69.9l4.4-4.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="188" y="66" width="62" height="6" rx="3" fill="#fff" opacity="0.9"/>
+              </g>
+            </svg>
           </div>
           <ol>
             <li>Mở link trên <span class="kbd">Chrome</span> hoặc <span class="kbd">Edge</span>.</li>
@@ -2405,7 +2624,7 @@ const installBtn = document.getElementById('install-btn');
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
-  if (installBtn) installBtn.hidden = false;
+  if (installBtn) { installBtn.hidden = false; installBtn.classList.add('is-ready'); }
 });
 if (installBtn) {
   installBtn.addEventListener('click', async () => {
@@ -2414,11 +2633,12 @@ if (installBtn) {
     try { await deferredPrompt.userChoice; } catch (e) {}
     deferredPrompt = null;
     installBtn.hidden = true;
+    installBtn.classList.remove('is-ready');
   });
 }
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
-  if (installBtn) installBtn.hidden = true;
+  if (installBtn) { installBtn.hidden = true; installBtn.classList.remove('is-ready'); }
 });
 
 /* ================= BACKUP / RESTORE ================= */
