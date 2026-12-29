@@ -2620,24 +2620,65 @@ window.addEventListener('storage', e => {
 /* ================= INSTALL AS APP ================= */
 let deferredPrompt = null;
 const installBtn = document.getElementById('install-btn');
+const isStandaloneApp = () =>
+  window.matchMedia('(display-mode: standalone)').matches ||
+  window.matchMedia('(display-mode: fullscreen)').matches ||
+  window.navigator.standalone === true;
+
+function showInstallBtn(ready) {
+  if (!installBtn || isStandaloneApp()) return;
+  installBtn.hidden = false;
+  installBtn.classList.toggle('is-ready', !!ready);
+}
+
+function hideInstallBtn() {
+  if (!installBtn) return;
+  installBtn.hidden = true;
+  installBtn.classList.remove('is-ready');
+}
+
+// Trên iOS/Safari và một số trình duyệt mobile, beforeinstallprompt không nổ.
+// Hiện nút để người dùng mở nhanh mục hướng dẫn cài đặt.
+if (!isStandaloneApp()) {
+  showInstallBtn(false);
+}
+
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
-  if (installBtn) { installBtn.hidden = false; installBtn.classList.add('is-ready'); }
+  showInstallBtn(true);
 });
+
 if (installBtn) {
   installBtn.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch (e) {}
-    deferredPrompt = null;
-    installBtn.hidden = true;
-    installBtn.classList.remove('is-ready');
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (e) {}
+      deferredPrompt = null;
+      hideInstallBtn();
+      return;
+    }
+    const guide = document.getElementById('app-title') || document.getElementById('backup');
+    if (guide) {
+      guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const card = guide.closest('.card') || guide.parentElement;
+      if (card && card.animate) {
+        card.animate(
+          [{ boxShadow: '0 0 0 0 rgba(15,92,82,0)' }, { boxShadow: '0 0 0 6px rgba(15,92,82,0.18)' }, { boxShadow: '0 0 0 0 rgba(15,92,82,0)' }],
+          { duration: 900, easing: 'ease-out' }
+        );
+      }
+    }
   });
 }
+
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
-  if (installBtn) { installBtn.hidden = true; installBtn.classList.remove('is-ready'); }
+  hideInstallBtn();
+});
+
+window.matchMedia('(display-mode: standalone)').addEventListener?.('change', e => {
+  if (e.matches) hideInstallBtn();
 });
 
 /* ================= BACKUP / RESTORE ================= */
