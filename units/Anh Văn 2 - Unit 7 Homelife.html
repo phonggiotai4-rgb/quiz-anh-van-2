@@ -591,13 +591,23 @@
   .seg-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
   .fc-stage { max-width: 680px; margin: 14px auto 0; }
-  .fc-persp { perspective: 1100px; height: 320px; cursor: pointer; user-select: none; }
+  .fc-persp { perspective: 1100px; height: 320px; cursor: pointer; user-select: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
   .fc-inner {
     position: relative;
     width: 100%;
     height: 100%;
     transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     transform-style: preserve-3d;
+  }
+  .fc-inner.no-anim { transition: none !important; }
+  .fc-face { overflow-y: auto; }
+  .fc-range { width: min(340px, 100%); accent-color: var(--primary); cursor: pointer; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (max-width: 560px) {
+    .fc-persp { height: 364px; }
+    .fc-face { padding: 18px 16px; }
+    .fc-word { font-size: clamp(20px, 6vw, 26px); }
+    .fc-meaning { font-size: clamp(19px, 5.6vw, 25px); }
   }
   .fc-inner.flipped { transform: rotateY(180deg); }
   .fc-face {
@@ -663,7 +673,9 @@
     border: 1px solid var(--border);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
+    cursor: pointer;
   }
+  .vocab-card:hover { border-color: var(--primary); }
   .vocab-card .spot-illus { width: 44px; height: 44px; border-radius: 12px; margin: 0; flex-shrink: 0; }
   .search-input {
     width: 100%;
@@ -967,6 +979,12 @@
 <meta name="theme-color" content="#0F5C52" />
 <link rel="apple-touch-icon" href="../icon-192.png" />
 <meta name="apple-mobile-web-app-title" content="Anh Văn 2" />
+<style>/* Nút quay lại trang chủ */
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--bd,var(--border,#E8E1D5));background:var(--card,var(--surface,#fff));color:var(--pr,var(--primary,#0F5C52));font-weight:700;font-size:13px;line-height:1.2;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.back-btn svg{width:15px;height:15px;flex:none}
+.back-btn:hover{border-color:var(--pr,var(--primary,#0F5C52));transform:translateY(-1px)}
+@media(max-width:620px){.back-btn .back-label{display:none}.back-btn{padding:7px 9px}.brand small{display:none}}
+</style>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -974,17 +992,7 @@
 <!-- ================= HEADER ================= -->
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../index.html" title="Về trang chủ Ôn Tập Anh Văn 2">
-      <div class="brand-logo" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>
-        </svg>
-      </div>
-      <div style="min-width:0">
-        <div class="brand-title">Unit 7: Homelife</div>
-        <div class="brand-sub">Ôn Tập Anh Văn 2 · 215 câu</div>
-      </div>
-    </a>
+    <a class="back-btn" href="../index.html" aria-label="Quay lại trang chủ" title="Quay lại trang chủ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="back-label">Quay lại</span></a>
 
     <nav class="desktop-nav" aria-label="Điều hướng">
       <button class="nav-pill" data-tab="overview"></button>
@@ -1169,7 +1177,8 @@
           <span class="tabular" id="fc-counter">Thẻ 1 / 36</span>
           <span>Phím tắt: <code>Space</code> lật · <code>← →</code> chuyển · <code>M</code> đã thuộc</span>
         </div>
-        <div class="fc-persp" id="fc-card-wrap" role="button" tabindex="0" aria-label="Nhấn để lật thẻ">
+        <div class="fc-persp" id="fc-card-wrap" role="button" tabindex="0" aria-pressed="false" aria-label="Nhấn để lật thẻ">
+          <span class="sr-only" id="fc-live" aria-live="polite"></span>
           <div class="fc-inner" id="fc-inner">
             <div class="fc-face">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1181,7 +1190,7 @@
                 <div class="fc-word" id="fc-en"></div>
                 <button type="button" class="btn btn-sm" id="fc-speak" style="margin-top:14px;"></button>
               </div>
-              <div style="text-align:center;font-size:12px;" class="muted">Nhấn vào thẻ để xem nghĩa tiếng Việt</div>
+              <div style="text-align:center;font-size:12px;" class="muted">Nhấn để xem nghĩa · Vuốt ngang để chuyển thẻ</div>
             </div>
             <div class="fc-face fc-back">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1191,6 +1200,7 @@
               <div style="text-align:center;">
                 <div class="fc-meaning" id="fc-vi"></div>
                 <p class="muted" id="fc-note" style="font-size:13.5px;margin:10px auto 0;max-width:44ch;"></p>
+                <button type="button" class="btn btn-sm" id="fc-speak-b" style="margin-top:12px;"></button>
               </div>
               <div style="text-align:center;font-size:12px;" class="muted">Nhấn lại để về mặt tiếng Anh</div>
             </div>
@@ -1200,6 +1210,9 @@
           <button class="btn" id="fc-prev">← Trước</button>
           <button class="btn btn-primary" id="fc-mark">Đánh dấu Đã thuộc</button>
           <button class="btn" id="fc-next">Sau →</button>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:12px;">
+          <input type="range" class="fc-range" id="fc-range" min="1" max="36" value="1" aria-label="Nhảy tới thẻ" />
         </div>
         <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
           <button class="btn btn-sm" id="fc-shuffle">Trộn thẻ</button>
@@ -2007,7 +2020,9 @@ function saveStore() {
       tab: state.tab,
       answers: state.answers,
       knownVocab: Array.from(state.knownVocab),
-      flagged: Array.from(state.flagged)
+      flagged: Array.from(state.flagged),
+      vFilter: state.vFilter,
+      vMode: state.vMode
     }));
   } catch (e) {}
 }
@@ -2029,7 +2044,9 @@ const state = {
   knownVocab: new Set(Array.isArray(saved.knownVocab) ? saved.knownVocab : []),
   flagged: new Set(Array.isArray(saved.flagged) ? saved.flagged : []),
   // Vocab UI
-  vFilter: 'all', vMode: 'flash', vSearch: '', fcDeck: [], fcIdx: 0, fcFlipped: false,
+  vFilter: ['all','chores','support','city','unknown','known'].includes(saved.vFilter) ? saved.vFilter : 'all',
+  vMode: saved.vMode === 'table' ? 'table' : 'flash',
+  vSearch: '', fcDeck: [], fcIdx: 0, fcFlipped: false,
   // Reading / Cloze
   rdId: 'p1', rdFont: 15, czId: 'c1', activeBlank: 165,
   // Quiz
@@ -2065,6 +2082,8 @@ function speakEn(text, btnEl) {
     document.querySelectorAll('.is-speaking').forEach(el => el.classList.remove('is-speaking'));
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
+    const enVoice = window.speechSynthesis.getVoices().find(v => /^en[-_]/i.test(v.lang));
+    if (enVoice) u.voice = enVoice;
     u.rate = 0.92;
     if (btnEl) btnEl.classList.add('is-speaking');
     u.onend = u.onerror = () => { if (btnEl) btnEl.classList.remove('is-speaking'); };
@@ -2241,6 +2260,23 @@ const V_FILTERS = [
   { key:'unknown', label:'Chưa thuộc' },
   { key:'known', label:'Đã thuộc' }
 ];
+const normText = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+function setFcFlipped(v) {
+  state.fcFlipped = v;
+  const inner = document.getElementById('fc-inner');
+  const wrap = document.getElementById('fc-card-wrap');
+  if (inner) inner.classList.toggle('flipped', v);
+  if (wrap) wrap.setAttribute('aria-pressed', String(v));
+  const card = state.fcDeck[state.fcIdx];
+  const live = document.getElementById('fc-live');
+  if (card && live) live.textContent = v ? `${card.en}: ${card.vi}` : card.en;
+}
+function stepCard(dir) {
+  if (!state.fcDeck.length) return;
+  state.fcIdx = (state.fcIdx + dir + state.fcDeck.length) % state.fcDeck.length;
+  state.fcFlipped = false;
+  renderVocab();
+}
 function getVocabPool() {
   if (state.vFilter === 'all') return VOCAB.slice();
   if (state.vFilter === 'unknown') return VOCAB.filter(v => !state.knownVocab.has(v.id));
@@ -2262,6 +2298,7 @@ function renderVocab() {
   }).join('');
   document.querySelectorAll('[data-vf]').forEach(b => b.addEventListener('click', () => {
     state.vFilter = b.dataset.vf;
+    saveStore();
     rebuildFcDeck(false);
     renderVocab();
   }));
@@ -2279,11 +2316,18 @@ function renderVocab() {
     if (state.fcDeck.length === 0) {
       document.getElementById('fc-empty').style.display = 'block';
       document.getElementById('fc-stage').style.display = 'none';
+      state._fcShownId = undefined;
       return;
     }
     document.getElementById('fc-empty').style.display = 'none';
     document.getElementById('fc-stage').style.display = 'block';
     const card = state.fcDeck[state.fcIdx];
+    const innerEl = document.getElementById('fc-inner');
+    /* Đổi thẻ khi đang lật: tắt animation để không nháy mặt sau của thẻ mới */
+    if (state._fcShownId !== undefined && state._fcShownId !== card.id && innerEl.classList.contains('flipped') && !state.fcFlipped) {
+      innerEl.classList.add('no-anim');
+    }
+    state._fcShownId = card.id;
     const known = state.knownVocab.has(card.id);
     document.getElementById('fc-counter').textContent = `Thẻ ${state.fcIdx + 1} / ${state.fcDeck.length}`;
     document.getElementById('fc-cat-f').textContent = card.catLabel;
@@ -2292,23 +2336,37 @@ function renderVocab() {
     document.getElementById('fc-illus').innerHTML = getSpotSVG(card.icon);
     document.getElementById('fc-en').textContent = card.en;
     document.getElementById('fc-vi').textContent = card.vi;
-    document.getElementById('fc-note').textContent = card.note || '';
+    const noteEl = document.getElementById('fc-note');
+    noteEl.textContent = card.note || '';
+    noteEl.style.display = card.note ? '' : 'none';
     document.getElementById('fc-inner').classList.toggle('flipped', state.fcFlipped);
-    const sp = document.getElementById('fc-speak');
-    sp.disabled = !speechSupported;
-    sp.innerHTML = speechSupported
+    document.getElementById('fc-card-wrap').setAttribute('aria-pressed', String(state.fcFlipped));
+    const liveEl = document.getElementById('fc-live');
+    if (liveEl) liveEl.textContent = state.fcFlipped ? `${card.en}: ${card.vi}` : card.en;
+    const rangeEl = document.getElementById('fc-range');
+    if (rangeEl) { rangeEl.max = state.fcDeck.length; rangeEl.value = state.fcIdx + 1; }
+    if (innerEl.classList.contains('no-anim')) {
+      void innerEl.offsetWidth;
+      requestAnimationFrame(() => innerEl.classList.remove('no-anim'));
+    }
+    const spHTML = speechSupported
       ? `<span class="wave"><span></span><span></span><span></span></span> Nghe phát âm`
       : `Không hỗ trợ âm thanh`;
+    const sp = document.getElementById('fc-speak');
+    sp.disabled = !speechSupported;
+    sp.innerHTML = spHTML;
+    const spB = document.getElementById('fc-speak-b');
+    if (spB) { spB.disabled = !speechSupported; spB.innerHTML = spHTML; }
     const mk = document.getElementById('fc-mark');
     mk.textContent = known ? 'Đánh dấu Chưa thuộc' : 'Đánh dấu Đã thuộc';
     mk.className = known ? 'btn' : 'btn btn-primary';
   } else {
-    const q = state.vSearch.trim().toLowerCase();
-    const list = getVocabPool().filter(v => !q || v.en.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q));
+    const q = normText(state.vSearch.trim());
+    const list = getVocabPool().filter(v => !q || normText(v.en).includes(q) || normText(v.vi).includes(q));
     document.getElementById('vocab-grid-count').textContent = `${list.length} mục`;
     document.getElementById('vocab-grid').innerHTML = list.map(v => {
       const known = state.knownVocab.has(v.id);
-      return `<div class="vocab-card">
+      return `<div class="vocab-card" data-open-card="${v.id}" tabindex="0" role="button" aria-label="Mở flashcard ${esc(v.en)}" title="Mở flashcard">
         <div class="spot-illus">${getSpotSVG(v.icon)}</div>
         <div style="flex:1;min-width:0;">
           <div style="font-weight:700;font-size:14.5px;">${esc(v.en)}</div>
@@ -2326,22 +2384,62 @@ function renderVocab() {
       if (state.knownVocab.has(id)) state.knownVocab.delete(id); else state.knownVocab.add(id);
       saveStore(); renderVocab();
     }));
+    const openCard = id => {
+      const idx = state.fcDeck.findIndex(v => v.id === id);
+      if (idx < 0) return;
+      state.fcIdx = idx; state.vMode = 'flash'; state.fcFlipped = false;
+      saveStore(); renderVocab();
+    };
+    document.querySelectorAll('[data-open-card]').forEach(el => {
+      el.addEventListener('click', e => { if (!e.target.closest('button')) openCard(el.dataset.openCard); });
+      el.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); openCard(el.dataset.openCard); }
+      });
+    });
   }
 }
-document.getElementById('vmode-flash').addEventListener('click', () => { state.vMode = 'flash'; renderVocab(); });
-document.getElementById('vmode-table').addEventListener('click', () => { state.vMode = 'table'; renderVocab(); });
+document.getElementById('vmode-flash').addEventListener('click', () => { state.vMode = 'flash'; saveStore(); renderVocab(); });
+document.getElementById('vmode-table').addEventListener('click', () => { state.vMode = 'table'; saveStore(); renderVocab(); });
 document.getElementById('vocab-search').addEventListener('input', e => { state.vSearch = e.target.value; renderVocab(); });
+let fcSwiped = false;
 document.getElementById('fc-card-wrap').addEventListener('click', e => {
-  if (e.target.closest('#fc-speak')) return;
-  state.fcFlipped = !state.fcFlipped;
-  document.getElementById('fc-inner').classList.toggle('flipped', state.fcFlipped);
+  if (fcSwiped) { fcSwiped = false; return; }
+  if (e.target.closest('#fc-speak') || e.target.closest('#fc-speak-b')) return;
+  setFcFlipped(!state.fcFlipped);
 });
 document.getElementById('fc-speak').addEventListener('click', e => {
   e.stopPropagation();
   const c = state.fcDeck[state.fcIdx]; if (c) speakEn(c.en, e.currentTarget);
 });
-document.getElementById('fc-prev').addEventListener('click', () => { if (!state.fcDeck.length) return; state.fcIdx = (state.fcIdx - 1 + state.fcDeck.length) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); });
-document.getElementById('fc-next').addEventListener('click', () => { if (!state.fcDeck.length) return; state.fcIdx = (state.fcIdx + 1) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); });
+document.getElementById('fc-speak-b').addEventListener('click', e => {
+  e.stopPropagation();
+  const c = state.fcDeck[state.fcIdx]; if (c) speakEn(c.en, e.currentTarget);
+});
+document.getElementById('fc-prev').addEventListener('click', () => stepCard(-1));
+document.getElementById('fc-next').addEventListener('click', () => stepCard(1));
+document.getElementById('fc-range').addEventListener('input', e => {
+  const n = parseInt(e.target.value, 10);
+  if (Number.isInteger(n) && n >= 1 && n <= state.fcDeck.length) { state.fcIdx = n - 1; state.fcFlipped = false; renderVocab(); }
+});
+/* Vuốt ngang trên cảm ứng để chuyển thẻ (vuốt dọc vẫn cuộn trang) */
+(function () {
+  const wrap = document.getElementById('fc-card-wrap');
+  let startX = null, startY = null;
+  wrap.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY;
+  }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - startX, dy = t.clientY - startY;
+    startX = startY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      fcSwiped = true;
+      stepCard(dx < 0 ? 1 : -1);
+      setTimeout(() => { fcSwiped = false; }, 350);
+    }
+  }, { passive: true });
+})();
 document.getElementById('fc-mark').addEventListener('click', () => {
   const c = state.fcDeck[state.fcIdx]; if (!c) return;
   if (state.knownVocab.has(c.id)) state.knownVocab.delete(c.id); else state.knownVocab.add(c.id);
@@ -2687,13 +2785,17 @@ document.getElementById('rv-search').addEventListener('input', e => { state.rvSe
 // 16. KEYBOARD SHORTCUTS (VOCAB FLASHCARD)
 // =========================================================================
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (state.tab === 'vocab' && state.vMode === 'flash' && state.fcDeck.length) {
-    if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); state.fcFlipped = !state.fcFlipped; document.getElementById('fc-inner').classList.toggle('flipped', state.fcFlipped); }
-    else if (e.key === 'ArrowRight') { state.fcIdx = (state.fcIdx + 1) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); }
-    else if (e.key === 'ArrowLeft') { state.fcIdx = (state.fcIdx - 1 + state.fcDeck.length) % state.fcDeck.length; state.fcFlipped = false; renderVocab(); }
-    else if (e.key.toLowerCase() === 'm') { document.getElementById('fc-mark').click(); }
+  const t = e.target;
+  if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable) return;
+  if (state.tab !== 'vocab' || state.vMode !== 'flash' || !state.fcDeck.length) return;
+  /* Khi một nút đang được focus, Space/Enter phải kích hoạt nút đó, không lật thẻ */
+  const onButton = t.tagName === 'BUTTON' || t.tagName === 'A';
+  if ((e.code === 'Space' || e.key === 'Enter') && !onButton) {
+    e.preventDefault(); setFcFlipped(!state.fcFlipped);
   }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stepCard(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepCard(-1); }
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'm') { document.getElementById('fc-mark').click(); }
 });
 
 // =========================================================================
