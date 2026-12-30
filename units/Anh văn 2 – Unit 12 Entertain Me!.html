@@ -282,12 +282,17 @@ th{background:var(--sof)}
 .back-btn:hover{border-color:var(--pr,var(--primary,#0F5C52));transform:translateY(-1px)}
 @media(max-width:620px){.back-btn .back-label{display:none}.back-btn{padding:7px 9px}.brand small{display:none}}
 </style>
+<style>/* Nút cài ứng dụng (đồng bộ trang chủ) */
+.header-install-u{padding:8px 12px;border-radius:999px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+#install-btn[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <header class="top" id="hd"><div id="sp"></div><div class="wrap">
 <a class="back-btn" href="../index.html" aria-label="Quay lại trang chủ" title="Quay lại trang chủ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="back-label">Quay lại</span></a>
 <nav class="pill" id="pill"></nav>
 <a class="tbtn" href="../index.html" aria-label="Về trang chủ" title="Trang chủ" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+<button type="button" class="btn header-install-u" id="install-btn" aria-label="Cài đặt ứng dụng" title="Cài đặt ứng dụng" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Cài đặt ứng dụng</span></button>
 <button class="tbtn" data-act="theme" aria-label="Đổi giao diện sáng/tối" id="thm"></button>
 </div></header>
 <main class="wrap" id="view"></main>
@@ -1036,6 +1041,19 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   on();
   b.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) b.style.bottom = '24px';
+})();
+</script>
+<script>
+/* Nút cài ứng dụng: hiện khi chưa cài (kể cả iOS không có beforeinstallprompt); bấm sẽ mở hộp cài của trình duyệt hoặc về trang chủ xem hướng dẫn. */
+(function(){var b=document.getElementById('install-btn');if(!b)return;var dp=null;
+var standalone=function(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}};
+if(!standalone())b.hidden=false;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.hidden=false;});
+window.addEventListener('appinstalled',function(){dp=null;b.hidden=true;});
+b.addEventListener('click',async function(){
+if(dp){try{dp.prompt();await dp.userChoice;}catch(e){}dp=null;b.hidden=true;return;}
+try{localStorage.setItem('anhvan2_home_tab','materials');}catch(e){}
+location.href='../index.html';});
 })();
 </script>
 </body>

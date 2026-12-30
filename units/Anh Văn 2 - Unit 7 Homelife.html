@@ -237,7 +237,7 @@
     -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--border);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 2px;
   }
   .m-tab {
@@ -249,11 +249,13 @@
     align-items: center;
     gap: 2px;
     padding: 5px 2px;
+    min-height: 48px;
     border-radius: 10px;
     font-size: 10px;
     font-weight: 600;
   }
   .m-tab.active { color: var(--primary); background: var(--primary-soft); }
+  .m-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* ================= LAYOUT & CARDS ================= */
   .container {
@@ -934,6 +936,8 @@
   /* Responsive */
   @media (max-width: 1199px) {
     .desktop-nav { display: none; }
+    .mobile-nav { display: grid; }
+    body { padding-bottom: 78px; }
   }
   @media (max-width: 1024px) {
     .desktop-nav { display: none; }
@@ -985,6 +989,10 @@
 .back-btn:hover{border-color:var(--pr,var(--primary,#0F5C52));transform:translateY(-1px)}
 @media(max-width:620px){.back-btn .back-label{display:none}.back-btn{padding:7px 9px}.brand small{display:none}}
 </style>
+<style>/* Nút cài ứng dụng (đồng bộ trang chủ) */
+.header-install-u{padding:8px 12px;border-radius:999px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+#install-btn[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -1008,7 +1016,8 @@
         </svg>
       </a>
       <div class="mini-stat tabular" id="header-stat">0/215</div>
-      <button class="icon-btn" id="theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+      <button type="button" class="btn header-install-u" id="install-btn" aria-label="Cài đặt ứng dụng" title="Cài đặt ứng dụng" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Cài đặt ứng dụng</span></button>
+<button class="icon-btn" id="theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
     </div>
   </div>
 </header>
@@ -3286,6 +3295,19 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   on();
   b.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) b.style.bottom = '24px';
+})();
+</script>
+<script>
+/* Nút cài ứng dụng: hiện khi chưa cài (kể cả iOS không có beforeinstallprompt); bấm sẽ mở hộp cài của trình duyệt hoặc về trang chủ xem hướng dẫn. */
+(function(){var b=document.getElementById('install-btn');if(!b)return;var dp=null;
+var standalone=function(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}};
+if(!standalone())b.hidden=false;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.hidden=false;});
+window.addEventListener('appinstalled',function(){dp=null;b.hidden=true;});
+b.addEventListener('click',async function(){
+if(dp){try{dp.prompt();await dp.userChoice;}catch(e){}dp=null;b.hidden=true;return;}
+try{localStorage.setItem('anhvan2_home_tab','materials');}catch(e){}
+location.href='../index.html';});
 })();
 </script>
 </body>
