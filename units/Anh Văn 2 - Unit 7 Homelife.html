@@ -362,6 +362,70 @@
   }
   .chip.active .chip-count { background: rgba(255, 255, 255, 0.24); }
 
+  /* Vocab filter panel: header (nhãn + chế độ xem) / lưới 5 nhóm đều nhau / hàng trạng thái */
+  .toolbar.vocab-toolbar { display: block; }
+  .vocab-filter-panel {
+    width: 100%;
+    display: flex; flex-direction: column; gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 14px 16px;
+  }
+  .vf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .vf-caption {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); line-height: 1.35;
+  }
+  .vf-status-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding-top: 10px; border-top: 1px dashed var(--border);
+  }
+  .vf-status-row .vf-caption { flex: 0 0 auto; }
+  .vf-chips { gap: 6px; }
+  .vf-chips .chip { padding: 5px 6px 5px 11px; font-size: 12.5px; line-height: 1.3; white-space: nowrap; }
+  .vf-chips .chip .chip-count,
+  #vocab-filters .chip .chip-count {
+    opacity: 1; min-width: 22px; text-align: center;
+    padding: 1px 6px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: var(--surface-2); color: var(--muted);
+  }
+  .vf-chips .chip.active .chip-count,
+  #vocab-filters .chip.active .chip-count { background: rgba(255, 255, 255, 0.24); color: inherit; }
+  [data-theme="dark"] .vf-chips .chip.active .chip-count,
+  [data-theme="dark"] #vocab-filters .chip.active .chip-count { background: rgba(0, 0, 0, 0.22); }
+  /* Tất cả + 5 nhóm: lưới 3 cột đều nhau, mọi ô cùng chiều cao */
+  #vocab-filters {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; align-items: stretch;
+  }
+  #vocab-filters .chip.vf-tile {
+    flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px;
+    min-height: 62px; height: 100%;
+    padding: 10px 12px; border-radius: 14px; white-space: normal; text-align: left; width: 100%;
+  }
+  .vf-chip-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; font-weight: 700; line-height: 1.3; }
+  .vf-chip-main .chip-count { flex-shrink: 0; margin-top: 1px; }
+  .vf-chip-main .vf-name { flex: 1; min-width: 0; }
+  .vf-icon {
+    flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .vf-icon svg { width: 19px; height: 19px; }
+  #vocab-filters .chip.vf-tile.active .vf-icon { background: rgba(255, 255, 255, 0.2); color: inherit; }
+  [data-theme="dark"] #vocab-filters .chip.vf-tile.active .vf-icon { background: rgba(0, 0, 0, 0.2); }
+  .vf-sub { font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.35; }
+  #vocab-filters .chip.active .vf-sub { color: inherit; opacity: 0.88; }
+  @media (max-width: 900px) {
+    #vocab-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    #vocab-filters { grid-template-columns: minmax(0, 1fr); }
+    .vocab-filter-panel { padding: 12px; }
+  }
+
   /* Badges */
   .badge {
     display: inline-flex;
@@ -964,7 +1028,7 @@
   }
 
   @media print {
-    .site-header, .mobile-nav, .desktop-nav, .toolbar, .segmented, .chips, .btn, .icon-btn, .bookmark-btn, .nav-grid, .key-grid, .hero-btns, #confetti-canvas, .hero-art, .prog-bar { display: none !important; }
+    .site-header, .mobile-nav, .desktop-nav, .toolbar, .segmented, .chips, .vocab-filter-panel, .btn, .icon-btn, .bookmark-btn, .nav-grid, .key-grid, .hero-btns, #confetti-canvas, .hero-art, .prog-bar { display: none !important; }
     body { background: #fff !important; color: #000; padding: 0; }
     .container { max-width: none; padding: 0; }
     .card, .q-card { box-shadow: none !important; border-color: #bbb !important; break-inside: avoid; }
@@ -1037,7 +1101,7 @@
       <div class="hero-content">
         <div class="hero-kicker">Đề cương ôn tập Anh Văn 2</div>
         <h1>UNIT 7: HOMELIFE<br/><span style="font-weight:600;opacity:0.92;font-size:0.74em;">Đời sống gia đình &amp; Không gian sống</span></h1>
-        <p>Hệ thống ôn tập trọn gói offline: 36 mục từ vựng với flashcard 3D &amp; phát âm, sơ đồ ngữ pháp 7.1–7.3, ngôn ngữ điện thoại 7.4, 3 bài đọc hiểu, 4 bài điền khuyết và đầy đủ 215 câu trắc nghiệm kèm giải thích.</p>
+        <p>Hệ thống ôn tập trọn gói offline: 113 mục từ vựng (đã bổ sung từ 5 bảng Vocabulary, khử trùng với bản cũ) với flashcard 3D &amp; phát âm, sơ đồ ngữ pháp 7.1–7.3, ngôn ngữ điện thoại 7.4, 3 bài đọc hiểu, 4 bài điền khuyết và đầy đủ 215 câu trắc nghiệm kèm giải thích.</p>
         <div class="hero-btns">
           <button class="btn hero-btn-main" id="go-vocab-btn">Học từ vựng</button>
           <button class="btn hero-btn-ghost" id="go-quiz-btn">Làm bài ngay</button>
@@ -1155,11 +1219,20 @@
 
   <!-- ================= TAB 2: VOCABULARY ================= -->
   <section id="panel-vocab" class="tab-panel">
-    <div class="toolbar">
-      <div class="chips" id="vocab-filters"></div>
-      <div class="segmented">
-        <button class="seg-btn active" id="vmode-flash">Flashcard 3D</button>
-        <button class="seg-btn" id="vmode-table">Bảng từ vựng</button>
+    <div class="toolbar vocab-toolbar">
+      <div class="vocab-filter-panel" aria-label="Bộ lọc từ vựng">
+        <div class="vf-head">
+          <span class="vf-caption" id="vf-caption-groups">Nhóm từ vựng</span>
+          <div class="segmented">
+            <button class="seg-btn active" id="vmode-flash">Flashcard 3D</button>
+            <button class="seg-btn" id="vmode-table">Bảng từ vựng</button>
+          </div>
+        </div>
+        <div class="chips" id="vocab-filters" role="group" aria-labelledby="vf-caption-groups"></div>
+        <div class="vf-status-row">
+          <span class="vf-caption" id="vf-caption-status">Trạng thái</span>
+          <div class="chips vf-chips" id="vocab-status-filters" role="group" aria-labelledby="vf-caption-status"></div>
+        </div>
       </div>
     </div>
 
@@ -1169,7 +1242,7 @@
         <div style="flex:1">
           <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px;">
             <span>Tiến độ đã thuộc</span>
-            <span class="tabular muted" id="vc-prog-text">0 / 36</span>
+            <span class="tabular muted" id="vc-prog-text">0 / 113</span>
           </div>
           <div class="prog-bar"><div class="prog-fill" id="vc-prog-fill" style="width:0%"></div></div>
         </div>
@@ -1177,13 +1250,13 @@
 
       <div id="fc-empty" class="card" style="display:none;text-align:center;padding:42px 20px;">
         <p style="font-weight:700;margin:0 0 6px;">Không có thẻ nào trong bộ lọc này.</p>
-        <p class="muted" style="font-size:13.5px;margin:0 0 14px;">Thử chuyển sang mục "Tất cả" để xem lại toàn bộ 36 từ vựng.</p>
-        <button class="btn btn-primary btn-sm" id="fc-reset-filter">Xem tất cả 36 từ</button>
+        <p class="muted" style="font-size:13.5px;margin:0 0 14px;">Thử chuyển sang mục "Tất cả" để xem lại toàn bộ 113 từ vựng.</p>
+        <button class="btn btn-primary btn-sm" id="fc-reset-filter">Xem tất cả 113 từ</button>
       </div>
 
       <div id="fc-stage" class="fc-stage">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:8px;" class="muted">
-          <span class="tabular" id="fc-counter">Thẻ 1 / 36</span>
+          <span class="tabular" id="fc-counter">Thẻ 1 / 113</span>
           <span>Phím tắt: <code>Space</code> lật · <code>← →</code> chuyển · <code>M</code> đã thuộc</span>
         </div>
         <div class="fc-persp" id="fc-card-wrap" role="button" tabindex="0" aria-pressed="false" aria-label="Nhấn để lật thẻ">
@@ -1221,7 +1294,7 @@
           <button class="btn" id="fc-next">Sau →</button>
         </div>
         <div style="display:flex;justify-content:center;margin-top:12px;">
-          <input type="range" class="fc-range" id="fc-range" min="1" max="36" value="1" aria-label="Nhảy tới thẻ" />
+          <input type="range" class="fc-range" id="fc-range" min="1" max="113" value="1" aria-label="Nhảy tới thẻ" />
         </div>
         <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
           <button class="btn btn-sm" id="fc-shuffle">Trộn thẻ</button>
@@ -1625,53 +1698,182 @@ function getSpotSVG(key) {
     circle: `<svg ${s}><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>`,
     cross: `<svg ${s}><path d="M12 2v20M2 12h20"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>`,
     jam: `<svg ${s}><rect x="3" y="10" width="11" height="7" rx="2"/><circle cx="6" cy="18" r="1.5"/><circle cx="11" cy="18" r="1.5"/><rect x="14" y="7" width="7" height="10" rx="2"/></svg>`,
-    light: `<svg ${s}><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>`
+    light: `<svg ${s}><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>`,
+    layers: `<svg ${s}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    lifestyle: `<svg ${s}><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><circle cx="12" cy="12.5" r="2.3"/><path d="M8.5 19.5c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7"/></svg>`,
+    ecoCity: `<svg ${s}><path d="M3 21V9a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v12"/><path d="M10 21V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v17"/><path d="M2 21h20"/><path d="M6 12h.01M13 8h.01M13 12h.01"/><path d="M19.5 8.5c-1.6.5-2.7 1.6-3 3.2 1.6-.3 2.7-1.4 3-3.2zM16.6 11.6c.6-1.9 1.8-3 3-3.1-.2 1.7-1.3 2.9-3 3.1z"/></svg>`,
+    sparkle: `<svg ${s}><path d="M12 3l1.9 5.8L20 10.7l-5 4 1.6 6.3L12 17.6 7.4 21 9 14.7l-5-4 6.1-1.9L12 3z"/></svg>`,
+    checkSq: `<svg ${s}><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+    scale: `<svg ${s}><path d="M12 3v18M8 21h8M12 6l-5 1 5-1 5 1"/><path d="M7 7l-2.5 6a3.5 3.5 0 0 0 5 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 5 0L17 7z"/></svg>`,
+    bulb: `<svg ${s}><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>`,
+    heart: `<svg ${s}><path d="M12 20.5s-7.5-4.7-9.3-9A5.2 5.2 0 0 1 12 6.3a5.2 5.2 0 0 1 9.3 5.2c-1.8 4.3-9.3 9-9.3 9z"/></svg>`,
+    camera: `<svg ${s}><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>`,
+    eye: `<svg ${s}><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    ban: `<svg ${s}><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>`,
+    speech: `<svg ${s}><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg>`,
+    face: `<svg ${s}><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>`,
+    share: `<svg ${s}><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>`,
+    puzzle: `<svg ${s}><path d="M9 4a2 2 0 1 1 4 0h6a1 1 0 0 1 1 1v5h-2a2 2 0 1 0 0 4h2v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5h2a2 2 0 1 0 0-4H4V5a1 1 0 0 1 1-1h4z"/></svg>`,
+    lock: `<svg ${s}><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.5"/></svg>`,
+    split: `<svg ${s}><path d="M12 3v18" stroke-dasharray="3 3"/><path d="M7 8L3 12l4 4M17 8l4 4-4 4"/></svg>`,
+    sticks: `<svg ${s}><path d="M6 3L4 21M12 3l-1 18M18 3l-2 18"/></svg>`,
+    flame: `<svg ${s}><path d="M12 3c1 3-4 5-4 9a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5 0 1.5-1 2.5-2 2.5C13 8 12.5 5 12 3z"/></svg>`,
+    fridge: `<svg ${s}><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5.5h.01M9 13.5h.01M9 17h.01"/></svg>`,
+    pot: `<svg ${s}><path d="M4 10h16l-1.5 10h-13L4 10z"/><path d="M2.5 10h19M9 6c0-2 6-2 6 0"/></svg>`,
+    wind: `<svg ${s}><path d="M3 8h10a3 3 0 1 0-3-3M3 13h14a3 3 0 1 1-3 3M3 18h7"/></svg>`,
+    fan: `<svg ${s}><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c0-3 1-6 3-6.2 1.8-.2 2 3.8-3 6.2zM13.8 12c3 0 6 1 6.2 3 .2 1.8-3.8 2-6.2-3zM12 13.8c0 3-1 6-3 6.2-1.8.2-2-3.8 3-6.2zM10.2 12c-3 0-6-1-6.2-3-.2-1.8 3.8-2 6.2 3z"/></svg>`,
+    sofa: `<svg ${s}><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3v-4z"/><path d="M5 19v2M19 19v2"/></svg>`,
+    tv: `<svg ${s}><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M12 18v3"/></svg>`,
+    bed: `<svg ${s}><path d="M3 18v-7M3 15h18v3M3 15c2-1 4-3 6-3s4 1 6 3"/><circle cx="7" cy="10" r="2"/><path d="M15 12h6"/></svg>`,
+    pillow: `<svg ${s}><rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M7 12.5h.01M17 12.5h.01"/></svg>`,
+    wardrobe: `<svg ${s}><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M10 12h.01M14 12h.01"/></svg>`,
+    curtain: `<svg ${s}><path d="M4 3h16M6 3c0 5 2 5 2 9M6 3c0 5-2 5-2 9M18 3c0 5-2 5-2 9M18 3c0 5 2 5 2 9M6 12v8M18 12v8M4 20h16"/></svg>`,
+    bus: `<svg ${s}><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg>`,
+    building: `<svg ${s}><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20"/><path d="M8 7h.01M12 7h.01M8 11h.01M12 11h.01M8 15h.01M12 15h.01"/></svg>`,
+    store: `<svg ${s}><path d="M4 7l1-3h14l1 3M4 7h16M4 7c0 2 1.5 3 4 3s4-1 4-3c0 2 1.5 3 4 3s4-1 4-3"/><path d="M5 12v8h14v-8M9 20v-5h6v5"/></svg>`,
+    bridge: `<svg ${s}><path d="M2 17h20M4 17v-4a8 8 0 0 1 16 0v4M8 17v-6M12 17V5M16 17v-6"/></svg>`,
+    train: `<svg ${s}><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 11h14M9 19l-2 3M15 19l2 3"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg>`,
+    car: `<svg ${s}><path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="7.5" cy="20" r="1.6"/><circle cx="16.5" cy="20" r="1.6"/></svg>`,
+    people: `<svg ${s}><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.7c2.8.3 5 2.2 5 5.3"/></svg>`,
+    trophy: `<svg ${s}><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H4a4 4 0 0 0 4 5M16 5h4a4 4 0 0 1-4 5M12 13v4M8 21h8M12 17v4"/></svg>`,
+    chart: `<svg ${s}><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>`,
+    pencil: `<svg ${s}><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/></svg>`,
+    cloud: `<svg ${s}><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 11 4.5 4.5 0 0 0 7 18z"/></svg>`,
+    tree: `<svg ${s}><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg>`,
+    coffee: `<svg ${s}><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a3 3 0 0 1 0 6H16M8 2.5c0 1.5 1.5 1.5 1.5 3M12 2.5c0 1.5 1.5 1.5 1.5 3"/></svg>`,
+    cone: `<svg ${s}><path d="M12 3l6 16H6L12 3z"/><path d="M8.5 13h7"/></svg>`,
+    hand: `<svg ${s}><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10M11 10V4.5a1.5 1.5 0 0 1 3 0V10M14 10V5.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 12V9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1c-2.5 0-4-1-5.5-3.5L4.6 13a1.6 1.6 0 0 1 2.6-1.8L8 12.5"/></svg>`
   };
   return map[key] || ICONS.home;
 }
 
 // =========================================================================
-// 2. DATA: VOCABULARY (36 exact items)
+// 2. DATA: VOCABULARY (113 items = 36 cũ giữ nguyên id + 77 mới từ 5 bảng Vocabulary, đã khử trùng)
 // =========================================================================
 const VOCAB = [
-  { id:'v1', cat:'chores', catLabel:'Việc nhà (7.1)', en:'water the plants', vi:'tưới cây', note:'', icon:'plant' },
-  { id:'v2', cat:'chores', catLabel:'Việc nhà (7.1)', en:'empty the garbage can', vi:'đổ thùng rác', note:'', icon:'trash' },
-  { id:'v3', cat:'chores', catLabel:'Việc nhà (7.1)', en:'dust the shelves', vi:'lau bụi kệ', note:'', icon:'shelf' },
-  { id:'v4', cat:'chores', catLabel:'Việc nhà (7.1)', en:'clean up the kitchen', vi:'dọn dẹp nhà bếp', note:'', icon:'kitchen' },
-  { id:'v5', cat:'chores', catLabel:'Việc nhà (7.1)', en:'throw out the garbage', vi:'đổ / vứt rác', note:'', icon:'trash' },
-  { id:'v6', cat:'chores', catLabel:'Việc nhà (7.1)', en:'do the laundry', vi:'giặt đồ', note:'Có thể dùng do the + V-ing: do the ironing, do the shopping.', icon:'laundry' },
-  { id:'v7', cat:'chores', catLabel:'Việc nhà (7.1)', en:'load the dishwasher', vi:'xếp chén vào máy rửa chén', note:'', icon:'dish' },
-  { id:'v8', cat:'chores', catLabel:'Việc nhà (7.1)', en:'wash the dishes', vi:'rửa chén dĩa', note:'', icon:'dish' },
-  { id:'v9', cat:'chores', catLabel:'Việc nhà (7.1)', en:'clear the table', vi:'dọn bàn ăn', note:'', icon:'table' },
-  { id:'v10', cat:'chores', catLabel:'Việc nhà (7.1)', en:'sweep the floor', vi:'quét nhà', note:'', icon:'broom' },
-  { id:'v11', cat:'chores', catLabel:'Việc nhà (7.1)', en:'feed the pet', vi:'cho thú cưng ăn', note:'', icon:'pet' },
-  { id:'v12', cat:'chores', catLabel:'Việc nhà (7.1)', en:'iron the clothes', vi:'ủi quần áo', note:'Cũng dùng được: do the ironing.', icon:'iron' },
+  { id:'v1', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'water the plants', vi:'tưới cây', note:'', icon:'plant' },
+  { id:'v2', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'empty the garbage can', vi:'đổ thùng rác', note:'', icon:'trash' },
+  { id:'v3', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'dust the shelves', vi:'lau bụi kệ', note:'', icon:'shelf' },
+  { id:'v4', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'clean up the kitchen', vi:'dọn dẹp nhà bếp', note:'', icon:'kitchen' },
+  { id:'v5', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'throw out the garbage', vi:'đổ / vứt rác', note:'', icon:'trash' },
+  { id:'v6', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'do the laundry', vi:'giặt đồ', note:'Có thể dùng do the + V-ing: do the ironing, do the shopping.', icon:'laundry' },
+  { id:'v7', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'load the dishwasher', vi:'xếp chén vào máy rửa chén', note:'', icon:'dish' },
+  { id:'v8', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'wash the dishes', vi:'rửa chén dĩa', note:'', icon:'dish' },
+  { id:'v9', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'clear the table', vi:'dọn bàn ăn', note:'', icon:'table' },
+  { id:'v10', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'sweep the floor', vi:'quét nhà', note:'', icon:'broom' },
+  { id:'v11', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'feed the pet', vi:'cho thú cưng ăn', note:'', icon:'pet' },
+  { id:'v12', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'iron the clothes', vi:'ủi quần áo', note:'Cũng dùng được: do the ironing.', icon:'iron' },
   // Support (10)
-  { id:'v13', cat:'support', catLabel:'Từ vựng bổ trợ', en:'clothes', vi:'quần áo', note:'', icon:'clothes' },
-  { id:'v14', cat:'support', catLabel:'Từ vựng bổ trợ', en:'garbage / garbage can', vi:'rác / thùng rác', note:'', icon:'trash' },
-  { id:'v15', cat:'support', catLabel:'Từ vựng bổ trợ', en:'dishes', vi:'chén dĩa', note:'', icon:'dish' },
-  { id:'v16', cat:'support', catLabel:'Từ vựng bổ trợ', en:'kitchen', vi:'nhà bếp', note:'', icon:'kitchen' },
-  { id:'v17', cat:'support', catLabel:'Từ vựng bổ trợ', en:'dishwasher', vi:'máy rửa chén', note:'', icon:'dish' },
-  { id:'v18', cat:'support', catLabel:'Từ vựng bổ trợ', en:'laundry', vi:'đồ giặt', note:'', icon:'laundry' },
-  { id:'v19', cat:'support', catLabel:'Từ vựng bổ trợ', en:'floor', vi:'sàn nhà', note:'', icon:'broom' },
-  { id:'v20', cat:'support', catLabel:'Từ vựng bổ trợ', en:'pet / plant', vi:'thú cưng / cây', note:'', icon:'pet' },
-  { id:'v21', cat:'support', catLabel:'Từ vựng bổ trợ', en:'shelves', vi:'kệ (số nhiều của shelf)', note:'', icon:'shelf' },
-  { id:'v22', cat:'support', catLabel:'Từ vựng bổ trợ', en:'table', vi:'bàn', note:'', icon:'table' },
+  { id:'v13', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'clothes', vi:'quần áo', note:'', icon:'clothes' },
+  { id:'v14', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'garbage / garbage can', vi:'rác / thùng rác', note:'', icon:'trash' },
+  { id:'v15', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'dishes', vi:'chén dĩa', note:'', icon:'dish' },
+  { id:'v16', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'kitchen', vi:'nhà bếp', note:'', icon:'kitchen' },
+  { id:'v17', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'dishwasher', vi:'máy rửa chén', note:'', icon:'dish' },
+  { id:'v18', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'laundry', vi:'đồ giặt', note:'', icon:'laundry' },
+  { id:'v19', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'floor', vi:'sàn nhà', note:'', icon:'broom' },
+  { id:'v20', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'pet / plant', vi:'thú cưng / cây', note:'', icon:'pet' },
+  { id:'v21', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'shelves', vi:'kệ (số nhiều của shelf)', note:'', icon:'shelf' },
+  { id:'v22', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'table', vi:'bàn', note:'', icon:'table' },
   // City features (14)
-  { id:'v23', cat:'city', catLabel:'Thành phố (7.2)', en:'bench', vi:'ghế băng / ghế đá', note:'', icon:'bench' },
-  { id:'v24', cat:'city', catLabel:'Thành phố (7.2)', en:'playground', vi:'sân chơi', note:'', icon:'playground' },
-  { id:'v25', cat:'city', catLabel:'Thành phố (7.2)', en:'bike lane', vi:'làn xe đạp', note:'', icon:'bike' },
-  { id:'v26', cat:'city', catLabel:'Thành phố (7.2)', en:'sidewalk', vi:'vỉa hè', note:'', icon:'sidewalk' },
-  { id:'v27', cat:'city', catLabel:'Thành phố (7.2)', en:'cash machine', vi:'máy rút tiền (ATM)', note:'', icon:'atm' },
-  { id:'v28', cat:'city', catLabel:'Thành phố (7.2)', en:'sign', vi:'biển báo', note:'', icon:'sign' },
-  { id:'v29', cat:'city', catLabel:'Thành phố (7.2)', en:'fountain', vi:'đài phun nước', note:'', icon:'fountain' },
-  { id:'v30', cat:'city', catLabel:'Thành phố (7.2)', en:'traffic circle', vi:'vòng xoay', note:'', icon:'circle' },
-  { id:'v31', cat:'city', catLabel:'Thành phố (7.2)', en:'intersection', vi:'giao lộ / ngã tư', note:'', icon:'cross' },
-  { id:'v32', cat:'city', catLabel:'Thành phố (7.2)', en:'traffic jam', vi:'kẹt xe', note:'', icon:'jam' },
-  { id:'v33', cat:'city', catLabel:'Thành phố (7.2)', en:'litter', vi:'rác vứt bừa bãi', note:'Danh từ không đếm được', icon:'trash' },
-  { id:'v34', cat:'city', catLabel:'Thành phố (7.2)', en:'traffic light', vi:'đèn giao thông', note:'', icon:'light' },
-  { id:'v35', cat:'city', catLabel:'Thành phố (7.2)', en:'bin', vi:'thùng rác', note:'Đồng nghĩa: trash can', icon:'trash' },
-  { id:'v36', cat:'city', catLabel:'Thành phố (7.2)', en:'trash can', vi:'thùng rác', note:'Đồng nghĩa: bin', icon:'trash' }
+  { id:'v23', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'bench', vi:'ghế băng / ghế đá', note:'', icon:'bench' },
+  { id:'v24', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'playground', vi:'sân chơi', note:'', icon:'playground' },
+  { id:'v25', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'bike lane', vi:'làn xe đạp', note:'', icon:'bike' },
+  { id:'v26', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'sidewalk', vi:'vỉa hè', note:'', icon:'sidewalk' },
+  { id:'v27', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'cash machine', vi:'máy rút tiền (ATM)', note:'', icon:'atm' },
+  { id:'v28', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'sign', vi:'biển báo', note:'', icon:'sign' },
+  { id:'v29', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'fountain', vi:'đài phun nước', note:'', icon:'fountain' },
+  { id:'v30', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'traffic circle', vi:'vòng xoay', note:'', icon:'circle' },
+  { id:'v31', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'intersection', vi:'giao lộ / ngã tư', note:'', icon:'cross' },
+  { id:'v32', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'traffic jam', vi:'kẹt xe', note:'', icon:'jam' },
+  { id:'v33', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'litter', vi:'rác vứt bừa bãi', note:'Danh từ không đếm được', icon:'trash' },
+  { id:'v34', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'traffic light', vi:'đèn giao thông', note:'', icon:'light' },
+  { id:'v35', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'bin', vi:'thùng rác', note:'Đồng nghĩa: trash can', icon:'trash' },
+  { id:'v36', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'trash can', vi:'thùng rác', note:'Đồng nghĩa: bin', icon:'trash' },
+  // --- Bổ sung từ 5 bảng Vocabulary trong ảnh (đã khử trùng với v1–v36) ---
+  // Personal Space & Lifestyle (20)
+  { id:'v37', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'case', vi:'vụ việc', note:'(n.)', icon:'scale' },
+  { id:'v38', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'inspiration', vi:'nguồn cảm hứng', note:'(n.)', icon:'bulb' },
+  { id:'v39', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'lifestyle', vi:'lối sống', note:'(n.)', icon:'heart' },
+  { id:'v40', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'neighbor', vi:'hàng xóm', note:'(n.)', icon:'home' },
+  { id:'v41', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'tourist', vi:'khách du lịch', note:'(n.)', icon:'camera' },
+  { id:'v42', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'view', vi:'tầm nhìn, quang cảnh', note:'(n.)', icon:'eye' },
+  { id:'v43', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'ban', vi:'cấm', note:'(v.) Cũng có trong nhóm Sự chuyển mình đô thị — không thêm trùng.', icon:'ban' },
+  { id:'v44', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'describe', vi:'miêu tả', note:'(v.)', icon:'speech' },
+  { id:'v45', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'face', vi:'đối diện', note:'(v.)', icon:'face' },
+  { id:'v46', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'feature (in sth)', vi:'xuất hiện, được giới thiệu', note:'(v.)', icon:'sparkle' },
+  { id:'v47', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'imagine', vi:'tưởng tượng', note:'(v.)', icon:'cloud' },
+  { id:'v48', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'post', vi:'đăng (mạng xã hội)', note:'(v.)', icon:'share' },
+  { id:'v49', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'solve', vi:'giải quyết', note:'(v.)', icon:'puzzle' },
+  { id:'v50', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'clear', vi:'minh mẫn, tỉnh táo', note:'(adj.)', icon:'bulb' },
+  { id:'v51', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'creative', vi:'sáng tạo', note:'(adj.)', icon:'sparkle' },
+  { id:'v52', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'fair', vi:'công bằng', note:'(adj.)', icon:'scale' },
+  { id:'v53', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'messy', vi:'bừa bộn', note:'(adj.)', icon:'trash' },
+  { id:'v54', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'neat', vi:'gọn gàng', note:'(adj.)', icon:'checkSq' },
+  { id:'v55', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'private', vi:'riêng tư', note:'(adj.)', icon:'lock' },
+  { id:'v56', cat:'personal', catLabel:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', en:'separate', vi:'riêng biệt', note:'(adj.)', icon:'split' },
+  // Household Items — Items in the kitchen (mới 5; dish/dishwasher/garbage can đã có ở v14, v15, v17)
+  { id:'v57', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'bowl', vi:'cái bát, cái chén', note:'(n.)', icon:'dish' },
+  { id:'v58', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'chopsticks', vi:'đôi đũa', note:'(n.)', icon:'sticks' },
+  { id:'v59', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'gas stove', vi:'bếp ga', note:'(n.)', icon:'flame' },
+  { id:'v60', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'refrigerator', vi:'tủ lạnh', note:'(n.)', icon:'fridge' },
+  { id:'v61', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'rice cooker', vi:'nồi cơm điện', note:'(n.)', icon:'pot' },
+  // Household Items — Items in the living room (mới 4; pet/plant, shelf, table đã có ở v20, v21, v22)
+  { id:'v62', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'air conditioner', vi:'máy điều hòa', note:'(n.)', icon:'wind' },
+  { id:'v63', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'ceiling fan', vi:'quạt trần', note:'(n.)', icon:'fan' },
+  { id:'v64', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'sofa', vi:'ghế so-fa', note:'(n.)', icon:'sofa' },
+  { id:'v65', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'television', vi:'tivi', note:'(n.)', icon:'tv' },
+  // Household Items — Items in the bedroom (mới 7; clothes đã có ở v13)
+  { id:'v66', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'blanket', vi:'cái chăn, mền', note:'(n.)', icon:'bed' },
+  { id:'v67', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'desk', vi:'bàn học', note:'(n.)', icon:'table' },
+  { id:'v68', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'mattress', vi:'nệm, đệm', note:'(n.)', icon:'bed' },
+  { id:'v69', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'pillow', vi:'cái gối', note:'(n.)', icon:'pillow' },
+  { id:'v70', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'wardrobe', vi:'tủ quần áo', note:'(n.)', icon:'wardrobe' },
+  { id:'v71', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'window curtain', vi:'rèm cửa sổ', note:'(n.)', icon:'curtain' },
+  { id:'v72', cat:'household', catLabel:'Household Items (Đồ dùng trong gia đình)', en:'wooden bed', vi:'giường gỗ', note:'(n.)', icon:'bed' },
+  // Household Chores (mới 6; 12 mục còn lại đã có ở v1–v12)
+  { id:'v73', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'cook dinner', vi:'nấu bữa tối', note:'(v. phr.)', icon:'pot' },
+  { id:'v74', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'fold the clothes', vi:'gấp quần áo', note:'(v. phr.)', icon:'clothes' },
+  { id:'v75', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'hang out the clothes', vi:'phơi quần áo', note:'(v. phr.)', icon:'clothes' },
+  { id:'v76', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'mop the floor', vi:'lau nhà', note:'(v. phr.)', icon:'broom' },
+  { id:'v77', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'scrub the bathroom', vi:'cọ rửa phòng tắm', note:'(v. phr.)', icon:'broom' },
+  { id:'v78', cat:'chores', catLabel:'Household Chores (Công việc nhà)', en:'tidy up the bedroom', vi:'dọn dẹp phòng ngủ', note:'(v. phr.)', icon:'bed' },
+  // City Features (mới 12; 12 mục còn lại đã có ở v23–v32, v34, v36)
+  { id:'v79', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'alley', vi:'con hẻm, ngõ', note:'(n.)', icon:'sidewalk' },
+  { id:'v80', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'bus stop', vi:'trạm dừng xe buýt', note:'(n.)', icon:'bus' },
+  { id:'v81', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'construction site', vi:'công trường xây dựng', note:'(n.)', icon:'cone' },
+  { id:'v82', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'local market', vi:'chợ dân sinh, chợ truyền thống', note:'(n.)', icon:'store' },
+  { id:'v83', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'motorcycle lane', vi:'làn đường xe máy', note:'(n.)', icon:'jam' },
+  { id:'v84', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'overpass', vi:'cầu vượt giao thông', note:'(n.)', icon:'bridge' },
+  { id:'v85', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'park', vi:'công viên', note:'(n.)', icon:'tree' },
+  { id:'v86', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'pedestrian bridge', vi:'cầu vượt cho người đi bộ', note:'(n.)', icon:'bridge' },
+  { id:'v87', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'sidewalk café', vi:'quán cà phê vỉa hè', note:'(n.)', icon:'coffee' },
+  { id:'v88', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'street vendor', vi:'người bán hàng rong', note:'(n.)', icon:'store' },
+  { id:'v89', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'subway station', vi:'ga tàu điện ngầm', note:'(n.)', icon:'train' },
+  { id:'v90', cat:'city', catLabel:'City Features (Các đặc trưng đô thị)', en:'underpass', vi:'hầm chui giao thông', note:'(n.)', icon:'bridge' },
+  // Urban Transformation (mới 23; ban đã có ở v43 nên không thêm trùng)
+  { id:'v91', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'air quality', vi:'chất lượng không khí', note:'(n. phr.)', icon:'wind' },
+  { id:'v92', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'bamboo', vi:'cây tre', note:'(n.)', icon:'plant' },
+  { id:'v93', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'community', vi:'cộng đồng', note:'(n.)', icon:'people' },
+  { id:'v94', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'competition', vi:'cuộc thi', note:'(n.)', icon:'trophy' },
+  { id:'v95', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'downtown', vi:'khu trung tâm thành phố', note:'(n.)', icon:'building' },
+  { id:'v96', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'emission', vi:'sự phát thải, khí thải', note:'(n.)', icon:'cloud' },
+  { id:'v97', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'judge', vi:'giám khảo', note:'(n.)', icon:'scale' },
+  { id:'v98', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'mayor', vi:'thị trưởng', note:'(n.)', icon:'people' },
+  { id:'v99', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'pollution', vi:'sự ô nhiễm', note:'(n.)', icon:'cloud' },
+  { id:'v100', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'quality of life', vi:'chất lượng cuộc sống', note:'(n. phr.)', icon:'heart' },
+  { id:'v101', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'resident', vi:'cư dân', note:'(n.)', icon:'people' },
+  { id:'v102', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'slum', vi:'khu ổ chuột', note:'(n.)', icon:'home' },
+  { id:'v103', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'subway', vi:'tàu điện ngầm', note:'(n.)', icon:'train' },
+  { id:'v104', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'vehicle', vi:'phương tiện giao thông', note:'(n.)', icon:'car' },
+  { id:'v105', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'allow', vi:'cho phép', note:'(v.)', icon:'checkSq' },
+  { id:'v106', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'design', vi:'thiết kế', note:'(v.)', icon:'pencil' },
+  { id:'v107', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'disappear', vi:'biến mất', note:'(v.)', icon:'eye' },
+  { id:'v108', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'invest', vi:'đầu tư', note:'(v.)', icon:'chart' },
+  { id:'v109', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'remove', vi:'loại bỏ, dỡ bỏ', note:'(v.)', icon:'trash' },
+  { id:'v110', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'share', vi:'chia sẻ, dùng chung', note:'(v.)', icon:'people' },
+  { id:'v111', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'suffer (from)', vi:'chịu đựng, mắc phải', note:'(v.)', icon:'heart' },
+  { id:'v112', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'crowded', vi:'đông đúc, chật chội', note:'(adj.)', icon:'people' },
+  { id:'v113', cat:'urban', catLabel:'Urban Transformation (Sự chuyển mình đô thị)', en:'equal', vi:'bình đẳng', note:'(adj.)', icon:'scale' }
 ];
 
 // =========================================================================
@@ -2262,12 +2464,14 @@ document.getElementById('go-review-btn').addEventListener('click', () => { state
 // 10. TAB 2: VOCABULARY
 // =========================================================================
 const V_FILTERS = [
-  { key:'all', label:'Tất cả (36)' },
-  { key:'chores', label:'Việc nhà 7.1 (12)' },
-  { key:'support', label:'Bổ trợ (10)' },
-  { key:'city', label:'Thành phố 7.2 (14)' },
-  { key:'unknown', label:'Chưa thuộc' },
-  { key:'known', label:'Đã thuộc' }
+  { key:'all', label:'Tất cả (Toàn bộ 5 nhóm từ vựng)', icon:'layers' },
+  { key:'personal', label:'Personal Space & Lifestyle (Không gian và lối sống cá nhân)', icon:'lifestyle' },
+  { key:'household', label:'Household Items (Đồ dùng trong gia đình)', icon:'sofa' },
+  { key:'chores', label:'Household Chores (Công việc nhà)', icon:'broom' },
+  { key:'city', label:'City Features (Các đặc trưng đô thị)', icon:'building' },
+  { key:'urban', label:'Urban Transformation (Sự chuyển mình đô thị)', icon:'ecoCity' },
+  { key:'unknown', label:'Chưa thuộc', status:true },
+  { key:'known', label:'Đã thuộc', status:true }
 ];
 const normText = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 function setFcFlipped(v) {
@@ -2299,12 +2503,23 @@ function rebuildFcDeck(keepIdx = false) {
   state.fcFlipped = false;
 }
 function renderVocab() {
-  document.getElementById('vocab-filters').innerHTML = V_FILTERS.map(f => {
-    let label = f.label;
-    if (f.key === 'unknown') label = `Chưa thuộc (${VOCAB.filter(v => !state.knownVocab.has(v.id)).length})`;
-    if (f.key === 'known') label = `Đã thuộc (${state.knownVocab.size})`;
-    return `<button class="chip ${state.vFilter === f.key ? 'active' : ''}" data-vf="${f.key}">${label}</button>`;
-  }).join('');
+  const vfCount = f => {
+    if (f.key === 'unknown') return VOCAB.filter(v => !state.knownVocab.has(v.id)).length;
+    if (f.key === 'known') return state.knownVocab.size;
+    if (f.key === 'all') return VOCAB.length;
+    return VOCAB.filter(v => v.cat === f.key).length;
+  };
+  const vfChip = (f, tile) => {
+    const active = state.vFilter === f.key ? ' active' : '';
+    if (!tile) return `<button class="chip${active}" data-vf="${f.key}" aria-pressed="${state.vFilter === f.key}"><span>${f.label}</span><span class="chip-count tabular">${vfCount(f)}</span></button>`;
+    const i = f.label.indexOf(' (');
+    const name = i > -1 ? f.label.slice(0, i) : f.label;
+    const sub = i > -1 ? f.label.slice(i + 1) : '';
+    const icon = f.icon ? `<span class="vf-icon" aria-hidden="true">${getSpotSVG(f.icon)}</span>` : '';
+    return `<button class="chip vf-tile${active}" data-vf="${f.key}" aria-pressed="${state.vFilter === f.key}"><span class="vf-chip-main">${icon}<span class="vf-name">${name}</span><span class="chip-count tabular">${vfCount(f)}</span></span>${sub ? `<span class="vf-sub">${sub}</span>` : ''}</button>`;
+  };
+  document.getElementById('vocab-filters').innerHTML = V_FILTERS.filter(f => !f.status).map(f => vfChip(f, true)).join('');
+  document.getElementById('vocab-status-filters').innerHTML = V_FILTERS.filter(f => f.status).map(f => vfChip(f, false)).join('');
   document.querySelectorAll('[data-vf]').forEach(b => b.addEventListener('click', () => {
     state.vFilter = b.dataset.vf;
     saveStore();
