@@ -1,0 +1,69 @@
+name: Update GitHub Traffic
+
+# Cập nhật traffic.json mỗi ngày từ GitHub Traffic API (14 ngày gần nhất)
+# rồi commit lại vào repo để GitHub Pages hiển thị lên trang chủ.
+# Lưu ý: GitHub Traffic API chỉ dành cho người có quyền push vào repo.
+# - Nếu dùng GITHUB_TOKEN mặc định mà bị 403: tạo Fine-grained PAT
+#   (quyền Contents: Read and write + Administration: Read) rồi thêm
+#   vào Settings > Secrets and variables > Actions với tên TRAFFIC_TOKEN.
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic
+  cancel-in-progress: false
+
+jobs:
+  traffic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.TRAFFIC_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Fetch traffic and write traffic.json
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TOKEN="${TRAFFIC_TOKEN:-$GITHUB_TOKEN}"
+          curl -fsSL \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/traffic/views" \
+            -o /tmp/views.json
+          python3 - <<'PY'
+          import json, datetime
+          d = json.load(open('/tmp/views.json'))
+          days = [
+              {"date": v["timestamp"][:10], "views": v["count"], "uniques": v["uniques"]}
+              for v in d.get("views", [])
+          ]
+          out = {
+              "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "total_views": d.get("count", 0),
+              "total_uniques": d.get("uniques", 0),
+              "days": days,
+          }
+          json.dump(out, open("traffic.json", "w"), ensure_ascii=False, indent=2)
+          print("days:", len(days), "| total_uniques:", out["total_uniques"], "| total_views:", out["total_views"])
+          PY
+
+      - name: Commit traffic.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add traffic.json
+          if git diff --cached --quiet; then
+            echo "traffic.json không thay đổi, bỏ qua."
+            exit 0
+          fi
+          git commit -m "Cập nhật lượt truy cập GitHub Traffic"
+          git push

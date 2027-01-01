@@ -610,7 +610,7 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
     box-shadow: 0 3px 10px rgba(15, 92, 82, 0.22);
   }
   [data-theme="dark"] .chip.active { color: #0c1b18; }
-  .secstats-card { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .secstats-card { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
   .secstats-head {
     display: flex;
     flex-wrap: wrap;
@@ -618,45 +618,80 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
     justify-content: space-between;
     gap: 10px 16px;
   }
-  .secstats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 22px; }
-  .secstat-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12.5px;
-    padding: 6px 0;
-    border-bottom: 1px dashed var(--border);
-    min-width: 0;
+  .secstats-summary:empty { display: none; }
+  .secstats-summary { display: flex; flex-direction: column; gap: 5px; }
+  .secstats-sumbar {
+    height: 7px; border-radius: 999px; overflow: hidden;
+    background: var(--surface-2); border: 1px solid var(--border);
   }
+  .secstats-sumbar i {
+    display: block; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary-2), var(--primary));
+    transition: width 0.6s ease;
+  }
+  .secstats-sumtext { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .secstats-sumtext b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .secstats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .secstat-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; min-width: 0;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface-2);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .secstat-row:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
   .secstat-key {
-    width: 24px;
-    height: 24px;
+    width: 24px; height: 24px;
     border-radius: 7px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
     font-size: 11.5px;
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--border);
     color: var(--muted);
     flex-shrink: 0;
   }
-  .secstat-row.has .secstat-key { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
-  .secstat-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); font-weight: 600; }
+  .secstat-row.is-good .secstat-key { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  .secstat-row.is-mid .secstat-key { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+  .secstat-row.is-bad .secstat-key { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+  .secstat-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .secstat-name {
+    min-width: 0;
+    font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .secstat-mini {
-    width: 84px;
+    display: block;
     height: 6px;
     border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    background: var(--surface-3);
     overflow: hidden;
-    flex-shrink: 0;
   }
-  .secstat-mini i { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
-  .secstat-num { width: 92px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; flex-shrink: 0; }
-  .secstat-num b { color: var(--ink); }
-  .secstat-num em { font-style: normal; font-weight: 700; }
+  .secstat-mini i { display: block; height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.6s ease; }
+  .secstat-num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; flex-shrink: 0; white-space: nowrap; }
+  .secstat-num b { color: var(--ink); font-size: 13px; }
+  .secstat-acc { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+  .secstat-acc.is-good { background: var(--success-soft); color: var(--success); }
+  .secstat-acc.is-mid { background: var(--amber-soft); color: var(--amber); }
+  .secstat-acc.is-bad { background: var(--danger-soft); color: var(--danger); }
+  .secstat-acc.is-none { background: var(--surface-3); color: var(--muted); }
+  .traffic-card { margin-top: 14px; }
+  .traffic-chart { display: flex; align-items: flex-end; gap: 6px; height: 112px; margin-top: 12px; }
+  .traffic-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+  .traffic-val { font-size: 10.5px; font-weight: 800; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; min-height: 11px; }
+  .traffic-bar { width: 100%; max-width: 34px; min-height: 3px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--primary-2), var(--primary)); }
+  .traffic-bar.zero { background: var(--surface-3); }
+  .traffic-day { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
+  .traffic-meta { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .traffic-meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .traffic-col:nth-child(even) .traffic-day { visibility: hidden; }
+  }
+  @media (max-width: 760px) {
+    .secstats-grid { grid-template-columns: 1fr; }
+  }
 
   /* ================= UNIT CARDS ================= */
   .unit-grid {
@@ -676,6 +711,19 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
   [data-theme="dark"] .acc-3 { --u-main: #F0BA4E; --u-grad: linear-gradient(135deg, #D69A2B, #9C660C); }
   [data-theme="dark"] .acc-4 { --u-main: #6CC3E3; --u-grad: linear-gradient(135deg, #2F86A8, #1D566F); }
   [data-theme="dark"] .acc-5 { --u-main: #EE8FB1; --u-grad: linear-gradient(135deg, #B9557C, #8A3655); }
+
+  /* Solutions cards (Giải bt giáo trình): pastel cầu vồng riêng cho mục này */
+  #solutions .khanh-card { color: #463254; }
+  #solutions .khanh-card .khanh-wm { color: #463254; opacity: .10; }
+  #solutions .khanh-card:hover .khanh-wm { opacity: .16; }
+  #solutions .khanh-card .khanh-btn { color: #463254; background: rgba(255,255,255,.60); border-color: rgba(255,255,255,.75); }
+  #solutions .khanh-card:hover .khanh-btn { background: rgba(255,255,255,.85); }
+  #solutions .khanh-card.acc-0 { --u-main: #EC4899; --u-on: #463254; --u-soft: rgba(236, 72, 153, 0.14); --u-grad: linear-gradient(135deg, #FBCFE8, #F9A8D4); }
+  #solutions .khanh-card.acc-1 { --u-main: #EA580C; --u-on: #463254; --u-soft: rgba(234, 88, 12, 0.13); --u-grad: linear-gradient(135deg, #FED7AA, #FDBA74); }
+  #solutions .khanh-card.acc-2 { --u-main: #CA8A04; --u-on: #463254; --u-soft: rgba(202, 138, 4, 0.15); --u-grad: linear-gradient(135deg, #FDE68A, #FCD34D); }
+  #solutions .khanh-card.acc-3 { --u-main: #059669; --u-on: #463254; --u-soft: rgba(5, 150, 105, 0.13); --u-grad: linear-gradient(135deg, #A7F3D0, #6EE7B7); }
+  #solutions .khanh-card.acc-4 { --u-main: #0284C7; --u-on: #463254; --u-soft: rgba(2, 132, 199, 0.13); --u-grad: linear-gradient(135deg, #BAE6FD, #7DD3FC); }
+  #solutions .khanh-card.acc-5 { --u-main: #7C3AED; --u-on: #463254; --u-soft: rgba(124, 58, 237, 0.13); --u-grad: linear-gradient(135deg, #DDD6FE, #C4B5FD); }
 
   .unit-card {
     position: relative;
@@ -1174,6 +1222,27 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
   .khanh-card:hover .khanh-btn { background: rgba(0, 0, 0, .34); gap: 10px; }
   .khanh-btn svg { transition: transform .18s ease; }
   .khanh-card:hover .khanh-btn svg { transform: translateX(3px); }
+  .khanh-eyebrow { padding-right: 48px; }
+  .khanh-ico {
+    position: absolute; top: 12px; right: 14px; z-index: 1;
+    width: 38px; height: 38px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    transition: transform .25s ease, background .25s ease;
+  }
+  .khanh-card:hover .khanh-ico { transform: rotate(-6deg) scale(1.08); background: rgba(255,255,255,.30); }
+  .khanh-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+  .khanh-tag {
+    font-size: 11px; font-weight: 700; line-height: 1; padding: 5px 9px; border-radius: 999px;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.30); color: rgba(255,255,255,.92);
+  }
+  .khanh-card::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 55%; z-index: 0;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,.22), transparent);
+    transform: skewX(-18deg); transition: left .55s ease; pointer-events: none;
+  }
+  .khanh-card:hover::before { left: 115%; }
   @media (max-width: 1024px) { .khanh-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 680px) { .khanh-grid { grid-template-columns: 1fr; } .khanh-card { min-height: 120px; } }
 
@@ -1597,7 +1666,19 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
         </div>
         <div class="chips" id="secstats-units" aria-label="Chọn unit"></div>
       </div>
+      <div class="secstats-summary" id="secstats-summary"></div>
       <div class="secstats-grid" id="secstats-rows"></div>
+    </div>
+    <div class="card traffic-card" aria-labelledby="traffic-title">
+      <div class="secstats-head">
+        <div>
+          <h3 class="backup-title" id="traffic-title">Lượt truy cập (14 ngày qua)</h3>
+          <p class="backup-sub">Người truy cập duy nhất mỗi ngày từ GitHub Traffic — tự cập nhật mỗi ngày.</p>
+        </div>
+        <span class="badge badge-primary tabular" id="traffic-badge">…</span>
+      </div>
+      <div class="traffic-chart" id="traffic-chart" aria-label="Biểu đồ người truy cập duy nhất 14 ngày qua"></div>
+      <div class="traffic-meta" id="traffic-meta">Đang tải dữ liệu…</div>
     </div>
   </section>
 
@@ -1615,46 +1696,58 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
     </div>
 
     <div class="khanh-grid">
-        <a class="khanh-card acc-0" href="units/Anh%20V%C4%83n%202%20-%20Unit%207%20Homelife.html">
+        <a class="khanh-card acc-0" href="exams/Unit-7-Homelife-Ly-Cong-Khanh.html">
           <span class="khanh-wm" aria-hidden="true">7</span>
+          <span class="khanh-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg></span>
           <span class="khanh-eyebrow">Unit 7 · Đề của thầy Lý Công Khanh</span>
           <span class="khanh-title">Homelife</span>
-          <span class="khanh-sub">215 câu trắc nghiệm</span>
+          <span class="khanh-sub">79 câu trắc nghiệm</span>
+          <span class="khanh-tags"><span class="khanh-tag">Gia đình</span><span class="khanh-tag">Nhà cửa</span></span>
           <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="khanh-card acc-1" href="units/Anh%20v%C4%83n%202%20-%20Unit%208%20Technology.html">
+        <a class="khanh-card acc-1" href="exams/Unit-8-Technology-Ly-Cong-Khanh.html">
           <span class="khanh-wm" aria-hidden="true">8</span>
+          <span class="khanh-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="1"/></svg></span>
           <span class="khanh-eyebrow">Unit 8 · Đề của thầy Lý Công Khanh</span>
           <span class="khanh-title">Technology</span>
-          <span class="khanh-sub">255 câu trắc nghiệm</span>
+          <span class="khanh-sub">83 câu trắc nghiệm</span>
+          <span class="khanh-tags"><span class="khanh-tag">Công nghệ</span><span class="khanh-tag">Thiết bị</span></span>
           <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="khanh-card acc-2" href="units/Anh%20v%C4%83n%202%20-%20Unit%209%20Healthy%20Lifestyles.html">
+        <a class="khanh-card acc-2" href="exams/Unit-9-Healthy-Lifestyles-Ly-Cong-Khanh.html">
           <span class="khanh-wm" aria-hidden="true">9</span>
+          <span class="khanh-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3S4.7 15.9 2.9 11.4A5 5 0 0 1 12 6.9a5 5 0 0 1 9.1 4.5C19.3 15.9 12 20.3 12 20.3z"/><path d="M4 12h4l1.6-2.4L11.4 13l1.2-1.8H20"/></svg></span>
           <span class="khanh-eyebrow">Unit 9 · Đề của thầy Lý Công Khanh</span>
           <span class="khanh-title">Healthy Lifestyles</span>
-          <span class="khanh-sub">274 câu trắc nghiệm</span>
+          <span class="khanh-sub">81 câu trắc nghiệm</span>
+          <span class="khanh-tags"><span class="khanh-tag">Sức khỏe</span><span class="khanh-tag">Lối sống</span></span>
           <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="khanh-card acc-3" href="units/Anh%20v%C4%83n%202%20%E2%80%93%20Unit%2010%20Money%20and%20Shopping.html">
+        <a class="khanh-card acc-3" href="exams/Unit-10-Money-and-Shopping-Ly-Cong-Khanh.html">
           <span class="khanh-wm" aria-hidden="true">10</span>
+          <span class="khanh-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="20" r="1.5"/><circle cx="17.5" cy="20" r="1.5"/><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/></svg></span>
           <span class="khanh-eyebrow">Unit 10 · Đề của thầy Lý Công Khanh</span>
           <span class="khanh-title">Money and Shopping</span>
-          <span class="khanh-sub">175 câu trắc nghiệm</span>
+          <span class="khanh-sub">83 câu trắc nghiệm</span>
+          <span class="khanh-tags"><span class="khanh-tag">Tiền bạc</span><span class="khanh-tag">Mua sắm</span></span>
           <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="khanh-card acc-4" href="units/Anh%20v%C4%83n%202%20%E2%80%93%20Unit%2011%20A%20Global%20Market.html">
+        <a class="khanh-card acc-4" href="exams/Unit-11-A-Global-Market-Ly-Cong-Khanh.html">
           <span class="khanh-wm" aria-hidden="true">11</span>
+          <span class="khanh-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3c2.4 2.6 3.7 5.7 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.7-3.7-9S9.6 5.6 12 3z"/></svg></span>
           <span class="khanh-eyebrow">Unit 11 · Đề của thầy Lý Công Khanh</span>
           <span class="khanh-title">A Global Market</span>
-          <span class="khanh-sub">157 câu trắc nghiệm</span>
+          <span class="khanh-sub">75 câu trắc nghiệm</span>
+          <span class="khanh-tags"><span class="khanh-tag">Thương mại</span><span class="khanh-tag">Toàn cầu</span></span>
           <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="khanh-card acc-5" href="units/Anh%20v%C4%83n%202%20%E2%80%93%20Unit%2012%20Entertain%20Me!.html">
+        <a class="khanh-card acc-5" href="exams/Unit-12-Entertain-Me-Ly-Cong-Khanh.html">
           <span class="khanh-wm" aria-hidden="true">12</span>
+          <span class="khanh-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.6-3.4z" fill="currentColor" stroke="none"/></svg></span>
           <span class="khanh-eyebrow">Unit 12 · Đề của thầy Lý Công Khanh</span>
           <span class="khanh-title">Entertain Me!</span>
-          <span class="khanh-sub">164 câu trắc nghiệm</span>
+          <span class="khanh-sub">79 câu trắc nghiệm</span>
+          <span class="khanh-tags"><span class="khanh-tag">Giải trí</span><span class="khanh-tag">Âm nhạc · Phim</span></span>
           <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
     </div>
@@ -1687,6 +1780,63 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
         <span class="khanh-sub">50 câu từ vựng · việc nhà, sức khỏe, cảnh báo/lời hứa, đồ ăn · chấm điểm ngay</span>
         <span class="khanh-btn">Làm đề <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <section class="home-section" id="solutions" aria-labelledby="solutions-title">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Tài liệu bổ sung</div>
+        <h2 class="section-title" id="solutions-title">Giải bt giáo trình</h2>
+        <p class="section-sub">Bài giải Student’s Book &amp; Workbook cho Units 7–12 — mở để đối chiếu cách làm của từng bài.</p>
+      </div>
+    </div>
+
+    <div class="khanh-grid">
+        <a class="khanh-card acc-0" href="solutions/UNIT%207%20HOMELIFE.html">
+          <span class="khanh-wm" aria-hidden="true">7</span>
+          <span class="khanh-eyebrow">Unit 7 · Giải bt giáo trình</span>
+          <span class="khanh-title">Homelife</span>
+          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
+          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="khanh-card acc-1" href="solutions/UNIT%208%20TECHNOLOGY.html">
+          <span class="khanh-wm" aria-hidden="true">8</span>
+          <span class="khanh-eyebrow">Unit 8 · Giải bt giáo trình</span>
+          <span class="khanh-title">Technology</span>
+          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
+          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="khanh-card acc-2" href="solutions/UNIT%209%20HEALTHY%20LIFESTYLES.html">
+          <span class="khanh-wm" aria-hidden="true">9</span>
+          <span class="khanh-eyebrow">Unit 9 · Giải bt giáo trình</span>
+          <span class="khanh-title">Healthy Lifestyles</span>
+          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
+          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="khanh-card acc-3" href="solutions/UNIT%2010%20MONEY%20AND%20SHOPPING.html">
+          <span class="khanh-wm" aria-hidden="true">10</span>
+          <span class="khanh-eyebrow">Unit 10 · Giải bt giáo trình</span>
+          <span class="khanh-title">Money and Shopping</span>
+          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
+          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="khanh-card acc-4" href="solutions/UNIT%2011%20A%20GLOBAL%20MARKET.html">
+          <span class="khanh-wm" aria-hidden="true">11</span>
+          <span class="khanh-eyebrow">Unit 11 · Giải bt giáo trình</span>
+          <span class="khanh-title">A Global Market</span>
+          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
+          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="khanh-card acc-5" href="solutions/UNIT%2012%20ENTERTAIN%20ME!.html">
+          <span class="khanh-wm" aria-hidden="true">12</span>
+          <span class="khanh-eyebrow">Unit 12 · Giải bt giáo trình</span>
+          <span class="khanh-title">Entertain Me!</span>
+          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
+          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
     </div>
   </section>
 
@@ -1802,63 +1952,6 @@ document.documentElement.setAttribute('data-home-tab',hometab);}catch(e){}})();
           <a class="online-btn" href="extra/Luyentap-Unit%2007.html">→ Làm bài</a>
         </article>
       </div>
-    </div>
-  </section>
-
-  <div class="section-divider" aria-hidden="true"></div>
-
-  <section class="home-section" id="solutions" aria-labelledby="solutions-title">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Tài liệu bổ sung</div>
-        <h2 class="section-title" id="solutions-title">Giải bt giáo trình</h2>
-        <p class="section-sub">Bài giải Student’s Book &amp; Workbook cho Units 7–12 — mở để đối chiếu cách làm của từng bài.</p>
-      </div>
-    </div>
-
-    <div class="khanh-grid">
-        <a class="khanh-card acc-0" href="solutions/UNIT%207%20HOMELIFE.html">
-          <span class="khanh-wm" aria-hidden="true">7</span>
-          <span class="khanh-eyebrow">Unit 7 · Giải bt giáo trình</span>
-          <span class="khanh-title">Homelife</span>
-          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
-          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="khanh-card acc-1" href="solutions/UNIT%208%20TECHNOLOGY.html">
-          <span class="khanh-wm" aria-hidden="true">8</span>
-          <span class="khanh-eyebrow">Unit 8 · Giải bt giáo trình</span>
-          <span class="khanh-title">Technology</span>
-          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
-          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="khanh-card acc-2" href="solutions/UNIT%209%20HEALTHY%20LIFESTYLES.html">
-          <span class="khanh-wm" aria-hidden="true">9</span>
-          <span class="khanh-eyebrow">Unit 9 · Giải bt giáo trình</span>
-          <span class="khanh-title">Healthy Lifestyles</span>
-          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
-          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="khanh-card acc-3" href="solutions/UNIT%2010%20MONEY%20AND%20SHOPPING.html">
-          <span class="khanh-wm" aria-hidden="true">10</span>
-          <span class="khanh-eyebrow">Unit 10 · Giải bt giáo trình</span>
-          <span class="khanh-title">Money and Shopping</span>
-          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
-          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="khanh-card acc-4" href="solutions/UNIT%2011%20A%20GLOBAL%20MARKET.html">
-          <span class="khanh-wm" aria-hidden="true">11</span>
-          <span class="khanh-eyebrow">Unit 11 · Giải bt giáo trình</span>
-          <span class="khanh-title">A Global Market</span>
-          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
-          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="khanh-card acc-5" href="solutions/UNIT%2012%20ENTERTAIN%20ME!.html">
-          <span class="khanh-wm" aria-hidden="true">12</span>
-          <span class="khanh-eyebrow">Unit 12 · Giải bt giáo trình</span>
-          <span class="khanh-title">Entertain Me!</span>
-          <span class="khanh-sub">Student’s Book &amp; Workbook · Tham khảo</span>
-          <span class="khanh-btn">Xem bài giải <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
     </div>
   </section>
 
@@ -2337,14 +2430,14 @@ applyTheme();
 
 /* ================= PAGE TABS: Học tập ⇄ Tài liệu bổ sung =================
    Trang 1 (home): Hero + #units + #progress + #backup
-   Trang 2 (materials): #teacher-khanh + #final-review + #materials + #solutions + #how + #app
+   Trang 2 (materials): #teacher-khanh + #final-review + #solutions + #materials + #how + #app
    Tab đã chọn được nhớ ở localStorage; divider trước mỗi section đi theo section đó. */
 const HOME_TAB_KEY = 'anhvan2_home_tab';
 const HOME_VIEW_IDS = ['units', 'progress', 'backup'];
-const MAT_VIEW_IDS = ['teacher-khanh', 'final-review', 'materials', 'solutions', 'how', 'app'];
+const MAT_VIEW_IDS = ['teacher-khanh', 'final-review', 'solutions', 'materials', 'how', 'app'];
 const TAB_HINTS = {
   home: '6 Unit · Đề thi tổng hợp · Tiến độ & sao lưu',
-  materials: 'Ôn tập Unit — Thầy Lý Công Khanh · Đề ôn cuối kỳ · Bài tập online · Giải bt giáo trình · Cách học · Cài app'
+  materials: 'Ôn tập Unit — Thầy Lý Công Khanh · Đề ôn cuối kỳ · Giải bt giáo trình · Bài tập online · Cách học · Cài app'
 };
 let homeTab = document.documentElement.getAttribute('data-home-tab') === 'materials' ? 'materials' : 'home';
 let viewElsHome = [], viewElsMat = [];
@@ -2742,15 +2835,31 @@ function renderSectionStats() {
   ).join('');
   const u = ready.find(x => x.num === secUnit);
   if (!u) { rowsEl.innerHTML = ''; return; }
-  rowsEl.innerHTML = sectionStats(u).map(r => {
+  const rows = sectionStats(u);
+  const totDone = rows.reduce((s, r) => s + r.done, 0);
+  const totCount = rows.reduce((s, r) => s + r.count, 0);
+  const totCorrect = rows.reduce((s, r) => s + r.correct, 0);
+  const totAcc = totDone ? Math.round((totCorrect / totDone) * 100) : 0;
+  const totPct = totCount ? Math.round((totDone / totCount) * 100) : 0;
+  const sumEl = document.getElementById('secstats-summary');
+  if (sumEl) {
+    sumEl.innerHTML =
+      '<div class="secstats-sumbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + totCount + '" aria-valuenow="' + totDone + '" aria-label="Tiến độ Unit ' + u.num + '"><i style="width:' + totPct + '%"></i></div>' +
+      '<div class="secstats-sumtext">Unit ' + u.num + ': <b>' + totDone + '/' + totCount + ' câu</b> đã làm · Đúng <b>' + totCorrect + '</b>' +
+      (totDone ? ' · Chính xác <b>' + totAcc + '%</b>' : ' · Làm thử một câu để xem độ chính xác') +
+      ' · Còn <b>' + (totCount - totDone) + ' câu</b></div>';
+  }
+  rowsEl.innerHTML = rows.map(r => {
     const acc = r.done ? Math.round((r.correct / r.done) * 100) : 0;
     const pct = r.count ? Math.round((r.done / r.count) * 100) : 0;
     const color = !r.done ? 'var(--border-strong)' : acc >= 80 ? 'var(--success)' : acc >= 50 ? 'var(--amber)' : 'var(--danger)';
-    return '<div class="secstat-row' + (r.done ? ' has' : '') + '" title="' + esc(r.name) + ' — đúng ' + r.correct + '/' + r.done + ' câu đã làm">' +
+    const status = !r.done ? 'is-none' : acc >= 80 ? 'is-good' : acc >= 50 ? 'is-mid' : 'is-bad';
+    const accTxt = !r.done ? 'Chưa làm' : (pct === 100 ? '✓ ' + acc + '% đúng' : acc + '% đúng');
+    return '<div class="secstat-row ' + status + (r.done ? ' has' : '') + (pct === 100 ? ' is-complete' : '') + '" title="' + esc(r.name) + ' — đúng ' + r.correct + '/' + r.done + ' câu đã làm">' +
       '<span class="secstat-key">' + esc(r.key) + '</span>' +
-      '<span class="secstat-name">' + esc(r.name) + '</span>' +
-      '<span class="secstat-mini" aria-hidden="true"><i style="width:' + pct + '%;background:' + color + '"></i></span>' +
-      '<span class="secstat-num"><b>' + r.done + '</b>/' + r.count + (r.done ? ' <em style="color:' + color + '">' + acc + '%</em>' : '') + '</span>' +
+      '<div class="secstat-main"><span class="secstat-name">' + esc(r.name) + '</span><span class="secstat-mini" role="progressbar" aria-valuemin="0" aria-valuemax="' + r.count + '" aria-valuenow="' + r.done + '" aria-label="' + esc(r.name) + ': đã làm ' + r.done + '/' + r.count + ' câu"><i style="width:' + pct + '%;background:' + color + '"></i></span></div>' +
+      '<span class="secstat-num"><b>' + r.done + '</b>/' + r.count + '</span>' +
+      '<span class="secstat-acc ' + status + '">' + accTxt + '</span>' +
       '</div>';
   }).join('');
 }
@@ -2760,6 +2869,43 @@ document.getElementById('secstats-units').addEventListener('click', e => {
   secUnit = Number(b.dataset.secUnit);
   renderSectionStats();
 });
+
+/* ================= LƯỢT TRUY CẬP (GitHub Traffic, cập nhật bởi Actions mỗi ngày) ================= */
+function renderTraffic() {
+  const el = document.getElementById('traffic-chart');
+  const meta = document.getElementById('traffic-meta');
+  const badge = document.getElementById('traffic-badge');
+  if (!el) return;
+  fetch('traffic.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      const days = (d && d.days) || [];
+      if (!days.length) throw new Error('no data');
+      const maxU = Math.max(1, ...days.map(x => x.uniques || 0));
+      el.innerHTML = days.map(x => {
+        const parts = String(x.date || '').split('-');
+        const label = parts.length === 3 ? parts[2] + '/' + parts[1] : String(x.date || '');
+        const h = x.uniques ? Math.max(10, Math.round((x.uniques / maxU) * 100)) : 0;
+        return '<div class="traffic-col" title="' + esc(String(x.date || '')) + ': ' + (x.uniques || 0) + ' người truy cập duy nhất · ' + (x.views || 0) + ' lượt xem">' +
+          '<span class="traffic-val">' + (x.uniques || '') + '</span>' +
+          '<span class="traffic-bar' + (x.uniques ? '' : ' zero') + '" style="height:' + h + '%"></span>' +
+          '<span class="traffic-day">' + esc(label) + '</span></div>';
+      }).join('');
+      const totV = typeof d.total_views === 'number' ? d.total_views : days.reduce((s, x) => s + (x.views || 0), 0);
+      const totU = typeof d.total_uniques === 'number' ? d.total_uniques : days.reduce((s, x) => s + (x.uniques || 0), 0);
+      if (badge) badge.textContent = totU + ' người duy nhất · 14 ngày';
+      if (meta) {
+        const upd = (d.generated_at || '').slice(0, 10);
+        meta.innerHTML = '<b>' + totU + '</b> người truy cập duy nhất · <b>' + totV + '</b> lượt xem trong 14 ngày qua' +
+          ' · Nguồn: GitHub Traffic' + (upd ? ' · Cập nhật: ' + esc(upd) : '');
+      }
+    })
+    .catch(() => {
+      if (meta) meta.textContent = 'Chưa tải được dữ liệu lượt truy cập (traffic.json). Hãy mở trang qua GitHub Pages để xem.';
+      if (badge) badge.textContent = '—';
+    });
+}
+renderTraffic();
 
 recordStudyDay();
 renderAll({ animate: true });

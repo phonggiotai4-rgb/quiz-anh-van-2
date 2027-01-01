@@ -1,9 +1,10 @@
 ﻿/* Service worker – Ôn Tập Anh Văn 2
    Chiến lược: cache-first (học offline), cập nhật ngầm bản mới khi có mạng. */
-const CACHE = 'anhvan2-v86';
+const CACHE = 'anhvan2-v91';
 const ASSETS = [
   'index.html',
   'manifest.json',
+  'traffic.json',
   'icon-192.png',
   'icon-512.png',
   'apple-touch-icon.png',

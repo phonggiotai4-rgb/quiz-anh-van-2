@@ -66,6 +66,15 @@ main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:18px 16px 96px;wid
 .feedback.info{background:var(--surface-2);border:1px solid var(--border);color:var(--ink-muted)}
 .feedback.exp-box{background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--primary);color:var(--ink);line-height:1.6}
 .feedback.exp-box b.exp-title{color:var(--primary)}
+.ans-reveal{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:22px;flex-wrap:wrap}
+.ans-reveal-label{color:var(--ok);font-weight:800;font-size:16px;white-space:nowrap}
+.ans-reveal-box{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-width:min(320px,100%);border:1.5px solid var(--ok);border-radius:6px;padding:11px 22px;background:var(--surface)}
+.ans-reveal-item{display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:600;color:var(--ink)}
+.ans-reveal-item .ic-ok{color:var(--ok);flex:0 0 auto}
+.ans-reveal-item .ic-no{color:var(--no);flex:0 0 auto}
+.ans-reveal-item.is-correct{font-weight:800}
+.ans-reveal-item.is-wrong{color:var(--no);font-weight:800}
+@media (max-width:560px){.ans-reveal{justify-content:flex-start}.ans-reveal-box{min-width:0;width:100%}}
 .toast{position:fixed;right:18px;bottom:88px;z-index:70;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:14px 40px 13px 14px;display:flex;gap:12px;align-items:flex-start;max-width:min(350px,calc(100vw - 36px))}
 .toast[hidden]{display:none!important}
 .toast::after{content:'';position:absolute;right:36px;bottom:-8px;width:16px;height:16px;background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
@@ -998,17 +1007,25 @@ function render(){
     if(oi === chosen) cls += ' selected';
     if(isDone){
       cls += ' locked';
-      if(oi !== chosen) cls += ' dim';
+      if(oi === q.a) cls += ' correct';
+      else if(oi === chosen) cls += ' wrong';
+      if(oi !== chosen && oi !== q.a) cls += ' dim';
       extra = ' disabled';
     }
     if(hlMode) extra = ' disabled';
     return '<label class="' + cls + '"><input type="radio" name="q_cur" value="' + oi + '"' + (oi === chosen ? ' checked' : '') + extra + ' /><span class="circle">' + LETTERS[oi] + '</span><span class="chip">' + applyHl(opt, q.n) + '</span></label>';
   }).join('');
   let fb = '';
-  if(checked[q.n]){
-    fb = '<div class="feedback show exp-box"><b class="exp-title">Giải thích:</b> ' + esc(explainFor(q)) + '</div>';
-  } else if(isSkipped){
-    fb = '<div class="feedback show exp-box"><b class="exp-title">Giải thích:</b> Bạn đã bỏ qua câu này. ' + esc(explainFor(q)) + '</div>';
+  if(isDone){
+    const icoRevealOk = '<svg class="ic-ok" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>';
+    const icoRevealNo = '<svg class="ic-no" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
+    const revealItems = q.opts.map((opt, oi) => {
+      if(oi === q.a) return '<span class="ans-reveal-item is-correct">' + icoRevealOk + LETTERS[oi] + '</span>';
+      if(oi === chosen) return '<span class="ans-reveal-item is-wrong">' + icoRevealNo + LETTERS[oi] + '</span>';
+      return '<span class="ans-reveal-item">' + LETTERS[oi] + '</span>';
+    }).join('');
+    const reveal = '<div class="ans-reveal"><span class="ans-reveal-label">Đáp án đúng: ' + LETTERS[q.a] + '</span><span class="ans-reveal-box">' + revealItems + '</span></div>';
+    fb = reveal + '<div class="feedback show exp-box"><b class="exp-title">Giải thích:</b> ' + (isSkipped ? 'Bạn đã bỏ qua câu này. ' : '') + esc(explainFor(q)) + '</div>';
   }
   document.getElementById('qslot').innerHTML =
     '<p class="q-label">Câu ' + q.n + ' ' + flag + '</p>'
@@ -1206,8 +1223,9 @@ function finish(){
     + '</div>';
   document.getElementById('res-retry').addEventListener('click', () => openResetModal());
   document.getElementById('res-view').addEventListener('click', () => {
-    const el = document.getElementById('ans-card');
-    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    finished = false;
+    goTo(firstBadIdx < 0 ? 0 : firstBadIdx);
+    window.scrollTo({top:0, behavior:'smooth'});
   });
   const resWrong = document.getElementById('res-retry-wrong');
   if(resWrong) resWrong.addEventListener('click', () => {
