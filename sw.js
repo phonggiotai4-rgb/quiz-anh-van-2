@@ -1,6 +1,6 @@
 ﻿/* Service worker – Ôn Tập Anh Văn 2
    Chiến lược: cache-first (học offline), cập nhật ngầm bản mới khi có mạng. */
-const CACHE = 'anhvan2-v74';
+const CACHE = 'anhvan2-v86';
 const ASSETS = [
   'index.html',
   'manifest.json',
@@ -10,6 +10,12 @@ const ASSETS = [
   'exams/Anh Văn 2 - Thi Tổng Hợp.html',
   'exams/Anh Văn 2 - Review Vocab 2.html',
   'exams/English-2-Final-Test-Review.html',
+  'exams/Unit-7-Homelife-Ly-Cong-Khanh.html',
+  'exams/Unit-8-Technology-Ly-Cong-Khanh.html',
+  'exams/Unit-9-Healthy-Lifestyles-Ly-Cong-Khanh.html',
+  'exams/Unit-10-Money-and-Shopping-Ly-Cong-Khanh.html',
+  'exams/Unit-11-A-Global-Market-Ly-Cong-Khanh.html',
+  'exams/Unit-12-Entertain-Me-Ly-Cong-Khanh.html',
   'units/Anh Văn 2 - Unit 7 Homelife.html',
   'units/Anh văn 2 - Unit 8 Technology.html',
   'units/Anh văn 2 - Unit 9 Healthy Lifestyles.html',

@@ -4,8 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bài 10 — Tiền bạc và mua sắm</title>
-<link href="../assets/fonts/4afa85da83.css" rel="stylesheet">
-<link href="../assets/fonts/cf2140d8a5.css" rel="stylesheet">
+<script>
+/* Áp theme ngay từ <head> để tránh nháy Sáng/Tối khi tải trang (đồng bộ với trang chủ). */
+(function(){try{var chosen=localStorage.getItem('anhvan2_theme_chosen')==='1';var t=null;
+if(chosen){var own=localStorage.getItem('anhvan2_home_theme');if(own==='dark'||own==='light')t=own;
+else{var ks=['u7_homelife_editorial_v2','u8_technology_v1','u9_healthy_lifestyles_v1','u10_money_shopping_v1','u11_global_market_v1','u12_entertain_me_v1'];
+for(var i=0;i<ks.length&&!t;i++){var s=JSON.parse(localStorage.getItem(ks[i])||'null');if(s&&(s.theme==='dark'||s.theme==='light'))t=s.theme;}}}
+if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
 <style>
 /* ============================================================
    UNIT 10 – MONEY AND SHOPPING : pixel-accurate HTML rebuild
@@ -1147,28 +1156,186 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
 </style>
 <!-- PWA: cài trang như app + học offline -->
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#034EA2">
-<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="application-name" content="Ôn Tập Anh Văn 2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
-<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
-<script src="../assets/pwa.js" defer></script>
-<script src="../assets/progress.js"></script>
+<meta name="apple-mobile-web-app-title" content="Ôn Tập Anh Văn 2">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* === Batch 5: đồng bộ giao diện với trang chủ (index.html) === */
+:root {
+  --bg: #FAF7F2; --bg-dot: rgba(15, 92, 82, 0.055);
+  --surface: #FFFFFF; --surface-2: #F4EFE7; --surface-3: #EFE9DF;
+  --border: #E8E1D5; --border-strong: #D5CBB9;
+  --ink: #1C2422; --ink-2: #3A4744; --muted: #5E6B68;
+  --primary: #0F5C52; --primary-hover: #0B463E; --primary-2: #1B7E70; --primary-soft: #E5F2F0;
+  --accent: #D96B38; --accent-soft: #FCEEE6;
+  --success: #1F8A5B; --success-soft: #E6F5EE;
+  --danger: #C93B3B; --danger-soft: #FBEAEA;
+  --amber: #C78A1B; --amber-soft: #FDF5E4;
+  --shadow-sm: 0 2px 8px rgba(28, 36, 34, 0.05), 0 1px 2px rgba(28, 36, 34, 0.04);
+  --shadow-md: 0 10px 28px rgba(28, 36, 34, 0.08), 0 2px 6px rgba(28, 36, 34, 0.04);
+  --shadow-lg: 0 20px 44px rgba(15, 92, 82, 0.14);
+  --header-bg: rgba(250, 247, 242, 0.86);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  /* Ánh xạ sang biến cũ của các file solutions */
+  --white: #FFFFFF; --off-white: #FAF7F2;
+  --gray-100: #E8E1D5; --gray-300: #D5CBB9; --gray-400: #8A9A97; --gray-600: #3A4744;
+  --brand: #0F5C52; --brand-deep: #0B463E;
+  --brand-06: rgba(15, 92, 82, .06); --brand-10: rgba(15, 92, 82, .10);
+  --brand-25: rgba(15, 92, 82, .25); --brand-45: rgba(15, 92, 82, .45);
+  --glass-1-bg: #FFFFFF; --glass-2-bg: #FFFFFF; --glass-3-bg: #FFFFFF;
+  --glass-1-br: #E8E1D5; --glass-2-br: #E8E1D5; --glass-3-br: #D5CBB9;
+  --text: #1C2422; --text-strong: #0F5C52; --text-muted: #5E6B68; --text-faint: #8A9A97;
+  --safe-green: #1F8A5B; --safe-green-bg: #E6F5EE;
+  --alert-red: #C93B3B; --alert-red-bg: #FBEAEA;
+  --amber-bg: #FDF5E4;
+  --sh-xs: var(--shadow-sm); --sh-sm: var(--shadow-sm); --sh-md: var(--shadow-md);
+  --sh-lg: var(--shadow-lg); --sh-float: var(--shadow-md); --sh-press: var(--shadow-sm);
+  --r-lg: 18px; --r-xl: 24px;
+}
+html[data-theme="dark"] {
+  --bg: #111716; --bg-dot: rgba(60, 196, 174, 0.06);
+  --surface: #1B2422; --surface-2: #222E2B; --surface-3: #283633;
+  --border: #2B3835; --border-strong: #394A46;
+  --ink: #EEF3F1; --ink-2: #CFDAD6; --muted: #9AB0AA;
+  --primary: #3CC4AE; --primary-hover: #53D3BE; --primary-2: #269E8B; --primary-soft: rgba(60, 196, 174, 0.14);
+  --accent: #F2995E; --accent-soft: rgba(242, 153, 94, 0.16);
+  --success: #45C98E; --success-soft: rgba(69, 201, 142, 0.14);
+  --danger: #F06D6D; --danger-soft: rgba(240, 109, 109, 0.15);
+  --amber: #F0BA4E; --amber-soft: rgba(240, 186, 78, 0.15);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+  --header-bg: rgba(17, 23, 22, 0.86);
+  --white: #1B2422; --off-white: #111716;
+  --gray-100: #2B3835; --gray-300: #394A46; --gray-400: #9AB0AA; --gray-600: #CFDAD6;
+  --brand: #3CC4AE; --brand-deep: #53D3BE;
+  --brand-06: rgba(60, 196, 174, .08); --brand-10: rgba(60, 196, 174, .14);
+  --brand-25: rgba(60, 196, 174, .28); --brand-45: rgba(60, 196, 174, .45);
+  --glass-1-bg: #1B2422; --glass-2-bg: #1B2422; --glass-3-bg: #222E2B;
+  --glass-1-br: #2B3835; --glass-2-br: #2B3835; --glass-3-br: #394A46;
+  --text: #EEF3F1; --text-strong: #3CC4AE; --text-muted: #9AB0AA; --text-faint: #7E938E;
+  --safe-green: #45C98E; --safe-green-bg: rgba(69, 201, 142, 0.14);
+  --alert-red: #F06D6D; --alert-red-bg: rgba(240, 109, 109, 0.15);
+  --amber-bg: rgba(240, 186, 78, 0.15);
+  color-scheme: dark;
+}
+body {
+  font-family: var(--font) !important;
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(15, 92, 82, 0.06), transparent 26%),
+    radial-gradient(circle at 88% 10%, rgba(217, 119, 87, 0.06), transparent 22%),
+    radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px) !important;
+  background-size: auto, auto, 20px 20px !important;
+  color: var(--ink) !important;
+  line-height: 1.55;
+}
+body::before { display: none !important; }
+h1, h2, h3, .unit-header h1, .page-head h2 { font-family: var(--font-serif) !important; }
+a { color: var(--primary); }
+section[id] { scroll-margin-top: 76px; }
+.unit-header, nav.toc, section.page, details.script {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.unit-header { margin-top: 20px; }
+.panel, .article, table { background: var(--surface-2) !important; border-color: var(--border) !important; box-shadow: none !important; }
+.sol, .vi-answer, .panel.v, .panel.fl { background: var(--primary-soft) !important; border-color: var(--border) !important; }
+.page-num, .lesson-tag, .goal .g, .panel .lbl .tag, .sol .hd, .vi-answer .hd, details.script summary .track {
+  background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important;
+}
+html[data-theme="dark"] body .page-num, html[data-theme="dark"] body .lesson-tag,
+html[data-theme="dark"] body .goal .g, html[data-theme="dark"] body .panel .lbl .tag,
+html[data-theme="dark"] body .sol .hd, html[data-theme="dark"] body .vi-answer .hd,
+html[data-theme="dark"] body details.script summary .track { background-color: var(--primary) !important; color: #0B1917 !important; }
+.unit-back { background: var(--primary) !important; color: #fff !important; box-shadow: var(--shadow-sm) !important; }
+html[data-theme="dark"] body .unit-back { color: #0B1917 !important; }
+.vi-toggle, .ans-toggle {
+  background: var(--surface) !important; border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-md) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.vi-toggle { top: 64px; } .ans-toggle { top: 116px; }
+.vi-toggle button.active, .ans-toggle button[aria-pressed="true"] { background: var(--primary) !important; color: #fff !important; }
+html[data-theme="dark"] body .vi-toggle button.active,
+html[data-theme="dark"] body .ans-toggle button[aria-pressed="true"] { color: #0B1917 !important; }
+th { background: var(--surface-2) !important; }
+/* Sticky header giống site-header của trang chủ */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 11px; overflow: hidden; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);
+}
+.brand-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all 0.18s ease; box-shadow: var(--shadow-sm); padding: 0; cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.header-back {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 8px 14px;
+  border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-sm); transition: all 0.18s ease;
+}
+.header-back:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+@media (max-width: 768px) {
+  .header-inner { padding: 10px 12px; }
+  .brand-sub { display: none; }
+  .header-back .hb-label { display: none; }
+  .vi-toggle, .ans-toggle { position: fixed !important; right: 12px; }
+  .vi-toggle { top: 64px; } .ans-toggle { top: 116px; }
+}
+@media print { .site-header { display: none !important; } }
+</style>
 </head>
 <body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-logo"><img src="../icon-192.png" alt="" width="38" height="38"></span>
+      <span style="min-width:0">
+        <span class="brand-title" style="display:block">Ôn Tập Anh Văn 2</span>
+        <span class="brand-sub" style="display:block">Unit 10 · Money and Shopping — Đáp án</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="header-back" href="../index.html" title="Về trang chủ">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="hb-label">Về trang chủ</span>
+      </a>
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+    </div>
+  </div>
+</header>
 
 <header class="unit-header">
   <div class="wrap">
     <div class="head-top"><a href="../index.html" class="unit-back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Về Anh văn 2
-    </a><button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Đổi giao diện" title="Đổi giao diện"></button></div>
+    </a></div>
     <div class="eyebrow" data-vi="Sách học sinh &amp;amp; Sách bài tập · Bài 10" data-vi-nogloss="1">Student's Book &amp; Workbook &middot; Unit 10</div>
     <h1 data-vi="Tiền bạc và mua sắm" data-vi-nogloss="1">Money and shopping</h1>
     <p data-vi="Công cụ đồng hành kỹ thuật số tương tác đầy đủ với bản dịch song ngữ (Anh &amp;amp; Việt), đáp án có thể bật/tắt và bản ghi âm nội tuyến." data-vi-nogloss="1">Complete interactive digital companion with bilingual translations (English &amp; Vietnamese), toggleable solutions, and inline audio transcripts.</p>
@@ -5282,6 +5449,8 @@ html[data-theme="dark"] code, html[data-theme="dark"] pre {
     }
   });
 
+})();
+</script>
 <script>
 /* nút lên đầu trang */
 (function(){
@@ -5357,8 +5526,6 @@ if ("serviceWorker" in navigator) {
     });
   });
 }
-</script>
-})();
 </script>
 
 </body>
