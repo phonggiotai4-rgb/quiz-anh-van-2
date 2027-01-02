@@ -1,13 +1,8 @@
 {
-  "generated_at": "2027-01-01T14:47:39Z",
+  "generated_at": "2027-01-02T09:14:19Z",
   "total_views": 32,
   "total_uniques": 1,
   "days": [
-    {
-      "date": "2026-12-18",
-      "views": 0,
-      "uniques": 0
-    },
     {
       "date": "2026-12-19",
       "views": 0,
@@ -70,6 +65,11 @@
     },
     {
       "date": "2026-12-31",
+      "views": 0,
+      "uniques": 0
+    },
+    {
+      "date": "2027-01-01",
       "views": 0,
       "uniques": 0
     }
